@@ -80,7 +80,7 @@ main { margin-left: var(--content-left); padding: 58px 28px 90px 0; min-height: 
 .project-card-title { display: block; margin-top: 10px; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; }
 .project-card:hover .project-card-title { text-decoration: underline; }
 .project-card-fallback { display: flex; align-items: center; justify-content: center; }
-.feed { display: flex; flex-direction: column; width: 752px; max-width: 100%; gap: 16px; }
+.feed { display: flex; flex-direction: column; width: 827.2px; max-width: 100%; gap: 16px; }
 .feed figure { margin: 0; }
 .feed-scroll-control {
   position: fixed;
@@ -618,12 +618,12 @@ a, a:visited, a:hover, a:focus-visible { color: #000; }
 }
 
 /* One vertical rhythm between text sections and the image gallery. */
-.project { --content-block-gap: 24px; }
+.project { --content-block-gap: 18px; --visible-section-gap: 30px; }
 .project-header.project-positioned-text {
   gap: var(--content-block-gap);
   margin-bottom: var(--content-block-gap);
 }
-.project-text-band, .project-text-column { gap: var(--content-block-gap); }
+.project-text-band, .project-text-column { row-gap: var(--content-block-gap); }
 .project-positioned-text .project-description > :last-child,
 .project-positioned-text .notes-body > :last-child { margin-bottom: 0; }
 
@@ -904,7 +904,7 @@ a, a:visited, a:hover, a:focus-visible { color: #000; }
 .project-media-divider {margin-top:32px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-skip-ink:none;}
 
 /* Match visible section gaps, including the gallery transition. */
-.project-positioned-text [data-section-tail] {padding-bottom:var(--section-tail-space, 0px);}
+.project-positioned-text [data-section-tail] {padding-bottom:0;margin-bottom:var(--section-tail-space, 0px);}
 
 /* Personal interviews use the same full logo-and-headline treatment as project press. */
 .personal-press .press-coverage .press-featured-list {margin-bottom:0;}
@@ -917,3 +917,285 @@ a, a:visited, a:hover, a:focus-visible { color: #000; }
 
 /* Center personal press marks optically within their shared logo column. */
 .personal-press .press-coverage .press-wordmark-link {justify-self:stretch;justify-content:center;}
+
+/* Archived press retains publication identity and offers a local PDF fallback. */
+.press-preserved-links { display:flex; gap:12px; font-size:12px; line-height:1.4; margin-top:4px; }
+.press-feature > .press-preserved-links { grid-column:2; }
+.project .press-preserved-links a { color:#555; text-decoration:underline; }
+.drake-press .press-wordmark { max-width:128px; max-height:24px; filter:grayscale(1); }
+.drake-press .press-coverage-secondary .press-wordmark-link { width:100%; justify-content:flex-start; }
+.drake-press .press-coverage-secondary .press-wordmark { max-width:112px; max-height:24px; }
+
+.drake-press .press-white-original { filter:brightness(0); }
+.drake-press img[src$="drake-bw-spin.png"], .drake-press img[src$="drake-bw-xxl.png"] { max-height:30px; }
+
+/* Keep preserved-source links beside each Drake Weather headline. */
+.drake-press .press-feature-copy { grid-column:2; min-width:0; line-height:1.3; }
+.project .drake-press .press-feature-copy .press-feature-headline { display:inline; }
+.drake-press .press-feature-copy .press-preserved-links { display:inline-flex; margin:0 0 0 9px; gap:0; vertical-align:baseline; white-space:nowrap; }
+.drake-press .press-preserved-links a + a::before { content:" / "; white-space:pre; display:inline; color:#777; text-decoration:none; }
+.project .drake-press .press-feature .press-wordmark-link { justify-self:stretch; justify-content:flex-start; text-align:left; }
+
+.drake-press .press-wordmark { object-position:left center; }
+.drake-press .press-coverage-secondary .press-wordmark { object-position:left center; }
+.drake-press .press-feature { align-items:start; }
+.drake-press .press-feature-copy { display:flex; align-items:baseline; gap:9px; }
+.project .drake-press .press-feature-copy .press-feature-headline { flex:1; min-width:0; }
+.drake-press .press-feature-copy .press-preserved-links { flex-shrink:0; margin:0; }
+
+/* Source links follow the headline text and have independent underlines. */
+.drake-press .press-feature-copy { display:block; text-align:left; }
+.project .drake-press .press-feature-copy .press-feature-headline { display:inline; }
+.drake-press .press-feature-copy .press-preserved-links { display:inline-flex; gap:9px; margin-left:9px; vertical-align:baseline; }
+.drake-press .press-preserved-links a + a::before { content:none; }
+.project .drake-press .press-preserved-links a { display:inline; text-decoration-line:underline; text-underline-offset:2px; padding:0; }
+
+.drake-press .press-headline-tail { white-space:nowrap; }
+.drake-press .press-feature-copy .press-preserved-links { gap:6px; }
+.press-source-separator { text-decoration:none; color:#888; }
+
+/* Award recognition uses the same logo-and-credit treatment as press. */
+.project-awards-list .press-feature { grid-template-columns:94px minmax(0,1fr); align-items:center; gap:18px; }
+.project-awards-list .press-wordmark { width:75.2px; max-width:75.2px; max-height:43.2px; object-fit:contain; object-position:left center; }
+.project-awards-list .press-featured-list { margin-bottom:0; }
+
+/* Keep the logo block flush with its column and stack awards directly below it. */
+.drake-press-aside { display:flex; flex-direction:column; align-items:stretch; gap:30px; width:100%; min-width:0; justify-self:start; margin:0; padding:0; }
+.drake-press-aside .press-coverage-secondary { width:100%; margin:0; padding:0; justify-content:flex-start; }
+.drake-press-aside > .project-notes { width:100%; margin:0; padding:0; text-align:left; }
+.drake-press-aside .project-awards-list .press-featured-list { margin:0; }
+.drake-press .press-coverage-secondary .press-wordmark { max-width:min(112px,100%); }
+
+/* Compact, left-aligned columns for the preserved press logo blocks. */
+.project .drake-press .press-coverage-secondary {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px 24px;
+  justify-content:start;
+  align-content:start;
+  width:min(100%,336px);
+  max-width:100%;
+}
+.project .drake-press .press-logo-only .press-wordmark-link {
+  width:auto;
+  justify-content:flex-start;
+}
+@media (max-width:520px) {
+  .project .drake-press .press-coverage-secondary { grid-template-columns:repeat(2,minmax(0,1fr)); width:min(100%,224px); }
+}
+
+/* Punch a Monet follows a fixed, chronological gameplay sequence. */
+.project-media.monet-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; align-items:start; }
+.project-media.monet-gallery > figure { width:100%; min-width:0; margin:0; }
+.project-media.monet-gallery > .media-wide { grid-column:1 / -1; }
+@media (max-width:760px) { .project-media.monet-gallery { grid-template-columns:1fr; gap:18px; } }
+
+/* Keep full press headlines and source links in one natural text flow on every page. */
+.press-coverage .press-feature-copy { grid-column:2; min-width:0; display:block; line-height:1.3; text-align:left; }
+.project .press-coverage .press-feature-copy .press-feature-headline,
+.personal-press .press-coverage .press-feature-copy .press-feature-headline { display:inline; margin:0; white-space:normal; overflow-wrap:normal; }
+.press-coverage .press-feature-copy .press-preserved-links { display:inline-flex; gap:6px; margin:0 0 0 9px; vertical-align:baseline; white-space:nowrap; }
+.press-coverage .press-feature-copy .press-preserved-links a { display:inline; color:#555; text-decoration-line:underline; text-underline-offset:2px; padding:0; }
+
+/* Reduce vertical content spacing by one quarter while preserving horizontal gutters. */
+.project-media, .project-image-group, .project-image-column { row-gap:18px; }
+.project-media.monet-gallery { row-gap:18px; }
+.project-media-divider { margin-top:24px; }
+.project-grid { row-gap:27px; }
+.feed { row-gap:12px; }
+.drake-press-aside { row-gap:22.5px; }
+@media (max-width:760px) {
+  .project-media.monet-gallery { row-gap:13.5px; }
+  .feed { row-gap:9px; }
+}
+@media (max-width:520px) {
+  .project-grid { row-gap:21px; }
+}
+
+/* Carry the same reduction through text paragraphs and press rows. */
+.project-description p, .project-positioned-text .notes-body p { margin-bottom:13.5px; }
+.project-positioned-text .project-description > :last-child,
+.project-positioned-text .notes-body > :last-child { margin-bottom:0; }
+.project-introduction > .project-description,
+.project-positioned-text .notes-body { margin-top:9px; }
+.press-coverage { --press-row-gap:10.5px; }
+.project .drake-press .press-coverage-secondary { row-gap:10.5px; }
+.info-page > .project-title { margin-bottom:17.25px; }
+
+/* Mood Chat: give the longer Prosthetic Knowledge wordmark more room. */
+.project[data-project-id="mood-chat"] .press-coverage-secondary img[src$="outlet-prostheticknowledge-tumblr-com.svg"] {
+  width:160px;
+  max-width:160px;
+  max-height:32px;
+}
+
+/* Corporate Landscape: panoramic scenes, paired details, then installation views. */
+.project-media.landscape-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 24px; align-items:start; }
+.project-media.landscape-gallery > figure { width:100%; min-width:0; margin:0; }
+.project-media.landscape-gallery > .media-wide { grid-column:1 / -1; }
+@media (max-width:760px) {
+  .project-media.landscape-gallery { grid-template-columns:1fr; }
+}
+
+/* Equal paired frames preserve the edited sequence; trim editor-edge artifacts visually. */
+.project-media.landscape-gallery > figure { overflow:hidden; }
+.project-media.landscape-gallery > figure:not(.media-wide) { aspect-ratio:16 / 9; }
+.project-media.landscape-gallery > figure:not(.media-wide) img { width:100%; height:100%; object-fit:cover; }
+.project-media.landscape-gallery > .trim-render-edge img { transform:scale(1.012); transform-origin:center; }
+@media (max-width:760px) {
+  .project-media.landscape-gallery > figure:not(.media-wide) { aspect-ratio:auto; }
+  .project-media.landscape-gallery > figure:not(.media-wide) img { height:auto; }
+}
+
+/* Match horizontal gallery gutters to the vertical rhythm across projects. */
+.project-media, .project-image-group, .project-media.monet-gallery,
+.project-media.landscape-gallery { column-gap:18px; }
+@media (min-width:1281px) {
+  .project-text-band, .aligned-text-flow { column-gap:18px; }
+}
+@media (max-width:760px) {
+  .project-media.monet-gallery { column-gap:13.5px; }
+}
+
+/* Million iPhone original app assets */
+.project[data-project-id="1000000-for-iphone"] .press-feature { grid-template-columns: 90px minmax(0,1fr); column-gap:18px; }
+.project-media.million-gallery { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; align-items:start; }
+.million-gallery > .project-video, .million-gallery > .million-store-sticker { grid-column:1 / -1; }
+.million-gallery > figure { margin:0; min-width:0; }
+.million-gallery > figure img { width:100%; height:auto; display:block; }
+.million-gallery > .million-app-icon { grid-column:span 2; width:min(100%,256px); }
+.million-gallery > .million-wordmark { grid-column:span 2; align-self:center; }
+@media(max-width:760px) { .project-media.million-gallery {grid-template-columns:repeat(2,minmax(0,1fr));} .million-gallery > .million-app-icon {width:180px;} }
+
+.project[data-project-id="1000000-for-iphone"] .press-feature { align-items:center; }
+
+.project[data-project-id="1000000-for-iphone"] .press-featured-list { grid-column:1 / -1; }
+
+/* Refreshed million-dollar project presentation. */
+.million-gallery > .million-wordmark {grid-column:1 / -1; width:100%;aspect-ratio:5 / 1;overflow:hidden;}
+.million-gallery > .million-wordmark img {height:100%;object-fit:cover;}
+.million-gallery > .million-preview {aspect-ratio:9 / 16; overflow:hidden;}
+.million-gallery > .million-preview img {height:100%;object-fit:cover;}
+.million-gallery > .million-rapper {grid-column:span 2;}
+.million-gallery > .million-rapper img {aspect-ratio:4 / 5;object-fit:cover;}
+.million-mockup-caption {font-size:12px;line-height:1.4;margin-top:6px;color:#666;}
+@media(max-width:760px){.million-gallery > .million-rapper {grid-column:1 / -1;}}
+
+/* Keep the rounded original icon beside the refreshed Impact wordmark. */
+.million-gallery > .million-brand {grid-column:1 / -1;display:flex;align-items:center;gap:24px;min-width:0;}
+.million-brand > figure {margin:0;min-width:0;}
+.million-brand > .million-app-icon {flex:0 0 17%;width:17%;}
+.million-brand > .million-app-icon img {display:block;width:100%;height:auto;border-radius:22%;}
+.million-brand > .million-wordmark {flex:1;aspect-ratio:5 / 1;overflow:hidden;}
+.million-brand > .million-wordmark img {display:block;width:100%;height:100%;object-fit:cover;}
+@media(max-width:760px){.million-gallery > .million-brand {gap:12px;}}
+
+/* Give the million-dollar brand row more breathing room. */
+.million-gallery > .million-brand {margin-block:18px;}
+
+.million-gallery > .million-obama {grid-column:1 / -1;}
+
+/* Super Important Tweet: homepage, workflow and the resulting tweet. */
+.project-media.sit-gallery {display:grid;grid-template-columns:1.174fr 1fr;gap:18px;align-items:stretch;}
+.sit-gallery > figure {margin:0;min-width:0;}
+.sit-gallery > .sit-hero {grid-column:1 / -1;}
+.sit-gallery > .sit-overview {grid-column:1;grid-row:span 2;}
+.sit-gallery > .sit-editor,.sit-gallery > .sit-example {grid-column:2;}
+.sit-gallery img {display:block;width:100%;height:auto;}
+.sit-gallery .sit-overview img {height:100%;object-fit:contain;}
+@media(max-width:760px){.project-media.sit-gallery{grid-template-columns:1fr;}.sit-gallery > .sit-hero,.sit-gallery > .sit-overview,.sit-gallery > .sit-editor,.sit-gallery > .sit-example {grid-column:1;grid-row:auto;}.sit-gallery .sit-overview img{height:auto;}}
+
+/* Call Trump: recovered homepage followed by two equally sized interface views. */
+.project-media.call-trump-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;}
+.call-trump-gallery>figure{margin:0;min-width:0;}
+.call-trump-gallery>.call-trump-hero{grid-column:1/-1;}
+.call-trump-gallery img{display:block;width:100%;height:auto;}
+@media(max-width:760px){.project-media.call-trump-gallery{grid-template-columns:1fr;}}
+
+/* Keep Call Trump's longer publication names legible within the compact aside. */
+[data-project-id="call-trump"] .drake-press .press-coverage-secondary{grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,332px);gap:18px 24px;}
+[data-project-id="call-trump"] .drake-press .press-coverage-secondary .press-wordmark{width:154px!important;max-width:100%;max-height:30px;}
+
+/* Bieber Art Map: original map, paired photo and Rio view, then a wide location view. */
+.project-media.bieber-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;}
+.bieber-gallery>figure{margin:0;min-width:0;}
+.bieber-gallery>.bieber-map,.bieber-gallery>.bieber-gold-coast{grid-column:1/-1;}
+.bieber-gallery img{display:block;width:100%;height:auto;}
+@media(max-width:760px){.project-media.bieber-gallery{grid-template-columns:1fr;}}
+
+/* Call Trump: introductory artwork, then the website view at full width. */
+.call-trump-gallery>.call-trump-detail{grid-column:1/-1;}
+.call-trump-gallery>.call-trump-detail img{border:1px solid #dedede;box-sizing:border-box;}
+
+/* Art & Technology: full-world views followed by paired details. */
+.project[data-project-id="what-if-we-kissed-at-the-intersection-of-art-technology"] .project-media {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:start;
+}
+.project[data-project-id="what-if-we-kissed-at-the-intersection-of-art-technology"] .project-media > .media-wide,
+.project[data-project-id="what-if-we-kissed-at-the-intersection-of-art-technology"] .project-media > .project-video { grid-column:1 / -1; }
+.project[data-project-id="what-if-we-kissed-at-the-intersection-of-art-technology"] .project-media > figure:not(.project-video) { aspect-ratio:16 / 9; }
+.project[data-project-id="what-if-we-kissed-at-the-intersection-of-art-technology"] .project-media > figure:not(.project-video) img {width:100%;height:auto;object-fit:contain;}
+@media (max-width:760px) {
+  .project[data-project-id="what-if-we-kissed-at-the-intersection-of-art-technology"] .project-media {grid-template-columns:1fr;}
+}
+
+/* Close in on the final meme display, retaining its original file. */
+.project[data-project-id="what-if-we-kissed-at-the-intersection-of-art-technology"] .project-media > figure:last-child {overflow:hidden;}
+.project[data-project-id="what-if-we-kissed-at-the-intersection-of-art-technology"] .project-media > figure:last-child img {transform:translateX(4%) scale(1.95);transform-origin:46% 50%;}
+
+/* Restored website overview followed by three readable original poem examples. */
+.project[data-project-id="goodbye-unfollower"] .project-media { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:start; }
+.project[data-project-id="goodbye-unfollower"] .project-media > .media-wide { grid-column:1/-1; }
+@media(max-width:760px) { .project[data-project-id="goodbye-unfollower"] .project-media { grid-template-columns:1fr; } }
+
+/* Keep the TNW masthead proportional on the Maily page. */
+[data-project-id="maily-app"] .press-wordmark[src$="official-thenextweb-com.svg"] { width: 90px; }
+
+/* Smaller featured Maily mastheads. */
+[data-project-id="maily-app"] .press-wordmark[src$="label-cnn.svg"] { width: 78px; }
+[data-project-id="maily-app"] .press-wordmark[src$="official-thenextweb-com.svg"] { width: 68px; }
+[data-project-id="maily-app"] .press-wordmark[src$="outlet-techland-time-com.svg"] { width: 62px; }
+
+/* Keep long publication names legible in VR Hug’s press column. */
+.project[data-project-id="vr-hug"] .press-wordmark-link { font-size: 16px; overflow-wrap: normal; word-break: normal; }
+
+/* Touch Interfaces: paired food clips, then full-width skin interaction. */
+.touch-material-videos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+}
+.touch-material-videos > * { min-width: 0; }
+@media (max-width: 760px) {
+  .touch-material-videos { grid-template-columns: minmax(0, 1fr); }
+}
+
+.project-photo-title { margin: 8px 0 0; font-style: italic; line-height: 1.3; overflow-wrap: anywhere; }
+
+/* VR Hug publisher marks, sized to their visual weight. */
+.project[data-project-id="vr-hug"] .press-wordmark[alt="ArtsHebdoMédias"] { width:58px; }
+.project[data-project-id="vr-hug"] .press-wordmark[alt="The Bulletin"] { width:82px; }
+
+/* Devon keeps its alternating gallery at every desktop width. */
+.project[data-project-id="devon-ss17-presentation"] .project-media {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:18px;}
+.project[data-project-id="devon-ss17-presentation"] .project-media > .media-wide {grid-column:1/-1;}
+@media(max-width:760px){.project[data-project-id="devon-ss17-presentation"] .project-media {grid-template-columns:1fr;gap:13.5px;}}
+
+/* Nike: finished piece above a two-column making-of gallery. */
+.project[data-project-id="pc-liquid-cooled-nike-deluxe-og"] .project-media {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:18px;}
+.project[data-project-id="pc-liquid-cooled-nike-deluxe-og"] .project-media > .media-wide {grid-column:1/-1;}
+@media(max-width:760px){.project[data-project-id="pc-liquid-cooled-nike-deluxe-og"] .project-media {grid-template-columns:1fr;gap:13.5px;}}
+
+/* Per-photo editor widths override automatic project gallery arrangements. */
+.project[data-project-id] .project-media.manual-widths-gallery {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:18px;}
+.project .manual-widths-gallery > .media-wide,
+.project .manual-widths-gallery > .project-image-group,
+.project .manual-widths-gallery > .project-video,
+.project .manual-widths-gallery > .portrait-videos {grid-column:1/-1;}
+@media(max-width:760px){.project[data-project-id] .project-media.manual-widths-gallery {grid-template-columns:1fr;gap:13.5px;}}
+
+/* Match the Nike concept image to the adjacent square photograph. */
+.project[data-project-id="pc-liquid-cooled-nike-deluxe-og"] .project-media img[src="assets/467a3447bdade034-1226.webp"] {aspect-ratio:1 / 1;height:auto;object-fit:cover;object-position:center;}
+
+.project[data-project-id="devon-ss17-presentation"] .project-media > .project-video {grid-column:1/-1;}

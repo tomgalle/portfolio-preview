@@ -24,6 +24,7 @@ jobs:
           mkdir public
           cp index.html styles.css app.js content.js favicon.js press-logos.js .nojekyll robots.txt public/
           cp -R assets public/assets
+          if [ -d 246pm ]; then cp -R 246pm public/246pm; fi
       - uses: actions/upload-pages-artifact@v4
         with:
           path: public

@@ -160,20 +160,29 @@
     figure.append(img);
     return figure;
   }
-  function staticPressCoverage(body, {allFeatured = false} = {}) {
+  function staticPressCoverage(body, {allFeatured = false, featuredCount = 3} = {}) {
     const sources = [...body.querySelectorAll('a')];
-    const featureCount = allFeatured ? sources.length : 3;
+    const featureCount = allFeatured ? sources.length : featuredCount;
     const featured = element('div', 'press-featured-list');
     const secondary = element('div', 'press-outlets press-coverage-secondary');
     secondary.setAttribute('aria-label', 'More press coverage');
     const logos = window.PRESS_LOGOS || {};
     function articleLink(className, source, text) {
       const a = element('a', className, text);
-      a.href = source.href; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.href = (window.PRESS_ARCHIVE?.[source.getAttribute('href')] || window.PRESS_ARCHIVE?.[source.href])?.main || source.href; a.target = '_blank'; a.rel = 'noopener noreferrer';
       return a;
     }
+    function archiveLinks(info) {
+      const links = element('span', 'press-preserved-links');
+      [['Original', info.original], ['PDF', info.pdf]].forEach(([label, url], index) => {
+        if (index) { const separator = element('span', 'press-source-separator', '/'); separator.setAttribute('aria-hidden', 'true'); links.append(separator); }
+        const a = element('a', '', label); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; links.append(a);
+      });
+      return links;
+    }
     sources.forEach((source, index) => {
-      const host = new URL(source.href).hostname.replace(/^www\./, '');
+      const preservation = window.PRESS_ARCHIVE?.[source.getAttribute('href')] || window.PRESS_ARCHIVE?.[source.href];
+      const host = new URL(preservation?.original || source.href).hostname.replace(/^www\./, '');
       const previous = source.previousElementSibling;
       const labelText = source.textContent.replace(/\s+/g, ' ').trim();
       const prefix = labelText.match(/^(.{2,40}?)\s+[-–—:]\s+(.+)$/);
@@ -196,13 +205,19 @@
       } else mark.textContent = outlet;
       entry.append(mark);
       if (index < featureCount) {
-        entry.append(articleLink('press-feature-headline', source, '“' + headline + '”'));
+        const headlineLink = articleLink('press-feature-headline', source, '“' + headline + '”');
+        if (preservation) {
+          const copy = element('div', 'press-feature-copy');
+          copy.append(headlineLink, archiveLinks(preservation));
+          entry.append(copy);
+        } else entry.append(headlineLink);
         featured.append(entry);
       } else {
         const popup = element('div', 'press-outlet-popup');
         popup.id = 'corp-press-headline-' + index;
         popup.setAttribute('role', 'tooltip'); popup.setAttribute('aria-label', outlet);
         popup.append(element('span', 'press-outlet-headline', '“' + headline + '”'));
+        if (preservation) popup.append(archiveLinks(preservation));
         mark.setAttribute('aria-describedby', popup.id);
         mark.setAttribute('aria-expanded', 'false');
         mark.addEventListener('click', event => {
@@ -292,6 +307,7 @@
     if (event.key === 'Escape') document.querySelectorAll('.press-outlet.is-open').forEach(entry => entry.classList.remove('is-open'));
   });
   const textColumnSources = new WeakMap();
+  const pressMarkInkBounds = new Map();
   function equalizeProjectSectionSpacing() {
     const header = content.querySelector('.project-positioned-text');
     const media = content.querySelector('.project-media');
@@ -300,10 +316,71 @@
       node.removeAttribute('data-section-tail');
       node.style.removeProperty('--section-tail-space');
     });
-    function visibleBounds(root) {
+    const measuringContext = document.createElement('canvas').getContext('2d');
+    function paintedTextBounds(text, rect) {
+      const style = getComputedStyle(text.parentElement);
+      measuringContext.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      // A Range rectangle includes the font's unused ascent/descent. Find the
+      // actual text on this wrapped line, then measure its painted letter edges.
+      const character = document.createRange();
+      function lineTop(index) {
+        character.setStart(text, index); character.setEnd(text, index + 1);
+        return character.getBoundingClientRect().top;
+      }
+      function firstAtOrBelow(top) {
+        let lo = 0, hi = text.length;
+        while (lo < hi) {
+          const mid = (lo + hi) >> 1;
+          if (lineTop(mid) < top) lo = mid + 1; else hi = mid;
+        }
+        return lo;
+      }
+      const start = firstAtOrBelow(rect.top - .5);
+      const end = firstAtOrBelow(rect.top + .5);
+      const line = text.textContent.slice(start, end).trim();
+      if (!line) return null;
+      const metrics = measuringContext.measureText(line);
+      const descent = metrics.fontBoundingBoxDescent ?? parseFloat(style.fontSize) * .2;
+      const baseline = rect.bottom - descent;
+      let bottom = baseline + metrics.actualBoundingBoxDescent;
+      if (style.textDecorationLine.includes('underline')) {
+        const offset = parseFloat(style.textUnderlineOffset) || 1;
+        const thickness = parseFloat(style.textDecorationThickness) || 1;
+        bottom = Math.max(bottom, baseline + offset + thickness);
+      }
+      return {top: baseline - metrics.actualBoundingBoxAscent, bottom};
+    }
+    function paintedImageBounds(image, rect) {
+      if (!image.classList.contains('press-wordmark') || !image.naturalWidth || !image.naturalHeight) return rect;
+      const blackened = getComputedStyle(image).filter.includes('brightness(0)');
+      const key = image.currentSrc + ':' + blackened;
+      if (!pressMarkInkBounds.has(key)) {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
+          const context = canvas.getContext('2d', {willReadFrequently: true});
+          context.drawImage(image, 0, 0);
+          const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+          let top = canvas.height, bottom = -1;
+          for (let y = 0; y < canvas.height; y++) for (let x = 0; x < canvas.width; x++) {
+            const i = (y * canvas.width + x) * 4;
+            if (pixels[i + 3] > 32 && (blackened || Math.min(pixels[i], pixels[i + 1], pixels[i + 2]) < 200)) {
+              top = Math.min(top, y); bottom = y; break;
+            }
+          }
+          pressMarkInkBounds.set(key, bottom >= top ? {top, bottom:bottom + 1} : null);
+        } catch { return rect; }
+      }
+      const ink = pressMarkInkBounds.get(key);
+      if (!ink) return rect;
+      const scale = Math.min(rect.width / image.naturalWidth, rect.height / image.naturalHeight);
+      const offset = (rect.height - image.naturalHeight * scale) / 2;
+      return {top:rect.top + offset + ink.top * scale, bottom:rect.top + offset + ink.bottom * scale};
+    }
+    function visibleBounds(root, fullWidth = false) {
       // A paired row can extend below its left-hand description. Measure the
       // description edge people actually compare with the next section title.
-      if (root.classList.contains('project-text-band') && getComputedStyle(root).gridTemplateColumns.split(' ').length > 1) {
+      if (!fullWidth && root.classList.contains('project-text-band') && getComputedStyle(root).gridTemplateColumns.split(' ').length > 1) {
         const left = root.firstElementChild;
         if (left?.children.length && !left.querySelector('.project-introduction:not(:has(.project-description))') &&
             root.getBoundingClientRect().bottom - left.getBoundingClientRect().bottom <= 48) root = left;
@@ -316,12 +393,18 @@
         const style = getComputedStyle(text.parentElement);
         if (style.visibility === 'hidden' || style.display === 'none') continue;
         const range = document.createRange(); range.selectNodeContents(text);
-        rectangles.push(...[...range.getClientRects()].filter(r => r.width && r.height));
+        const lines = [...range.getClientRects()].filter(r => r.width && r.height);
+        // Only the first and last lines can define this node's outer bounds.
+        for (const rect of [lines[0], lines[lines.length - 1]]) {
+          if (!rect) continue;
+          const painted = paintedTextBounds(text, rect);
+          if (painted) rectangles.push(painted);
+        }
       }
       root.querySelectorAll('img').forEach(image => {
         if (image.closest('.press-outlet-popup')) return;
         const rect = image.getBoundingClientRect();
-        if (rect.width && rect.height) rectangles.push(rect);
+        if (rect.width && rect.height) rectangles.push(paintedImageBounds(image, rect));
       });
       if (!rectangles.length) return root.getBoundingClientRect();
       return {top: Math.min(...rectangles.map(r => r.top)), bottom: Math.max(...rectangles.map(r => r.bottom))};
@@ -335,19 +418,16 @@
       }
     });
     groups.push([...header.children, media]);
-    const bounds = node => node === media ? media.getBoundingClientRect() : visibleBounds(node);
-    let target = 32;
-    for (const nodes of groups) for (let i = 1; i < nodes.length; i++) {
-      target = Math.max(target, bounds(nodes[i]).top - bounds(nodes[i - 1]).bottom);
-    }
-    // Only add space: the credits and any taller logo grid keep their room.
-    // Recheck after nested-column adjustments because they can change row height.
+    const bounds = (node, next) => node === media ? media.getBoundingClientRect() : visibleBounds(node, next === media);
+    let target = parseFloat(getComputedStyle(header).getPropertyValue('--visible-section-gap')) || 30;
+    // Match the visible text/image edges to one shared target. A taller paired
+    // column must not enlarge every other gap on the project.
+    // Signed margins can remove excess whitespace as well as add missing space.
     for (let pass = 0; pass < 3; pass++) {
       for (const nodes of groups) for (let i = 1; i < nodes.length; i++) {
         const previous = nodes[i - 1];
-        const gap = bounds(nodes[i]).top - bounds(previous).bottom;
-        if (gap > target + .25) target = gap;
-        if (gap < target - .25) {
+        const gap = bounds(nodes[i]).top - bounds(previous, nodes[i]).bottom;
+        if (Math.abs(gap - target) > .25) {
           const extra = parseFloat(previous.style.getPropertyValue('--section-tail-space')) || 0;
           previous.dataset.sectionTail = '';
           previous.style.setProperty('--section-tail-space', (extra + target - gap) + 'px');
@@ -463,6 +543,7 @@
       const iframe = element('iframe');
       iframe.title = `${projectTitle} — ${source.provider} video`;
       const url = new URL(source.embed);
+      if (url.pathname === '/embed/BNygNzCt8vI') url.hostname = 'www.youtube.com';
       // Explicitly pass a referrer: YouTube requires it to identify embedded players.
       iframe.referrerPolicy = 'strict-origin-when-cross-origin';
       iframe.loading = autoplay ? 'eager' : 'lazy';
@@ -507,6 +588,7 @@
       poster.src = source.poster.src;
       if (source.poster.srcset) poster.srcset = source.poster.srcset;
       poster.sizes = '(max-width: 520px) 100vw, (max-width: 1145px) 50vw, 360px';
+      if (source.url?.includes('Hit65mcA4wk')) poster.sizes = '(max-width: 760px) 100vw, 85vw';
       poster.alt = '';
       poster.loading = 'lazy';
       poster.decoding = 'async';
@@ -641,6 +723,7 @@
       document.title = `${project.title} — ${siteName}`;
       selectGroup(category.id);
       const article = element('article', 'project');
+      article.dataset.projectId = project.id;
       article.dataset.layout = ['wide', 'medium', 'normal'].includes(project.layout) ? project.layout : 'two-columns';
       const header = element('div', 'project-header');
       header.classList.add('project-positioned-text');
@@ -677,16 +760,36 @@
         const section = element('section', 'project-notes' + (key === 'links' ? ' project-press' : ''));
         section.append(element('h2', 'project-notes-heading', label));
         const notes = element('div', 'notes-body'); notes.innerHTML = html;
-        if (key === 'links') staticPressCoverage(notes);
-        section.append(notes); placeText(section, key);
+        if (key === 'links') {
+          const isDrake = ['drake-weather', 'sad-tweets', 'mood-chat', 'punch-a-monet', 'super-important-tweet', 'call-trump', 'bieber-art-map'].includes(project.id);
+          staticPressCoverage(notes, {featuredCount: project.id === 'maily-app' ? 6 : isDrake ? (['sad-tweets', 'punch-a-monet'].includes(project.id) ? 4 : ['mood-chat', 'super-important-tweet', 'call-trump', 'bieber-art-map'].includes(project.id) ? 3 : 6) : 3});
+          if (isDrake) notes.classList.add('drake-press');
+        }
+        if (key === 'awards' && ['drake-weather', 'sad-tweets', 'mood-chat', 'super-important-tweet'].includes(project.id)) {
+          staticPressCoverage(notes, {allFeatured: true});
+          notes.classList.add('project-awards-list');
+        }
+        section.append(notes);
+        if (key === 'awards' && ['drake-weather', 'sad-tweets', 'mood-chat', 'super-important-tweet', 'maily-app'].includes(project.id)) {
+          const press = header.querySelector(project.id === 'maily-app' ? '.press-coverage' : '.drake-press');
+          const logos = press?.querySelector('.press-coverage-secondary');
+          if (logos) {
+            const aside = element('div', 'drake-press-aside');
+            logos.replaceWith(aside);
+            aside.append(logos, section);
+          } else placeText(section, key);
+        } else placeText(section, key);
       });
       article.append(header);
-      const media = element('div', 'project-media');
+      const media = element('div', 'project-media' + (project.id === 'punch-a-monet' ? ' monet-gallery' : project.id === 'corporate-landscape-vr' ? ' landscape-gallery' : project.id === '1000000-for-iphone' ? ' million-gallery' : project.id === 'super-important-tweet' ? ' sit-gallery' : project.id === 'call-trump' ? ' call-trump-gallery' : project.id === 'bieber-art-map' ? ' bieber-gallery' : ''));
       const sequence = project.media || [
         ...project.videos.map(source => ({type: 'video', source})),
         ...project.images.map(source => ({type: 'image', source}))
       ];
+      if (sequence.some(item => item.type === 'image' && typeof item.fullWidth === 'boolean')) media.classList.add('manual-widths-gallery');
       let portraitGrid = null;
+      let touchVideoIndex = 0;
+      let touchMaterialGrid = null;
       let imageIndex = 0;
       let imageColumns = null;
       let columnHeights = [0, 0];
@@ -696,7 +799,21 @@
           media.append(element('h2', 'project-media-divider project-notes-heading', item.text));
         } else if (item.type === 'video') {
           imageColumns = null;
-          if (project.id === 'the-end-of-the-internet') {
+          if (project.id === 'touch-interfaces') {
+            const player = video(item.source, project.title);
+            player.querySelector('.video-link')?.remove();
+            if (touchVideoIndex < 2) {
+              if (!touchMaterialGrid) {
+                touchMaterialGrid = element('div', 'touch-material-videos');
+                media.append(touchMaterialGrid);
+              }
+              touchMaterialGrid.append(player);
+            } else {
+              player.classList.add('media-wide');
+              media.append(player);
+            }
+            touchVideoIndex++;
+          } else if (project.id === 'the-end-of-the-internet') {
             // Consecutive clips share a grid; an image starts a new section.
             if (!portraitGrid) {
               const section = element('div', 'portrait-videos');
@@ -705,12 +822,105 @@
               media.append(section);
             }
             portraitGrid.append(video(item.source, project.title));
-          } else media.append(video(item.source, project.title));
+          } else {
+            const player = video(item.source, project.title);
+            if (['punch-a-monet', 'hotline-bling-turrell-remix'].includes(project.id)) player.classList.add('media-wide');
+            media.append(player);
+          }
         } else {
           portraitGrid = null;
           const visual = image(item.source, imageIndex, `${project.title} — ${imageIndex + 1}`);
+          if (item.title) {
+            const caption = element('figcaption', 'project-photo-title');
+            const titleStyle = item.titleStyle || {font: 'italic', quotes: true};
+            caption.style.fontStyle = titleStyle.font;
+            caption.textContent = titleStyle.quotes ? `"${item.title}"` : item.title;
+            visual.append(caption);
+          }
           const ratio = item.source.width / item.source.height || 1;
-          if (ratio >= 1.8) {
+          if (typeof item.fullWidth === 'boolean') {
+            visual.classList.toggle('media-wide', item.fullWidth);
+            media.append(visual);
+            imageColumns = null;
+          } else if (project.id === 'what-if-we-kissed-at-the-intersection-of-art-technology') {
+            // Introduce the world and interaction, then group art and technology details.
+            if ([0, 1, 4, 9].includes(imageIndex)) visual.classList.add('media-wide');
+            media.append(visual);
+          } else if (project.id === 'hotline-bling-turrell-remix') {
+            if ([2, 7].includes(imageIndex)) visual.classList.add('media-wide');
+            media.append(visual);
+          } else if (project.id === 'pc-liquid-cooled-nike-deluxe-og') {
+            if (imageIndex === 0) visual.classList.add('media-wide');
+            media.append(visual);
+          } else if (project.id === 'tide-pods') {
+            visual.classList.add('media-wide');
+            media.append(visual);
+          } else if (project.id === 'devon-ss17-presentation') {
+            if ([0, 3, 8, 19].includes(imageIndex)) visual.classList.add('media-wide');
+            media.append(visual);
+          } else if (project.id === 'zoom-suit') {
+            if (imageIndex === 0) visual.classList.add('media-wide');
+            media.append(visual);
+          } else if (project.id === 'burn-the-right-amazon') {
+            if ([0, 1, 4, 8, 11].includes(imageIndex)) visual.classList.add('media-wide');
+            media.append(visual);
+          } else if (project.id === 'vr-hug') {
+            if ([0, 3].includes(imageIndex)) visual.classList.add('media-wide');
+            const descriptions = ['VR Hug by Tom Galle and Moises Sanabria, 2016', 'VR Hug acrylic print, detail', 'VR Hug print, alternate view', 'Data Dating exhibition entrance, Galerie Charlot, Paris, 2018', 'VR Hug installed at Data Dating, Galerie Charlot, Paris, 2018', 'Data Dating installation view, Galerie Charlot, Paris, 2018', 'VR Hug and Face Messenger at Swipe Right!, iMAL, Brussels, 2021–2022'];
+            visual.querySelector('img').alt = descriptions[imageIndex] || project.title;
+            media.append(visual);
+          } else if (project.id === 'memelordz') {
+            if ([0, 3, 4].includes(imageIndex)) visual.classList.add('media-wide');
+            media.append(visual);
+          } else if (project.id === 'twofourtysixpm') {
+            visual.classList.add('media-wide');
+            media.append(visual);
+          } else if (project.id === 'monoupload' || project.id === 'goodbye-unfollower') {
+            if (imageIndex === 0 || project.id === 'monoupload') visual.classList.add('media-wide');
+            media.append(visual);
+          } else if (project.id === 'bieber-art-map') {
+            visual.classList.add(['bieber-map', 'bieber-photo', 'bieber-rio', 'bieber-gold-coast'][imageIndex]);
+            visual.querySelector('img').alt = ['Bieber Art Map original map in a refreshed Safari frame', 'Restored Bieber Art Map promotional photograph', 'Reconstructed Rio location view using original archived website photographs', 'Reconstructed Gold Coast location view using original archived website photographs'][imageIndex];
+            media.append(visual);
+          } else if (project.id === 'call-trump') {
+            visual.classList.add(imageIndex === 0 ? 'call-trump-hero' : 'call-trump-detail');
+            visual.querySelector('img').alt = ['Call Trump original promotional image: let Trump know how you feel about closing the internet', 'Call Trump homepage restored from original website files'][imageIndex];
+            media.append(visual);
+          } else if (project.id === 'super-important-tweet') {
+            visual.classList.add(['sit-hero', 'sit-overview', 'sit-editor', 'sit-example'][imageIndex]);
+            if (imageIndex === 3) visual.querySelector('img').alt = 'Original project tweet mockup: Pope Francis, The Internet Is a Gift from God';
+            media.append(visual);
+          } else if (project.id === '1000000-for-iphone') {
+            if (imageIndex === 0) {
+              visual.classList.add('million-app-icon');
+              const brand = element('div', 'million-brand');
+              brand.append(visual);
+              media.append(brand);
+            } else if (imageIndex === 1) {
+              visual.classList.add('million-wordmark');
+              media.querySelector('.million-brand').append(visual);
+            } else {
+              if (imageIndex >= 2 && imageIndex <= 5) visual.classList.add('million-preview');
+              if (imageIndex === 6) {
+                visual.classList.add('million-obama');
+                visual.querySelector('img').alt = 'Concept mockup of Barack Obama holding the money-counting app toward the viewer';
+              }
+              if (imageIndex === 7 || imageIndex === 8) {
+                visual.classList.add('million-rapper');
+                visual.querySelector('img').alt = 'Concept mockup of ' + (imageIndex === 7 ? 'Rick Ross' : 'Soulja Boy') + ' showing the money-counting app';
+              }
+              if (imageIndex === 9) visual.classList.add('million-store-sticker');
+              media.append(visual);
+            }
+          } else if (project.id === 'punch-a-monet') {
+            if (imageIndex === 4) visual.classList.add('media-wide');
+            media.append(visual);
+          } else if (project.id === 'corporate-landscape-vr') {
+            // Keep the landscape journey and installation photographs in sequence.
+            if ([0, 3, 6, 7].includes(imageIndex)) visual.classList.add('media-wide');
+            if (/assets\/(27b1eb2cbacb0214|e5aba1e4be5aa2f2)-/.test(item.source.src)) visual.classList.add('trim-render-edge');
+            media.append(visual);
+          } else if ((ratio >= 1.8 && project.id !== 'mood-chat') || (['sad-tweets', 'mood-chat'].includes(project.id) && imageIndex === 0)) {
             visual.classList.add('media-wide');
             media.append(visual);
             imageColumns = null;
@@ -731,7 +941,7 @@
           imageIndex += 1;
         }
       });
-      // Solve column widths from native image heights and the shared 24px gap.
+      // Solve column widths from native image heights and the shared 18px gap.
       // This remains balanced at any desktop width without cropping images.
       media.querySelectorAll('.project-image-group').forEach(group => {
         const columns = [...group.children];
@@ -750,6 +960,23 @@
         const usable = candidates.filter(c => c.left.length && c.right.length && c.left.includes(figures[0]));
         usable.sort((a,b) => Math.abs(a.b/(a.a+a.b)-.574468) - Math.abs(b.b/(b.a+b.b)-.574468));
         if (usable.length) {columns[0].replaceChildren(...usable[0].left); columns[1].replaceChildren(...usable[0].right);}
+        // Keep the approved portrait placement on Drake Weather after automatic balancing.
+        if (project.id === 'drake-weather') {
+          const drake = figures.find(figure => {
+            const img = figure.querySelector('img');
+            return img.getAttribute('width') === '607' && img.getAttribute('height') === '1078';
+          });
+          const snow = figures.find(figure => {
+            const img = figure.querySelector('img');
+            return img.getAttribute('width') === '880' && img.getAttribute('height') === '1787';
+          });
+          if (drake && snow && drake.parentElement === columns[1] && snow.parentElement === columns[0]) {
+            const slot = document.createComment('portrait position');
+            snow.replaceWith(slot);
+            drake.replaceWith(snow);
+            slot.replaceWith(drake);
+          }
+        }
         const counts = columns.map(column => column.children.length);
         if (!counts[0] || !counts[1]) {
           group.classList.add('single-image-group');
@@ -760,12 +987,12 @@
         const total = sums[0] + sums[1];
         const percentage = 100 * sums[1] / total;
         if (percentage < 34 || percentage > 68) {group.classList.add('single-image-group'); return;}
-        const offset = 24 * (counts[1] - counts[0] - sums[1]) / total;
+        const offset = 18 * (counts[1] - counts[0] - sums[1]) / total;
         group.style.setProperty('--balanced-left', `calc(${percentage}% + ${offset}px)`);
       });
       // Share the first gallery group's bounded proportions and exact gutter.
       const firstGroup = media.querySelector('.project-image-group:not(.single-image-group)');
-      article.style.setProperty('--page-column-left', firstGroup?.style.getPropertyValue('--balanced-left') || 'calc(57.4468% - 13.7872px)');
+      article.style.setProperty('--page-column-left', firstGroup?.style.getPropertyValue('--balanced-left') || 'calc(57.4468% - 10.3404px)');
       article.append(media);
       content.append(article);
       alignTextColumns();
