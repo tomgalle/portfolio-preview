@@ -16,6 +16,14 @@
     if (text) node.textContent = text;
     return node;
   };
+  function projectLabel(tag, className, project) {
+    const node = element(tag, className);
+    const commissioned = data.categories.find(category => category.id === 'commissioned-work')?.projects.some(item => item.id === project.id);
+    const parts = commissioned && project.title.match(/^(.+?)\s*[•~]\s*(.+)$/);
+    if (parts) node.append(element('strong', 'commissioned-brand', parts[1]), element('span', 'commissioned-title-rest', ' • ' + parts[2]));
+    else node.textContent = project.title;
+    return node;
+  }
   const feedLink = element('a', 'feed-link');
   feedLink.href = '#feed';
   feedLink.setAttribute('aria-label', 'Feed');
@@ -91,7 +99,7 @@
     list.hidden = true;
     category.projects.filter(project => !project.hidden).forEach(project => {
       const item = element('li');
-      const link = element('a', '', project.title);
+      const link = projectLabel('a', '', project);
       link.href = `#${category.id}/${project.id}`;
       if (project.archiveId === '13137478') {
         const picture = element('picture', 'project-menu-icon');
@@ -141,10 +149,17 @@
       link.href = `#${id}`; infoMenu.append(link);
     }
   });
+  const photoDetailFilters = element('div');
+  photoDetailFilters.setAttribute('aria-hidden', 'true');
+  photoDetailFilters.style.cssText = 'position:absolute;width:0;height:0;pointer-events:none';
+  photoDetailFilters.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;pointer-events:none"><defs><filter id="photo-detail-1430386" color-interpolation-filters="sRGB"><feConvolveMatrix order="3" kernelMatrix="0 -0.07 0 -0.07 1.28 -0.07 0 -0.07 0" divisor="1" edgeMode="duplicate" preserveAlpha="true"/></filter></defs></svg>';
+  document.body.append(photoDetailFilters);
   function image(asset, index, alt = '', thumbnail = false) {
     const figure = element('figure');
     const img = element('img', 'artwork');
     img.src = asset.src;
+    if (asset.src.includes('7615513e2629548c-')) { img.style.filter = 'url(#photo-detail-1430386)'; img.dataset.photoEnhancement = 'light-sharpen'; }
+    if (asset.src.includes('abf813a49ec07d5f-')) { img.style.filter = 'contrast(1.10) saturate(1.03) url(#photo-detail-1430386)'; img.dataset.photoEnhancement = 'tunica-contrast-sharpen'; }
     if (asset.srcset) {
       img.srcset = asset.srcset;
       img.sizes = thumbnail
@@ -168,13 +183,24 @@
     secondary.setAttribute('aria-label', 'More press coverage');
     const logos = window.PRESS_LOGOS || {};
     function articleLink(className, source, text) {
+      const info = window.PRESS_ARCHIVE?.[source.getAttribute('href')] || window.PRESS_ARCHIVE?.[source.href];
+      if ((info?.projectAudit || (allFeatured && info?.personalAudit)) && !info.originalAvailable && !info.archiveVerified) return element('span', className, text);
       const a = element('a', className, text);
-      a.href = (window.PRESS_ARCHIVE?.[source.getAttribute('href')] || window.PRESS_ARCHIVE?.[source.href])?.main || source.href; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.href = info?.main || source.href; a.target = '_blank'; a.rel = 'noopener noreferrer';
       return a;
     }
     function archiveLinks(info) {
       const links = element('span', 'press-preserved-links');
-      [['Original', info.original], ['PDF', info.pdf]].forEach(([label, url], index) => {
+      if (info.projectAudit || (allFeatured && info.personalAudit)) {
+        const entries = [{label:'Original', url:info.originalAvailable ? info.original : null}, ...(info.archiveVerified ? [{label:'Web archive',url:info.archive}] : []), ...(info.pdf ? [{label:info.pdfLabel || 'PDF',url:info.pdf}] : [])];
+        entries.forEach(({label,url},index) => {
+          if (index) { const separator=element('span','press-source-separator','/'); separator.setAttribute('aria-hidden','true'); links.append(separator); }
+          if (!url) { const unavailable=element('del','press-source-unavailable',label); unavailable.title='Original unavailable'; links.append(unavailable); }
+          else { const link=element('a','',label); link.href=url; link.target='_blank'; link.rel='noopener noreferrer'; links.append(link); }
+        });
+        return links;
+      }
+      [[info.originalIsPublication ? 'Publication' : 'Original', info.original], ['PDF', info.pdf]].filter(([, url]) => Boolean(url)).forEach(([label, url], index) => {
         if (index) { const separator = element('span', 'press-source-separator', '/'); separator.setAttribute('aria-hidden', 'true'); links.append(separator); }
         const a = element('a', '', label); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; links.append(a);
       });
@@ -187,25 +213,37 @@
       const labelText = source.textContent.replace(/\s+/g, ' ').trim();
       const prefix = labelText.match(/^(.{2,40}?)\s+[-–—:]\s+(.+)$/);
       const redirectedHost = window.PRESS_REDIRECTS?.[source.href] ? new URL(window.PRESS_REDIRECTS[source.href]).hostname.replace(/^www\./, '') : host;
-      const outletLabel = previous?.tagName === 'STRONG' ? previous.textContent.replace(/\s*[-–—]\s*$/, '').trim() : prefix?.[1];
-      const brand = logos[redirectedHost] || (outletLabel ? logos['label:' + outletLabel.toLowerCase().replace(/[^a-z0-9]/g, '')] : null);
+      const outletLabel = previous?.tagName === 'STRONG' ? previous.textContent.replace(/\s*[-–—·]\s*$/, '').trim() : prefix?.[1];
+      const labelBrand = outletLabel ? logos['label:' + outletLabel.toLowerCase().replace(/[^a-z0-9]/g, '')] : null;
+      const brand = (allFeatured && labelBrand) || logos[redirectedHost] || labelBrand;
       const outlet = previous?.tagName === 'STRONG'
-        ? previous.textContent.replace(/\s*[-–—]\s*$/, '').trim() : (brand?.name || prefix?.[1] || host);
-      const headline = previous?.tagName !== 'STRONG' && prefix ? prefix[2] : labelText;
+        ? previous.textContent.replace(/\s*[-–—·]\s*$/, '').trim() : (brand?.name || prefix?.[1] || host);
+      const headline = preservation?.previewHeadline || (previous?.tagName !== 'STRONG' && prefix ? prefix[2] : labelText);
+      const headlineText = preservation?.previewIsDescription ? headline : '“' + headline + '”';
       const entry = element(index < featureCount ? 'article' : 'div', index < featureCount ? 'press-feature' : 'press-outlet press-logo-only');
       const mark = articleLink('press-wordmark-link', source);
-      mark.setAttribute('aria-label', outlet + ' — ' + source.textContent);
+      mark.setAttribute('aria-label', outlet + ' · ' + headline);
       if (brand) {
         const img = document.createElement('img');
         img.className = 'press-wordmark' + (brand.white ? ' press-white-original' : '');
         img.src = 'assets/icons/press/wordmarks/' + brand.file;
         img.alt = outlet; img.loading = 'eager';
         img.style.setProperty('--wordmark-width', (brand.width || 112) + 'px');
+        if (allFeatured) {
+          const fitMark = () => {
+            if (!img.naturalWidth || !img.naturalHeight) return;
+            const scale=Math.min(Math.min(brand.width || 112,140)/img.naturalWidth,36/img.naturalHeight);
+            img.style.width=`${img.naturalWidth*scale}px`;
+            img.style.height=`${img.naturalHeight*scale}px`;
+          };
+          img.addEventListener('load',fitMark);
+          if (img.complete) fitMark();
+        }
         mark.append(img);
       } else mark.textContent = outlet;
       entry.append(mark);
       if (index < featureCount) {
-        const headlineLink = articleLink('press-feature-headline', source, '“' + headline + '”');
+        const headlineLink = articleLink('press-feature-headline', source, headlineText);
         if (preservation) {
           const copy = element('div', 'press-feature-copy');
           copy.append(headlineLink, archiveLinks(preservation));
@@ -216,17 +254,26 @@
         const popup = element('div', 'press-outlet-popup');
         popup.id = 'corp-press-headline-' + index;
         popup.setAttribute('role', 'tooltip'); popup.setAttribute('aria-label', outlet);
-        popup.append(element('span', 'press-outlet-headline', '“' + headline + '”'));
+        popup.append(element('span', 'press-outlet-headline', headlineText));
         if (preservation) popup.append(archiveLinks(preservation));
         mark.setAttribute('aria-describedby', popup.id);
         mark.setAttribute('aria-expanded', 'false');
+        if (mark.tagName !== 'A') {
+          mark.tabIndex = 0; mark.setAttribute('role', 'button');
+          mark.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); positionPopup(); entry.classList.toggle('is-open'); mark.setAttribute('aria-expanded', String(entry.classList.contains('is-open'))); }
+          });
+        }
         mark.addEventListener('click', event => {
           if (innerWidth <= 760 || matchMedia('(hover: none)').matches) {
-            if (entry.classList.contains('is-open')) return;
+            if (entry.classList.contains('is-open')) {
+              if (mark.tagName !== 'A') { entry.classList.remove('is-open'); mark.setAttribute('aria-expanded', 'false'); }
+              return;
+            }
             event.preventDefault();
             const show = true;
             secondary.querySelectorAll('.is-open').forEach(item => {
-              item.classList.remove('is-open'); item.querySelector('a').setAttribute('aria-expanded', 'false');
+              item.classList.remove('is-open'); item.querySelector('.press-wordmark-link')?.setAttribute('aria-expanded', 'false');
             });
             entry.classList.toggle('is-open', show); mark.setAttribute('aria-expanded', String(show));
           }
@@ -244,6 +291,57 @@
     body.replaceChildren(featured, ...(allFeatured ? [] : [secondary]));
     body.classList.add('press-outlet-body', 'press-coverage');
   }
+  function compactAwards(body, showDetails = true) {
+    const original = body.cloneNode(true);
+    const source = body.innerHTML.replace(/<br\s*\/?\s*>/gi, '\n').replace(/<\/p>/gi, '\n');
+    const decoded = document.createElement('div'); decoded.innerHTML = source;
+    const groups = new Map();
+    for (const raw of decoded.textContent.split('\n').map(s => s.trim()).filter(Boolean)) {
+      const year = raw.match(/\b(?:19|20)\d{2}\b/)?.[0] || '';
+      let name = raw.split(/\s*\/\s*|\s+[-~]\s+/)[0].replace(/\b(?:19|20)\d{2}\b/g, '').trim();
+      if (/webby/i.test(raw)) name = 'Webby Awards';
+      if (/lovie/i.test(raw)) name = 'Lovie Awards';
+      if (/^clio/i.test(name)) name = 'Clio Awards';
+      if (/Featured in.*Game Changers/i.test(raw)) {
+        const bookLink = [...original.querySelectorAll('a')].find(link => /Game Changers/.test(link.textContent));
+        groups.set(name.toLowerCase() + year, {name, year, bookLink, book: true});
+        continue;
+      }
+      const match = raw.match(/Grand Prix|Wood Pencil|Graphite Pencil|Yellow Pencil|Black Pencil|White Pencil|Gold|Silver|Bronze|Shortlist|Finalist|Merit|Honoree|Nominee|In\s*book|In\s*Book|Webby Winner|Epica Award/i);
+      if (!match) continue;
+      let rank = match[0].toLowerCase();
+      rank = rank === 'webby winner' || rank === 'epica award' ? 'Winner' : /^in\s*book$/.test(rank) ? 'In Book' : rank.replace(/\b\w/g, c => c.toUpperCase());
+      const key = name.toLowerCase() + year;
+      if (!groups.has(key)) groups.set(key, {name, year, ranks: new Map(), links: []});
+      const g = groups.get(key); g.ranks.set(rank, (g.ranks.get(rank) || 0) + 1);
+    }
+    if (!groups.size) return;
+    const list = element('div', 'compact-awards');
+    const rankOrder = ['Grand Prix', 'Winner', 'Gold', 'Silver', 'Bronze', 'Black Pencil', 'Yellow Pencil', 'White Pencil', 'Graphite Pencil', 'Wood Pencil', 'Honoree', 'Nominee', 'In Book', 'Merit', 'Finalist', 'Shortlist'];
+    for (const g of groups.values()) {
+      const row = element('div', 'award-summary-row');
+      const label = element('span', 'award-body-year', g.name + (g.year ? ' ' + g.year : ''));
+      row.append(label);
+      const results = element('span', 'award-results');
+      if (g.book) {
+        const recognition = g.bookLink ? g.bookLink.cloneNode(true) : element('span', '', 'Game Changers');
+        recognition.textContent = 'Game Changers · Taschen';
+        results.append(recognition); row.append(results); list.append(row);
+        continue;
+      }
+      [...g.ranks].sort((a,b) => rankOrder.indexOf(a[0]) - rankOrder.indexOf(b[0])).forEach(([rank,count]) => {
+        const result = element('span', 'award-result');
+        const icon = element('span', 'award-medal award-medal-' + rank.toLowerCase().replace(/\s+/g,'-'));
+        icon.setAttribute('aria-hidden', 'true'); icon.textContent = rank === 'Grand Prix' || rank === 'Winner' ? '★' : '●';
+        result.append(icon, document.createTextNode((count > 1 ? count + ' ' : '') + rank)); results.append(result);
+      });
+      row.append(results); list.append(row);
+    }
+    const details = element('details', 'award-details');
+    details.append(element('summary', '', 'Full award details'), original);
+    body.replaceChildren(list, ...(showDetails ? [details] : [])); body.classList.add('compact-awards-body');
+  }
+
   function pressOutletPrototype(body, useIcons = false) {
     if (useIcons) return staticPressCoverage(body);
     const links = [...body.querySelectorAll('a')];
@@ -258,7 +356,7 @@
     links.forEach((source, index) => {
       const previous = source.previousElementSibling;
       const outlet = previous?.tagName === 'STRONG'
-        ? previous.textContent.replace(/\s*[-–—]\s*$/, '').trim()
+        ? previous.textContent.replace(/\s*[-–—·]\s*$/, '').trim()
         : (source.textContent.match(/^(.+?)\s+[-–—:]\s+/)?.[1] || new URL(source.href).hostname.replace(/^www\./, ''));
       const iconSource = useIcons && iconSources.find(([host]) => new URL(source.href).hostname.replace(/^www\./, '') === host);
       const entry = element('div', 'press-outlet');
@@ -275,7 +373,7 @@
         mark.append(icon);
       }
       mark.href = source.href; mark.target = '_blank'; mark.rel = 'noopener noreferrer';
-      mark.setAttribute('aria-label', outlet + ' — ' + source.textContent);
+      mark.setAttribute('aria-label', outlet + ' · ' + headline);
       const popup = element('div', 'press-outlet-popup');
       popup.id = 'press-outlet-' + index;
       const headline = element('span', 'press-outlet-headline', source.textContent);
@@ -389,7 +487,8 @@
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       let text;
       while ((text = walker.nextNode())) {
-        if (!text.textContent.trim() || text.parentElement.closest('.press-outlet-popup')) continue;
+        if (!text.textContent.trim() || text.parentElement.closest('.press-outlet-popup') ||
+            (text.parentElement.closest('details:not([open])') && !text.parentElement.closest('summary'))) continue;
         const style = getComputedStyle(text.parentElement);
         if (style.visibility === 'hidden' || style.display === 'none') continue;
         const range = document.createRange(); range.selectNodeContents(text);
@@ -433,6 +532,22 @@
           previous.style.setProperty('--section-tail-space', (extra + target - gap) + 'px');
         }
       }
+    }
+    if (['netflix-chill-airbnb-room', 'body-tech'].includes(header.closest('.project')?.dataset.projectId)) {
+      media.querySelectorAll('.project-media-divider').forEach(divider => {
+        divider.style.marginTop = '0px'; divider.style.marginBottom = '0px';
+        for (let pass = 0; pass < 2; pass++) {
+          const previous = divider.previousElementSibling, next = divider.nextElementSibling;
+          if (previous) {
+            const gap = visibleBounds(divider).top - visibleBounds(previous, true).bottom;
+            divider.style.marginTop = ((parseFloat(divider.style.marginTop) || 0) + target - gap) + 'px';
+          }
+          if (next) {
+            const gap = visibleBounds(next, true).top - visibleBounds(divider).bottom;
+            divider.style.marginBottom = ((parseFloat(divider.style.marginBottom) || 0) + target - gap) + 'px';
+          }
+        }
+      });
     }
     header.dataset.visibleSectionGap = target.toFixed(2);
   }
@@ -509,7 +624,14 @@
       card.href = `#${category.id}/${project.id}`;
       const cover = project.cover || project.images[0];
       if (cover) {
-        card.append(image(cover, index, '', true));
+        const preview = image(cover, index, '', true);
+        if (project.id === 'memelordz') {
+          preview.classList.add('memelordz-cover');
+          const logo = element('span', 'memelordz-cover-logo', 'Meme Lordz');
+          logo.setAttribute('aria-hidden', 'true');
+          preview.append(logo);
+        }
+        card.append(preview);
       } else {
         const preview = element('div', 'project-card-fallback');
         if (project.videos[0]?.local) {
@@ -524,13 +646,13 @@
         }
         card.append(preview);
       }
-      card.append(element('span', 'project-card-title', project.title));
+      card.append(projectLabel('span', 'project-card-title', project));
       grid.append(card);
     });
     overview.append(grid);
     return overview;
   }
-  function video(source, projectTitle) {
+  function video(source, projectTitle, {nativeEmbed = false} = {}) {
     const figure = element('figure', 'project-video');
     const shell = element('div', 'video-shell');
     const caption = element('p', 'video-link');
@@ -556,7 +678,9 @@
       iframe.allowFullscreen = true;
       shell.replaceChildren(iframe);
     }
-    if (source.local || source.direct) {
+    if (nativeEmbed && source.embed) {
+      embed();
+    } else if (source.local || source.direct) {
       const player = element('video', 'local-video');
       player.controls = true;
       player.playsInline = true;
@@ -587,7 +711,7 @@
       const poster = element('img', 'video-poster-image');
       poster.src = source.poster.src;
       if (source.poster.srcset) poster.srcset = source.poster.srcset;
-      poster.sizes = '(max-width: 520px) 100vw, (max-width: 1145px) 50vw, 360px';
+      poster.sizes = '(max-width: 760px) 100vw, 85vw';
       if (source.url?.includes('Hit65mcA4wk')) poster.sizes = '(max-width: 760px) 100vw, 85vw';
       poster.alt = '';
       poster.loading = 'lazy';
@@ -697,13 +821,71 @@
       document.title = `${title} — ${siteName}`;
       selectGroup(null);
       const page = element('section', 'info-page');
-      page.append(element('h1', 'project-title', title));
+      if (route === 'bio' && !/^<p><strong>(?:BIO|Short Bio)<\/strong><\/p>/.test(data.pages?.bio || '')) page.append(element('h1', 'project-title', title));
+      if (route === 'bio' && data.pages?.bio) {
+        const bio = element('div', 'project-description bio-copy');
+        bio.innerHTML = data.pages.bio;
+        const bioLabels = new Set(['BIO', 'Short Bio', 'Selected Exhibitions', 'Selected Clients', 'Awards']);
+        bio.querySelectorAll(':scope > p').forEach(paragraph => {
+          const label = paragraph.textContent.trim();
+          if (paragraph.children.length === 1 && paragraph.firstElementChild.tagName === 'STRONG' && bioLabels.has(label)) {
+            paragraph.replaceWith(element(['BIO', 'Short Bio'].includes(label) ? 'h1' : 'h2', 'project-notes-heading bio-section-heading', label));
+          }
+        });
+        page.classList.add('personal-bio');
+        page.append(bio);
+      }
       if (route === 'press' && data.pages?.press) {
         const links = element('div', 'project-description press-links');
         links.innerHTML = data.pages.press;
         page.classList.add('personal-press');
         staticPressCoverage(links, {allFeatured: true});
-        page.append(links);
+        page.append(element('h1', 'press-heading', 'PRESS'), links);
+        if (data.talks?.length) {
+          const talks = element('section', 'personal-talks');
+          talks.id = 'personal-talks';
+          const heading = element('h2', 'talks-heading', 'SELECTED TALKS'); talks.append(heading);
+          const list = element('div', 'talks-list');
+          data.talks.forEach(talk => {
+            const item = element('article', 'talk-entry');
+            const lead = element('div', 'talk-lead');
+            const event = element('h3', 'talk-event');
+            const primary = talk.links?.[0];
+            if (primary) {
+              const link = element('a', '', talk.event);
+              link.href=primary.url;link.target='_blank';link.rel='noopener noreferrer';
+              event.append(link);
+            } else event.textContent=talk.event;
+            lead.append(event);item.append(lead);
+            if (talk.image) {
+              const figure = element('figure', 'talk-photo'); const img = element('img');
+              img.src=talk.image;img.alt=talk.imageAlt;img.loading='lazy';img.decoding='async';
+              const frame = element('div', 'talk-photo-frame');
+              if (talk.imageCrop === 'offf-wordmark') frame.classList.add('talk-photo-frame--offf-wordmark');
+              if (talk.imagePosition) img.style.objectPosition = talk.imagePosition;
+              const photoSource=talk.links?.[1]?.url || talk.photoSource || primary?.url;
+              if (photoSource) {
+                const photoLink=element('a','talk-photo-link');photoLink.href=photoSource;
+                photoLink.target='_blank';photoLink.rel='noopener noreferrer';photoLink.append(img);frame.append(photoLink);
+              } else frame.append(img);
+              figure.append(frame);
+              if (talk.credit) {
+                const caption=element('figcaption');
+                const credit=element(talk.photoSource ? 'a' : 'span','',talk.credit);
+                if (talk.photoSource) {credit.href=talk.photoSource;credit.target='_blank';credit.rel='noopener noreferrer'}
+                caption.append(credit);figure.append(caption);
+              }
+              item.append(figure);
+            }
+            const summary = element('p', 'talk-summary');
+            summary.append(element('span', 'talk-title', talk.title));
+            summary.append(element('span', 'talk-meta', `${talk.date} · ${talk.location}`));
+            lead.append(summary);
+            item.append(element('p', 'talk-description', talk.detail));
+            list.append(item);
+          });
+          talks.append(list);page.append(talks);
+        }
       }
       content.append(page);
     } else if (category && category.id !== 'feed' && !projectId) {
@@ -744,7 +926,7 @@
         }
       }
       const introduction = element('section', 'project-introduction');
-      introduction.append(element('h1', 'project-title', project.title));
+      introduction.append(projectLabel('h1', 'project-title', project));
       if (project.description.trim()) {
         const description = element('div', 'project-description notes-body');
         description.innerHTML = project.description; introduction.append(description);
@@ -757,20 +939,29 @@
         ['awards', 'Awards', project.awards || '']
       ].forEach(([key, label, html]) => {
         if (!html.trim()) return;
+        if (['comic-sans-destroyer', 'gift-a-stranger'].includes(project.id) && key === 'links') textColumns = null;
         const section = element('section', 'project-notes' + (key === 'links' ? ' project-press' : ''));
         section.append(element('h2', 'project-notes-heading', label));
         const notes = element('div', 'notes-body'); notes.innerHTML = html;
         if (key === 'links') {
           const isDrake = ['drake-weather', 'sad-tweets', 'mood-chat', 'punch-a-monet', 'super-important-tweet', 'call-trump', 'bieber-art-map'].includes(project.id);
-          staticPressCoverage(notes, {featuredCount: project.id === 'maily-app' ? 6 : isDrake ? (['sad-tweets', 'punch-a-monet'].includes(project.id) ? 4 : ['mood-chat', 'super-important-tweet', 'call-trump', 'bieber-art-map'].includes(project.id) ? 3 : 6) : 3});
+          staticPressCoverage(notes, {featuredCount: project.id === 'netflix-chill-airbnb-room' ? 6 : ['iq-font', 'gift-a-stranger'].includes(project.id) ? 5 : ['comic-sans-destroyer', 'body-tech', 'macbook-selfie-stick'].includes(project.id) ? 4 : project.id === 'maily-app' ? 6 : isDrake ? (['sad-tweets', 'punch-a-monet'].includes(project.id) ? 4 : ['mood-chat', 'super-important-tweet', 'call-trump', 'bieber-art-map'].includes(project.id) ? 3 : 6) : 3});
           if (isDrake) notes.classList.add('drake-press');
         }
-        if (key === 'awards' && ['drake-weather', 'sad-tweets', 'mood-chat', 'super-important-tweet'].includes(project.id)) {
-          staticPressCoverage(notes, {allFeatured: true});
-          notes.classList.add('project-awards-list');
-        }
+        if (key === 'awards') { compactAwards(notes, project.id !== 'push-for-ultrabook'); notes.querySelector('details')?.addEventListener('toggle', () => requestAnimationFrame(equalizeProjectSectionSpacing)); }
         section.append(notes);
-        if (key === 'awards' && ['drake-weather', 'sad-tweets', 'mood-chat', 'super-important-tweet', 'maily-app'].includes(project.id)) {
+        if (key === 'awards' && ['talking-tree', 'iq-font'].includes(project.id)) {
+          const press = header.querySelector('.project-press');
+          if (press) {
+            const band = element('div', 'project-text-band project-press-with-awards');
+            const left = element('div', 'project-text-column');
+            const right = element('div', 'project-text-column');
+            press.replaceWith(band);
+            press.classList.remove('project-text-full', 'project-text-two-columns');
+            left.append(press); right.append(section); band.append(left, right);
+            textColumns = [left, right];
+          } else placeText(section, key);
+        } else if (key === 'awards' && ['drake-weather', 'sad-tweets', 'mood-chat', 'super-important-tweet', 'maily-app'].includes(project.id)) {
           const press = header.querySelector(project.id === 'maily-app' ? '.press-coverage' : '.drake-press');
           const logos = press?.querySelector('.press-coverage-secondary');
           if (logos) {
@@ -800,7 +991,7 @@
         } else if (item.type === 'video') {
           imageColumns = null;
           if (project.id === 'touch-interfaces') {
-            const player = video(item.source, project.title);
+            const player = video(item.source, project.title, {nativeEmbed: project.id === 'iq-font' && /vimeo\.com\/5233789/.test(item.source.url || '')});
             player.querySelector('.video-link')?.remove();
             if (touchVideoIndex < 2) {
               if (!touchMaterialGrid) {
@@ -821,9 +1012,18 @@
               section.append(portraitGrid);
               media.append(section);
             }
-            portraitGrid.append(video(item.source, project.title));
+            portraitGrid.append(video(item.source, project.title, {nativeEmbed: project.id === 'iq-font' && /vimeo\.com\/5233789/.test(item.source.url || '')}));
           } else {
-            const player = video(item.source, project.title);
+            const player = video(item.source, project.title, {nativeEmbed: project.id === 'iq-font' && /vimeo\.com\/5233789/.test(item.source.url || '')});
+            if (project.id === 'tinder-vr' && item.source.local) {
+              // Play the original Giphy animation at its native resolution without a large GIF download.
+              const loop = player.querySelector('video');
+              loop.muted = true; loop.loop = true;
+              loop.autoplay = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+              loop.controls = !loop.autoplay;
+              player.querySelector('.video-link')?.remove();
+              player.classList.add('media-wide');
+            }
             if (['punch-a-monet', 'hotline-bling-turrell-remix'].includes(project.id)) player.classList.add('media-wide');
             media.append(player);
           }
@@ -837,6 +1037,15 @@
             caption.textContent = titleStyle.quotes ? `"${item.title}"` : item.title;
             visual.append(caption);
           }
+          // Presentation hooks also apply to explicitly sized source images.
+          if (project.id === 'super-important-tweet') {
+            visual.classList.add(['sit-hero', 'sit-overview', 'sit-example'][imageIndex] || 'sit-detail');
+            if (imageIndex === 2) {
+              visual.querySelector('img').alt = 'Original project tweet mockup: Pope Francis, The Internet Is a Gift from God';
+              visual.querySelector('img').style.aspectRatio = '1396 / 788';
+            }
+          }
+          if (project.id === 'call-trump' && imageIndex === 1) visual.classList.add('call-trump-detail');
           const ratio = item.source.width / item.source.height || 1;
           if (typeof item.fullWidth === 'boolean') {
             visual.classList.toggle('media-wide', item.fullWidth);
@@ -880,7 +1089,7 @@
             media.append(visual);
           } else if (project.id === 'bieber-art-map') {
             visual.classList.add(['bieber-map', 'bieber-photo', 'bieber-rio', 'bieber-gold-coast'][imageIndex]);
-            visual.querySelector('img').alt = ['Bieber Art Map original map in a refreshed Safari frame', 'Restored Bieber Art Map promotional photograph', 'Reconstructed Rio location view using original archived website photographs', 'Reconstructed Gold Coast location view using original archived website photographs'][imageIndex];
+            visual.querySelector('img').alt = ['Bieber Art Map', 'Bieber Art Map promotional photograph', 'Bieber Art Map location in Rio', 'Bieber Art Map location in Gold Coast'][imageIndex];
             media.append(visual);
           } else if (project.id === 'call-trump') {
             visual.classList.add(imageIndex === 0 ? 'call-trump-hero' : 'call-trump-detail');
@@ -941,7 +1150,25 @@
           imageIndex += 1;
         }
       });
-      // Solve column widths from native image heights and the shared 18px gap.
+      // Adjacent half-width photographs share a height while retaining their full native canvas.
+      const halfImages = [...media.children].filter(figure => figure.tagName === 'FIGURE' &&
+        figure.querySelector('img.artwork') && !figure.classList.contains('media-wide'));
+      for (let i = 0; i < halfImages.length; i++) {
+        const first = halfImages[i], second = halfImages[i + 1];
+        if (!second || first.nextElementSibling !== second) continue;
+        // This project intentionally crops its earlier photographs to squares.
+        if (project.id === 'pc-liquid-cooled-nike-deluxe-og' &&
+            !first.querySelector('img[src$="1585998a82a7400f-941.webp"]')) continue;
+        const pair = element('div', 'project-aligned-pair');
+        [first, second].forEach((figure, index) => {
+          const image = figure.querySelector('img');
+          const styledRatio = (image.style.aspectRatio || getComputedStyle(image).aspectRatio).match(/^([\d.]+)\s*\/\s*([\d.]+)$/);
+          const ratio = styledRatio ? Number(styledRatio[1]) / Number(styledRatio[2]) : image.width / image.height;
+          pair.style.setProperty(index ? '--pair-second' : '--pair-first', `${ratio}fr`);
+        });
+        media.insertBefore(pair, first); pair.append(first, second); i++;
+      }
+      // Solve column widths from native image heights and the actual shared gutter.
       // This remains balanced at any desktop width without cropping images.
       media.querySelectorAll('.project-image-group').forEach(group => {
         const columns = [...group.children];
@@ -987,8 +1214,8 @@
         const total = sums[0] + sums[1];
         const percentage = 100 * sums[1] / total;
         if (percentage < 34 || percentage > 68) {group.classList.add('single-image-group'); return;}
-        const offset = 18 * (counts[1] - counts[0] - sums[1]) / total;
-        group.style.setProperty('--balanced-left', `calc(${percentage}% + ${offset}px)`);
+        const offset = (counts[1] - counts[0] - sums[1]) / total;
+        group.style.setProperty('--balanced-left', `calc(${percentage}% + ${offset} * var(--gallery-gap, 17.1px))`);
       });
       // Share the first gallery group's bounded proportions and exact gutter.
       const firstGroup = media.querySelector('.project-image-group:not(.single-image-group)');
@@ -1010,4 +1237,84 @@
   }
   window.addEventListener('hashchange', render);
   render();
+})();
+
+// Keep one page scrollbar and a stable starting edge for every content view.
+(() => {
+  const sidebar = document.querySelector('#sidebar');
+  const content = document.querySelector('#content');
+  const main = document.querySelector('#main');
+  const logo = sidebar?.querySelector('.brand-circle');
+  if (!sidebar || !content || !logo) return;
+  let frame = 0;
+  let logoInkTop = 0;
+  const ctx = document.createElement('canvas').getContext('2d');
+  function firstContentTop() {
+    const artwork = content.querySelector('.feed figure, .category-overview .project-card figure');
+    if (artwork) return artwork.getBoundingClientRect().top;
+    const walker = document.createTreeWalker(content, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    let text;
+    while (text = walker.nextNode()) {
+      if (!text.textContent.trim()) continue;
+      const style = getComputedStyle(text.parentElement);
+      if (style.display === 'none' || style.visibility === 'hidden') continue;
+      ctx.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      let firstLine = null;
+      let top = Infinity;
+      for (let i = 0; i < text.length; i++) {
+        if (!text.textContent[i].trim()) continue;
+        range.setStart(text, i); range.setEnd(text, i + 1);
+        const box = range.getBoundingClientRect();
+        if (!box.width || !box.height) continue;
+        if (firstLine === null) firstLine = box.top;
+        if (box.top > firstLine + 1) break;
+        const metrics = ctx.measureText(text.textContent[i]);
+        top = Math.min(top, box.bottom - metrics.fontBoundingBoxDescent - metrics.actualBoundingBoxAscent);
+      }
+      if (Number.isFinite(top)) return top;
+    }
+    return content.getBoundingClientRect().top;
+  }
+  function align() {
+    frame = 0;
+    if (!matchMedia('(min-width: 761px)').matches) {
+      main.style.removeProperty('--content-top-offset');
+      return;
+    }
+    sidebar.style.setProperty('--navigation-height', `${sidebar.getBoundingClientRect().height}px`);
+    const previous = parseFloat(main.style.getPropertyValue('--content-top-offset')) || 0;
+    const rect = logo.getBoundingClientRect();
+    const difference = (rect.top - sidebar.getBoundingClientRect().top + rect.height * logoInkTop) - (firstContentTop() + window.scrollY);
+    if (Number.isFinite(difference) && Math.abs(difference) > .25) {
+      main.style.setProperty('--content-top-offset', `${previous + difference}px`);
+    }
+  }
+  function schedule() {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(align);
+  }
+  new MutationObserver(schedule).observe(content, {childList: true, subtree: true});
+  window.addEventListener('resize', schedule);
+  new ResizeObserver(schedule).observe(sidebar);
+  content.addEventListener('load', schedule, true);
+  document.fonts.ready.then(async () => {
+    const copy = logo.cloneNode(true);
+    // The central animation never reaches the top of the circular lettering.
+    copy.querySelectorAll('image').forEach(image => image.remove());
+    copy.setAttribute('width', '300'); copy.setAttribute('height', '300');
+    const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)], {type:'image/svg+xml'}));
+    try {
+      const image = new Image(); image.src = url; await image.decode();
+      const canvas = document.createElement('canvas'); canvas.width = canvas.height = 300;
+      const context = canvas.getContext('2d', {willReadFrequently:true});
+      context.drawImage(image, 0, 0, 300, 300);
+      const pixels = context.getImageData(0, 0, 300, 300).data;
+      outer: for (let y = 0; y < 300; y++) for (let x = 0; x < 300; x++) {
+        if (pixels[(y * 300 + x) * 4 + 3] > 25) { logoInkTop = y / 300; break outer; }
+      }
+    } catch (error) { console.warn('Logo alignment measurement unavailable', error); }
+    finally { URL.revokeObjectURL(url); schedule(); }
+  });
+  schedule();
 })();
