@@ -2273,3 +2273,14 @@ body.image-rain-active .menu-cloud{display:block;}
  body:not(.weather-only) .weather-dock .rain-motion,
  body.weather-only.menu-open .weather-dock .rain-motion:not([hidden]){display:none!important;}
 }
+
+/* Anchor the landing composition to Safari's actual visible screen. */
+@media(max-width:760px){
+ body.weather-only .mobile-header{top:var(--phone-viewport-top,0px);bottom:auto;height:var(--phone-viewport-height,100dvh);}
+ body.weather-only #menu-toggle{top:calc(var(--phone-viewport-top,0px) + 20px);}
+ body.weather-only .image-rain-stage,body.weather-only #cloudscape{top:var(--phone-viewport-top,0px);bottom:auto;height:var(--phone-viewport-height,100dvh);}
+ body.weather-only .weather-dock{position:fixed;top:calc(var(--phone-viewport-top,0px) + var(--phone-viewport-height,100dvh));bottom:auto;transform:translateY(-100%);}
+ body.weather-only.image-rain-active{height:var(--phone-viewport-height,100dvh);min-height:0;overscroll-behavior:none;}
+ body.weather-only .weather-dock .rain-motion:not([hidden]){width:44px;height:24px;padding:2px 4px;font:12px/1 "Times New Roman",Times,serif;background:transparent;}
+ body.weather-only .weather-dock .rain-motion::before{display:none!important;}
+}

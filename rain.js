@@ -61,9 +61,24 @@
  function tick(now){frame=0;if(!active||paused||document.hidden||menuHidden())return;let dt=Math.min(.05,(now-last)/1000||0)*.9;last=now;while(dt>0){const step=Math.min(dt,1/60);clock+=step;physics(step);dt-=step;}paint(0);frame=requestAnimationFrame(tick);}
  function menuHidden(){return innerWidth<=760&&document.body.classList.contains('menu-open');}
  function schedule(){cancelAnimationFrame(frame);frame=0;last=performance.now();if(active&&!paused&&!document.hidden&&!menuHidden())frame=requestAnimationFrame(tick);}
- function label(){control.textContent=paused?'Play':'Pause';control.setAttribute('aria-label',paused?'Resume image rain':'Pause image rain');control.setAttribute('aria-pressed',String(paused));stage.dataset.paused=String(paused);}
+ function label(){control.textContent=paused?'Play':'Pauze';control.setAttribute('aria-label',paused?'Resume image rain':'Pause image rain');control.setAttribute('aria-pressed',String(paused));stage.dataset.paused=String(paused);}
  function route(){active=location.hash==='#weather';stage.hidden=!active;control.hidden=!active;document.body.classList.toggle('image-rain-active',active);if(active)resize();label();schedule();}
  control.addEventListener('click',()=>{paused=!paused;label();schedule();window.dispatchEvent(new CustomEvent('portfolio-motionchange',{detail:{paused}}));});
+ // Safari's visible viewport moves independently when its browser bars expand.
+ const visibleViewport=window.visualViewport;let viewportHeight=0;
+ function syncVisibleViewport(){
+  const root=document.documentElement;
+  if(innerWidth>760){root.style.removeProperty('--phone-viewport-height');root.style.removeProperty('--phone-viewport-top');return;}
+  const h=visibleViewport?.height||innerHeight,top=visibleViewport?.offsetTop||0;
+  root.style.setProperty('--phone-viewport-height',h+'px');root.style.setProperty('--phone-viewport-top',top+'px');
+  if(Math.abs(h-viewportHeight)>1){viewportHeight=h;if(active)resize();}
+ }
+ visibleViewport?.addEventListener('resize',syncVisibleViewport,{passive:true});
+ visibleViewport?.addEventListener('scroll',syncVisibleViewport,{passive:true});
+ window.addEventListener('resize',syncVisibleViewport,{passive:true});
+ window.addEventListener('pageshow',syncVisibleViewport);window.addEventListener('hashchange',syncVisibleViewport);
+ syncVisibleViewport();
+ if(window.ResizeObserver)new ResizeObserver(()=>{if(active)resize();}).observe(stage);
  new MutationObserver(schedule).observe(document.body,{attributes:true,attributeFilter:['class']});
  window.addEventListener('hashchange',route);window.addEventListener('resize',resize,{passive:true});window.addEventListener('pointermove',e=>{mouse=e.clientX/innerWidth-.5;},{passive:true});document.addEventListener('visibilitychange',schedule);window.addEventListener('pageshow',()=>{resize();schedule();});window.addEventListener('pagehide',()=>{cancelAnimationFrame(frame);frame=0;});window.addEventListener('focus',schedule);reduced.addEventListener('change',()=>{paused=reduced.matches;label();schedule();});route();
 })();
