@@ -4,7 +4,7 @@
  const dock=el('aside','weather-dock');dock.setAttribute('aria-label','Weather and display controls');
  const modebar=el('div','weather-modes');modebar.setAttribute('aria-label','Display mode');
  ['Weather','Feed'].forEach(name=>{const b=el('button','weather-mode',name);b.type='button';b.dataset.mode=name.toLowerCase();b.onclick=()=>window.setPortfolioDisplayMode(name.toLowerCase());modebar.append(b);});
- const badge=el('img','weather-hd-badge');badge.src='media/ultra-hd-gold-25.svg';badge.alt='4K Ultra HD';badge.width=228;badge.height=38;
+ const badge=el('img','weather-hd-badge');badge.src='media/ultra-hd-gold-outline-90.svg';badge.alt='4K Ultra HD';badge.width=228;badge.height=38;
  const ticker=el('button','weather-ticker');ticker.type='button';ticker.setAttribute('aria-pressed','false');
  const track=el('span','weather-ticker-track');track.setAttribute('aria-hidden','true');ticker.append(track);
  let tickerPaused=false,lastClock='';

@@ -2243,3 +2243,13 @@ body.image-rain-active .menu-cloud{display:block;}
  #navigation :is(.category-toggle,.info-link,.menu-separator){font-size:calc(var(--menu-font-size) * .80256);}
  .sidebar-heading .brand-circle{width:calc(1.056 * clamp(121.6px,calc(95px + 3.75vw),157.7px));}
 }
+
+
+/* Mobile motion remains controllable, including devices requesting reduced motion. */
+@media(max-width:760px){
+ body.weather-only .weather-dock{align-items:flex-end;}
+ body.weather-only .weather-dock .rain-motion:not([hidden]){display:inline-flex!important;align-items:center;justify-content:center;position:relative!important;min-width:64px;width:auto;height:44px;padding:8px 12px;margin-right:auto;border:1px solid currentColor;background:#fff;color:#000;font:16px/1 "Times New Roman",Times,serif;}
+ body.weather-only .weather-dock .rain-motion::before{display:none!important;}
+ body.weather-only .weather-dock .rain-motion[aria-pressed="true"]{background:var(--royal-blue);border-color:var(--royal-blue);color:#fff;}
+ .weather-dock .weather-hd-badge{width:146px;filter:none;transform:none;}
+}

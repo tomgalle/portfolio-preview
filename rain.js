@@ -46,7 +46,7 @@
   a.spin+=clamp(nx*18-ny*8,-22,22);b.spin-=clamp(nx*18+ny*8,-22,22);
   a.contactUntil=now+.65;b.contactUntil=now+.65;return true;
  }
- function resize(){if(!active)return;width=stage.clientWidth;height=stage.clientHeight;menuEdge=innerWidth>760?Math.min((document.querySelector('#sidebar')?.getBoundingClientRect().right||0)+32,width*.3):width*.055;const baseline=Math.max(5,Math.min(15,Math.round(width*height/130000)));const count=Math.max(4,Math.round(baseline*.9-1e-6));if(cards.length!==count){space.replaceChildren();cards=Array.from({length:count},(_,i)=>create(i));}cards.forEach(fit);distribute();paint(0);}
+ function resize(){if(!active)return;const previousWidth=width,previousHeight=height;let created=false;width=stage.clientWidth;height=stage.clientHeight;menuEdge=innerWidth>760?Math.min((document.querySelector('#sidebar')?.getBoundingClientRect().right||0)+32,width*.3):width*.055;const baseline=Math.max(5,Math.min(15,Math.round(width*height/130000)));const count=Math.max(4,Math.round(baseline*.9-1e-6));if(cards.length!==count){space.replaceChildren();cards=Array.from({length:count},(_,i)=>create(i));created=true;}cards.forEach(fit);if(created||previousWidth!==width||Math.abs(previousHeight-height)>160)distribute();paint(0);}
  function physics(dt){
   cards.forEach(c=>{const sway=Math.sin(clock*c.flutter+c.phase)*(innerWidth<=760?18:35);c.x+=sway-c.prevSway;c.prevSway=sway;c.vx+=-(c.x-c.anchor)*.035*dt;c.x+=c.vx*dt;c.y+=(c.speed+c.vy)*dt;c.vx*=Math.exp(-1.3*dt);c.vy*=Math.exp(-2.2*dt);c.spin+=(-c.wobble*18-c.spin*5)*dt;c.wobble=clamp(c.wobble+c.spin*dt,-15,15);const p=projection(c);if(p.y-p.h*.5>height+65)respawn(c);else if(p.x<-p.w*.05||p.x>width+p.w*.05){c.vx+=(p.x<0?1:-1)*60*dt;}});
   for(let i=0;i<cards.length;i++)for(let j=i+1;j<cards.length;j++){
@@ -61,9 +61,9 @@
  function tick(now){frame=0;if(!active||paused||document.hidden||menuHidden())return;let dt=Math.min(.05,(now-last)/1000||0)*.9;last=now;while(dt>0){const step=Math.min(dt,1/60);clock+=step;physics(step);dt-=step;}paint(0);frame=requestAnimationFrame(tick);}
  function menuHidden(){return innerWidth<=760&&document.body.classList.contains('menu-open');}
  function schedule(){cancelAnimationFrame(frame);frame=0;last=performance.now();if(active&&!paused&&!document.hidden&&!menuHidden())frame=requestAnimationFrame(tick);}
- function label(){control.textContent=paused?'Resume rain':'Pause rain';control.setAttribute('aria-label',paused?'Resume image rain':'Pause image rain');control.setAttribute('aria-pressed',String(paused));stage.dataset.paused=String(paused);}
+ function label(){control.textContent=paused?'Play':'Pause';control.setAttribute('aria-label',paused?'Resume image rain':'Pause image rain');control.setAttribute('aria-pressed',String(paused));stage.dataset.paused=String(paused);}
  function route(){active=location.hash==='#weather';stage.hidden=!active;control.hidden=!active;document.body.classList.toggle('image-rain-active',active);if(active)resize();label();schedule();}
  control.addEventListener('click',()=>{paused=!paused;label();schedule();});
  new MutationObserver(schedule).observe(document.body,{attributes:true,attributeFilter:['class']});
- window.addEventListener('hashchange',route);window.addEventListener('resize',resize,{passive:true});window.addEventListener('pointermove',e=>{mouse=e.clientX/innerWidth-.5;},{passive:true});document.addEventListener('visibilitychange',schedule);reduced.addEventListener('change',()=>{paused=reduced.matches;label();schedule();});route();
+ window.addEventListener('hashchange',route);window.addEventListener('resize',resize,{passive:true});window.addEventListener('pointermove',e=>{mouse=e.clientX/innerWidth-.5;},{passive:true});document.addEventListener('visibilitychange',schedule);window.addEventListener('pageshow',()=>{resize();schedule();});window.addEventListener('pagehide',()=>{cancelAnimationFrame(frame);frame=0;});window.addEventListener('focus',schedule);reduced.addEventListener('change',()=>{paused=reduced.matches;label();schedule();});route();
 })();

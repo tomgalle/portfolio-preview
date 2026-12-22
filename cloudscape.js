@@ -27,10 +27,13 @@ void main(){
  sky+=vec3(.13,.11,.07)*sun*(1.0-u_cloud)*(1.0-u_night);
  vec3 ro=vec3(.4,-.25,-3.0),rd=normalize(vec3(uv.x*.8,uv.y*mix(.45,.6,smoothstep(.55,1.1,aspect))+.56,1.35));
  vec3 accum=vec3(0);float opacity=0.0;float t=1.0;
+ // Clear skies and the sunny phone background need no expensive volume march.
+ if(u_cloud>.20){
  for(int i=0;i<34;i++){
    vec3 p=ro+rd*t;float d=density(p);
    if(d>.005){float lit=clamp(.86+(d-density(p+vec3(-.6,.65,-.3)))*1.5,.15,1.0);vec3 c=mix(vec3(.80,.86,.95),vec3(1.0,.997,.99),lit);c=mix(c,vec3(.71,.79,.90),u_night*.22);c*=1.0-u_storm*.035;float a=1.0-exp(-d*.31);accum+=(1.0-opacity)*a*c;opacity+=(1.0-opacity)*a;if(opacity>.98)break;}
    t+=.23;
+ }
  }
  // Break the volume into smaller patches with a more distinct cloud edge.
  float edgeField=fbm(vec3(st.x*7.0*cloudAspect-u_time*.008*u_wind,st.y*5.0,u_time*.003));
