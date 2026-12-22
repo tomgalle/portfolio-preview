@@ -2260,3 +2260,16 @@ body.image-rain-active .menu-cloud{display:block;}
  .rain-card-back{display:none;}
  .rain-card-front{-webkit-backface-visibility:visible;backface-visibility:visible;}
 }
+
+/* Compact phone motion icon, with an invisible extended touch target. */
+@media(max-width:760px){
+ body.weather-only .weather-dock .rain-motion:not([hidden]){min-width:0;width:26px;height:24px;padding:2px 4px;background:transparent;color:#000;font-size:0;}
+ body.weather-only .weather-dock .rain-motion::before{display:block!important;}
+ body.weather-only .weather-dock .rain-motion[aria-pressed="true"]{background:transparent;border-color:var(--royal-blue);color:var(--royal-blue);}
+ body.weather-only .weather-dock .rain-motion::after{content:"";position:absolute;inset:-11px -10px;}
+}
+
+@media(max-width:760px){
+ body:not(.weather-only) .weather-dock .rain-motion,
+ body.weather-only.menu-open .weather-dock .rain-motion:not([hidden]){display:none!important;}
+}

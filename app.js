@@ -91,8 +91,9 @@
   document.querySelectorAll('a[data-home-link]')
     .forEach(link => link.addEventListener('click', returnToFeed));
   const spinningIcons = [...document.querySelectorAll('.brand-yin-yang')];
-  const spinningLettering = [...document.querySelectorAll('.brand-circle text')];
+  const spinningLettering = [...document.querySelectorAll('.brand-circle text, .brand-circle .brand-lettering')];
   const reducedLogoMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let requestedLogoPause = null;
   let spinDirection = 1;
   let spinAngle = 0;
   let spinLastTime = null;
@@ -111,9 +112,14 @@
     if (spinFrame !== null) cancelAnimationFrame(spinFrame);
     spinFrame = null;
     spinLastTime = null;
-    if (!reducedLogoMotion.matches) spinFrame = requestAnimationFrame(animateLogo);
+    if (!(requestedLogoPause ?? reducedLogoMotion.matches)) spinFrame = requestAnimationFrame(animateLogo);
   }
-  reducedLogoMotion.addEventListener('change', updateLogoMotion);
+  reducedLogoMotion.addEventListener('change', () => { requestedLogoPause = null; updateLogoMotion(); });
+  window.addEventListener('portfolio-motionchange', event => {
+    if (typeof event.detail?.paused !== 'boolean') return;
+    requestedLogoPause = event.detail.paused;
+    updateLogoMotion();
+  });
   updateLogoMotion();
   document.querySelectorAll('a[data-home-link]')
     .forEach(link => link.addEventListener('click', event => {

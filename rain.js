@@ -63,7 +63,7 @@
  function schedule(){cancelAnimationFrame(frame);frame=0;last=performance.now();if(active&&!paused&&!document.hidden&&!menuHidden())frame=requestAnimationFrame(tick);}
  function label(){control.textContent=paused?'Play':'Pause';control.setAttribute('aria-label',paused?'Resume image rain':'Pause image rain');control.setAttribute('aria-pressed',String(paused));stage.dataset.paused=String(paused);}
  function route(){active=location.hash==='#weather';stage.hidden=!active;control.hidden=!active;document.body.classList.toggle('image-rain-active',active);if(active)resize();label();schedule();}
- control.addEventListener('click',()=>{paused=!paused;label();schedule();});
+ control.addEventListener('click',()=>{paused=!paused;label();schedule();window.dispatchEvent(new CustomEvent('portfolio-motionchange',{detail:{paused}}));});
  new MutationObserver(schedule).observe(document.body,{attributes:true,attributeFilter:['class']});
  window.addEventListener('hashchange',route);window.addEventListener('resize',resize,{passive:true});window.addEventListener('pointermove',e=>{mouse=e.clientX/innerWidth-.5;},{passive:true});document.addEventListener('visibilitychange',schedule);window.addEventListener('pageshow',()=>{resize();schedule();});window.addEventListener('pagehide',()=>{cancelAnimationFrame(frame);frame=0;});window.addEventListener('focus',schedule);reduced.addEventListener('change',()=>{paused=reduced.matches;label();schedule();});route();
 })();
