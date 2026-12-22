@@ -2253,3 +2253,10 @@ body.image-rain-active .menu-cloud{display:block;}
  body.weather-only .weather-dock .rain-motion[aria-pressed="true"]{background:var(--royal-blue);border-color:var(--royal-blue);color:#fff;}
  .weather-dock .weather-hd-badge{width:146px;filter:none;transform:none;}
 }
+
+/* Safari can paint a nested 3D card's back over its photograph. These phone
+   panels always face the camera, so render one photo face and retain the edges. */
+@media(max-width:760px){
+ .rain-card-back{display:none;}
+ .rain-card-front{-webkit-backface-visibility:visible;backface-visibility:visible;}
+}
