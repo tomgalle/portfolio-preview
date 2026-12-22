@@ -1,4 +1,4 @@
-name: Publish portfolio preview
+name: Publish portfolio
 on:
   push:
     branches: [main]
@@ -19,11 +19,14 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/configure-pages@v5
+      - name: Refresh public stock snapshot
+        run: python3 .github/scripts/refresh_stock_quotes.py media/stock-quotes-27.json
       - name: Prepare public website
         run: |
           mkdir public
-          cp index.html styles.css app.js content.js favicon.js press-logos.js .nojekyll robots.txt public/
+          cp index.html styles.css app.js content.js favicon.js press-logos.js cloudscape.js rain.js menu-cloud.js weather.js analytics.js .nojekyll robots.txt public/
           cp -R assets public/assets
+          cp -R media public/media
           if [ -d 246pm ]; then cp -R 246pm public/246pm; fi
           if [ -d Archive ]; then cp -R Archive public/Archive; fi
       - uses: actions/upload-pages-artifact@v4

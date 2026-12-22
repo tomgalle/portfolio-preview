@@ -1,5 +1,27 @@
 (() => {
   'use strict';
+  if (!location.hash) history.replaceState(null, '', '#weather');
+  // Display mode is independent of the current category or project route.
+  window.PORTFOLIO_DISPLAY_MODE = location.hash === '#feed' ? 'feed' : 'weather';
+  function syncHomeLinks() {
+    document.querySelectorAll('a[data-home-link]').forEach(link => { link.href = '#' + window.PORTFOLIO_DISPLAY_MODE; });
+  }
+  window.setPortfolioDisplayMode = next => {
+    if (!['feed', 'weather'].includes(next)) return;
+    window.PORTFOLIO_DISPLAY_MODE = next;
+    syncHomeLinks();
+    if (['', '#feed', '#weather'].includes(location.hash) && location.hash !== '#' + next) location.hash = next;
+    window.dispatchEvent(new CustomEvent('displaymodechange', {detail: {mode: next}}));
+  };
+  window.addEventListener('hashchange', () => {
+    const next = location.hash === '#feed' ? 'feed' : location.hash === '#weather' ? 'weather' : null;
+    if (next && next !== window.PORTFOLIO_DISPLAY_MODE) {
+      window.PORTFOLIO_DISPLAY_MODE = next;
+      window.dispatchEvent(new CustomEvent('displaymodechange', {detail: {mode: next}}));
+    }
+    syncHomeLinks();
+  });
+  syncHomeLinks();
   const data = window.PORTFOLIO;
   const siteName = 'TOMGALLE.COM';
   const navigation = document.querySelector('#navigation');
@@ -16,6 +38,16 @@
     if (text) node.textContent = text;
     return node;
   };
+  const mobileCategoryTitle = element('h1', 'mobile-category-title');
+  const mobileProjectBack = element('a', 'mobile-project-back', 'Back ←');
+  mobileProjectBack.setAttribute('aria-label', 'Back to category');
+  mobileProjectBack.hidden = true;
+  mobileProjectBack.addEventListener('click', event => {
+    if (mobile.matches && document.querySelector('.mobile-header').classList.contains('has-info')) {
+      event.preventDefault(); setMenu(true);
+    }
+  });
+  document.querySelector('.mobile-header').append(mobileCategoryTitle, mobileProjectBack);
   function projectLabel(tag, className, project) {
     const node = element(tag, className);
     const commissioned = data.categories.find(category => category.id === 'commissioned-work')?.projects.some(item => item.id === project.id);
@@ -50,11 +82,13 @@
   const returnToFeed = event => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    if (location.hash === '#feed' || !location.hash) render();
-    else location.hash = 'feed';
+    if (mobile.matches && event.currentTarget.closest('.mobile-header') && ['#weather','#feed'].includes(location.hash)) { setMenu(true); return; }
+    const home = event.currentTarget.hash || '#weather';
+    if (location.hash === home) render();
+    else location.hash = home.slice(1);
   };
   feedLink.addEventListener('click', returnToFeed);
-  document.querySelectorAll('.sidebar-heading a[href="#feed"], .mobile-header a[href="#feed"]')
+  document.querySelectorAll('a[data-home-link]')
     .forEach(link => link.addEventListener('click', returnToFeed));
   const spinningIcons = [...document.querySelectorAll('.brand-yin-yang')];
   const spinningLettering = [...document.querySelectorAll('.brand-circle text')];
@@ -81,7 +115,7 @@
   }
   reducedLogoMotion.addEventListener('change', updateLogoMotion);
   updateLogoMotion();
-  document.querySelectorAll('.sidebar-heading a[href="#feed"], .mobile-header a[href="#feed"]')
+  document.querySelectorAll('a[data-home-link]')
     .forEach(link => link.addEventListener('click', event => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       spinDirection *= -1;
@@ -92,8 +126,6 @@
     const section = element('section', 'nav-group');
     const toggle = element('button', 'category-toggle', category.title);
     toggle.type = 'button';
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-controls', `list-${category.id}`);
     const list = element('ul', 'project-list');
     list.id = `list-${category.id}`;
     list.hidden = true;
@@ -119,12 +151,8 @@
       list.append(item);
     });
     toggle.addEventListener('click', () => {
-      if (location.hash === `#${category.id}`) {
-        list.hidden = !list.hidden;
-        toggle.setAttribute('aria-expanded', String(!list.hidden));
-      } else {
-        location.hash = category.id;
-      }
+      if (location.hash === `#${category.id}`) render();
+      else location.hash = category.id;
     });
     section.append(toggle, list);
     menuSections.set(category.id, section);
@@ -154,6 +182,80 @@
   photoDetailFilters.style.cssText = 'position:absolute;width:0;height:0;pointer-events:none';
   photoDetailFilters.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;pointer-events:none"><defs><filter id="photo-detail-1430386" color-interpolation-filters="sRGB"><feConvolveMatrix order="3" kernelMatrix="0 -0.07 0 -0.07 1.28 -0.07 0 -0.07 0" divisor="1" edgeMode="duplicate" preserveAlpha="true"/></filter></defs></svg>';
   document.body.append(photoDetailFilters);
+  function giphyMessageExamples(stickers) {
+    const examples = element('div', 'giphy-message-examples');
+    examples.setAttribute('aria-label', 'Illustrative iMessage conversations using the original animated stickers');
+    const conversations = [
+      {name: 'Sam', kind: 'seen', index: 0, label: 'Seen', messages: [
+        ['in', 'You around?'], ['out', 'Are you still coming tonight?'], ['out', 'Hello?']
+      ]},
+      {name: 'Jules', kind: 'fomo', index: 3, label: 'Thank you for the FOMO', messages: [
+        ['out', 'How was your night?'], ['in', 'So good. Everyone came over.'], ['out', 'Everyone?']
+      ]},
+      {name: 'Alex', kind: 'rip', index: 19, label: 'RIP this convo', messages: [
+        ['in', 'Hey, how are you?'], ['out', 'Good, you?'], ['in', 'good']
+      ]},
+      {name: 'Morgan', kind: 'screenshotted', index: 2, label: 'Screenshotted', messages: [
+        ['in', 'Can I tell you a secret?'], ['out', 'Of course.'], ['in', 'Don’t screenshot this.']
+      ]},
+      {name: 'Jamie', kind: 'pray', index: 1, label: 'Pray for Reply', messages: [
+        ['out', 'Hey, how was your day?'], ['out', 'Want to get dinner this week?'], ['out', 'Friday?']
+      ]},
+      {name: 'Taylor', kind: 'depressed', index: 24, label: 'Depressed Message', messages: [
+        ['out', 'Want to hang out tonight?'], ['in', 'Can’t. Maybe next week?'], ['out', 'Yeah, sure.']
+      ]}
+    ];
+    conversations.forEach(conversation => {
+      const source = stickers[conversation.index]?.querySelector('img');
+      if (!source) return;
+      const card = element('figure', 'giphy-chat-example giphy-chat-' + conversation.kind);
+      card.setAttribute('aria-label', conversation.label + ': example conversation');
+      const app = element('div', 'giphy-chat-app');
+      const toolbar = element('div', 'giphy-chat-toolbar');
+      const back = element('span', 'giphy-chat-back', '‹');
+      back.setAttribute('aria-hidden', 'true');
+      const info = element('span', 'giphy-chat-info', 'i');
+      info.setAttribute('aria-hidden', 'true');
+      toolbar.append(back, element('span', 'giphy-chat-contact', conversation.name), info);
+      const transcript = element('div', 'giphy-chat-transcript');
+      transcript.append(element('p', 'giphy-chat-time', 'Today 9:41 AM'));
+      let sticker;
+      conversation.messages.forEach(([direction, message], index) => {
+        const row = element('div', 'giphy-chat-row giphy-chat-' + direction);
+        const attachment = element('div', 'giphy-chat-attachment');
+        attachment.append(element('p', 'giphy-chat-bubble', message));
+        if (index === conversation.messages.length - 1) {
+          sticker = element('img', 'giphy-chat-sticker');
+          sticker.src = source.getAttribute('src');
+          sticker.width = 480; sticker.height = 480;
+          sticker.alt = conversation.label + ' animated sticker attached to this message';
+          sticker.decoding = 'async';
+          attachment.append(sticker);
+        }
+        row.append(attachment); transcript.append(row);
+      });
+      const composer = element('div', 'giphy-chat-composer');
+      composer.setAttribute('aria-hidden', 'true');
+      composer.append(element('span', 'giphy-chat-camera'), element('span', 'giphy-chat-app-icon', 'Ⓐ'), element('span', 'giphy-chat-input', 'iMessage'));
+      app.append(toolbar, transcript, composer);
+      const caption = element('figcaption', 'giphy-chat-caption');
+      const replay = element('button', 'giphy-chat-replay', 'Replay');
+      replay.type = 'button';
+      replay.setAttribute('aria-label', 'Replay ' + conversation.label + ' sticker placement');
+      replay.addEventListener('click', () => {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        sticker.getAnimations().forEach(animation => animation.cancel());
+        sticker.animate([
+          {transform: 'translateY(95px) scale(.45) rotate(0deg)', opacity: .25},
+          {transform: getComputedStyle(sticker).transform, opacity: 1}
+        ], {duration: 650, easing: 'cubic-bezier(.2,.7,.2,1)'});
+      });
+      caption.append(replay);
+      card.append(app, caption); examples.append(card);
+    });
+    return examples;
+  }
+
   function image(asset, index, alt = '', thumbnail = false) {
     const figure = element('figure');
     const img = element('img', 'artwork');
@@ -609,17 +711,30 @@
   });
   function selectGroup(categoryId) {
     groups.forEach((group, id) => {
-      const expanded = id === categoryId;
-      group.list.hidden = !expanded;
-      group.toggle.setAttribute('aria-expanded', String(expanded));
-      group.toggle.dataset.active = String(expanded);
+      const active = id === categoryId;
+      group.list.hidden = true;
+      group.toggle.removeAttribute('aria-expanded');
+      group.toggle.removeAttribute('aria-controls');
+      group.toggle.dataset.active = String(active);
     });
   }
   function categoryOverview(category) {
     const overview = element('section', 'category-overview');
     overview.setAttribute('aria-label', category.title);
+    const mobileHeading = element('header', 'category-mobile-heading');
+    const back = element('button', 'category-mobile-back', 'Back ←');
+    back.type = 'button'; back.setAttribute('aria-label', 'Back to menu');
+    back.onclick = () => menuToggle.click();
+    mobileHeading.append(back);
+    overview.append(mobileHeading);
     const grid = element('div', 'project-grid');
-    category.projects.filter(project => !project.hidden).forEach((project, index) => {
+    const shownProjects = category.projects.filter(project => !project.hidden);
+    if (category.id === 'website-apps') {
+      const meme = shownProjects.findIndex(project => project.id === 'memelordz');
+      const tweet = shownProjects.findIndex(project => project.id === 'super-important-tweet');
+      if (meme >= 0 && tweet >= 0) [shownProjects[meme], shownProjects[tweet]] = [shownProjects[tweet], shownProjects[meme]];
+    }
+    shownProjects.forEach((project, index) => {
       const card = element('a', 'project-card');
       card.href = `#${category.id}/${project.id}`;
       const cover = project.cover || project.images[0];
@@ -646,7 +761,32 @@
         }
         card.append(preview);
       }
-      card.append(projectLabel('span', 'project-card-title', project));
+      const fileTitle = projectLabel('span', 'project-card-title', project);
+      if (project.id === 'what-if-we-kissed-at-the-intersection-of-art-technology') {
+        const parts = project.title.split(' intersection ');
+        fileTitle.replaceChildren(element('span', 'project-file-title-line', parts[0] + ' '), element('span', 'project-file-title-line', 'intersection ' + parts[1]));
+      }
+      if (['corp-gear', 'crucified-fidget-spinner', 'iphone-geta',
+        'drake-weather', 'sad-tweets', 'punch-a-monet', 'mood-chat',
+        '1000000-for-iphone', 'call-trump', 'twofourtysixpm', 'super-important-tweet',
+        'organic-iphone-cases', 'seen', 'vr-hug', 'desktops', 'charging-shoe-laces',
+        'hotline-bling-turrell-remix', 'discomfort', 'body-tech', 'touch-interfaces',
+        'macbook-selfie-stick', 'netflix-chill-airbnb-room', 'tinder-vr',
+        'oil-water-do-not-mix', 'iq-font', 'let-it-ring', 'talking-tree', 'car-dance-party', 'gift-a-stranger',
+        'pc-liquid-cooled-nike-deluxe-og', 'goodbye-unfollower', 'devon-ss17-presentation', 'maily-app'].includes(project.id)) {
+        fileTitle.classList.add('has-project-badges');
+        if (fileTitle.querySelector('.commissioned-brand')) fileTitle.classList.add('has-commissioned-viral');
+        const name = element('span', 'project-file-name');
+        name.append(...fileTitle.childNodes);
+        const annotations = element('span', 'project-file-annotations');
+        name.append(annotations); fileTitle.replaceChildren(name);
+        const badge = document.createElement('img');
+        badge.className = 'project-viral-badge';
+        badge.src = 'media/icons/viral-hit.svg'; badge.alt = 'Viral hit';
+        badge.width = 96; badge.height = 30;
+        annotations.append(badge);
+      }
+      card.append(fileTitle);
       grid.append(card);
     });
     overview.append(grid);
@@ -746,7 +886,7 @@
       if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     }
   });
-  mobile.addEventListener('change', () => { setMenu(false); main.inert = false; });
+  mobile.addEventListener('change', () => { setMenu(false); main.inert = false; const id = location.hash.slice(1).split('/')[0]; selectGroup(groups.has(id) ? id : null); document.querySelector('.mobile-header>a[data-home-link]').setAttribute('aria-label', mobile.matches && ['weather','feed'].includes(id) ? 'Open menu' : 'TOMGALLE.COM · Home'); });
   function shuffledFeed() {
     const assets = [...data.feed];
     for (let index = assets.length - 1; index > 0; index--) {
@@ -766,6 +906,8 @@
     const updateControl = () => {
       control.textContent = enabled ? 'Pause scroll' : 'Resume scroll';
       control.setAttribute('aria-label', enabled ? 'Pause automatic scrolling' : 'Resume automatic scrolling');
+      control.setAttribute('aria-pressed', String(!enabled));
+      control.title = control.getAttribute('aria-label');
     };
     control.addEventListener('click', () => {
       enabled = !enabled;
@@ -777,7 +919,9 @@
       updateControl();
     });
     updateControl();
-    content.append(control);
+    const dock = document.querySelector('.weather-dock');
+    if (dock) dock.insertBefore(control, dock.querySelector('.weather-hd-badge'));
+    else content.append(control);
     const interaction = () => { pauseUntil = performance.now() + 4000; };
     const events = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
     events.forEach(event => window.addEventListener(event, interaction, {passive: true}));
@@ -801,6 +945,7 @@
     return () => {
       cancelAnimationFrame(frame);
       events.forEach(event => window.removeEventListener(event, interaction));
+      control.remove();
     };
   }
   function render() {
@@ -811,6 +956,18 @@
     const [categoryId, projectId] = route.split('/');
     const category = data.categories.find(c => c.id === categoryId);
     const project = category?.projects.find(p => p.id === projectId);
+    const categoryPage = !!category && category.id !== 'feed' && !projectId;
+    document.querySelector('.mobile-header>a[data-home-link]').setAttribute('aria-label', mobile.matches && ['weather','feed'].includes(route) ? 'Open menu' : 'TOMGALLE.COM · Home');
+    document.querySelector('.mobile-header').classList.toggle('has-category', categoryPage);
+    document.querySelector('.mobile-header').classList.toggle('has-project', !!project);
+    document.querySelector('.mobile-header').classList.toggle('has-info', route === 'bio' || route === 'press');
+    const infoPage = route === 'bio' || route === 'press';
+    mobileProjectBack.hidden = !project && !infoPage;
+    mobileProjectBack.setAttribute('aria-label', infoPage ? 'Back to menu' : 'Back to category');
+    if (project) mobileProjectBack.href = '#' + category.id;
+    else if (infoPage) mobileProjectBack.href = '#' + window.PORTFOLIO_DISPLAY_MODE;
+    mobileCategoryTitle.hidden = !categoryPage;
+    mobileCategoryTitle.textContent = categoryPage ? category.title : '';
     navigation.querySelectorAll('[aria-current]').forEach(a => a.removeAttribute('aria-current'));
     const selected = [...navigation.querySelectorAll('a')].find(a => a.hash === `#${route}`);
     if (selected) selected.setAttribute('aria-current', 'page');
@@ -893,13 +1050,17 @@
       selectGroup(category.id);
       groups.get(category.id).toggle.setAttribute('aria-current', 'page');
       content.append(categoryOverview(category));
+    } else if (route === 'weather') {
+      document.title = 'Weather · TOMGALLE.COM';
+      selectGroup(null);
+      const scene = element('div', 'rain-feed-mount');scene.setAttribute('aria-label','3D image rain');content.append(scene);
     } else if (route === 'feed' || !project) {
       document.title = siteName;
       selectGroup(null);
       feedLink.setAttribute('aria-current', 'page');
       const feed = element('div', 'feed');
       feed.setAttribute('aria-label', 'Visual feed');
-      shuffledFeed().forEach((asset, index) => feed.append(image(asset, index, `Visual work by Tom Galle, image ${index + 1}`)));
+      shuffledFeed().forEach((asset,index)=>feed.append(image(asset,index,`Visual work by Tom Galle, image ${index+1}`)));
       content.append(feed);
     } else {
       document.title = `${project.title} — ${siteName}`;
@@ -1150,8 +1311,11 @@
           imageIndex += 1;
         }
       });
+      if (project.id === 'giphy-read-receipts') {
+        media.prepend(giphyMessageExamples([...media.querySelectorAll(':scope > figure')]));
+      }
       // Adjacent half-width photographs share a height while retaining their full native canvas.
-      const halfImages = [...media.children].filter(figure => figure.tagName === 'FIGURE' &&
+      const halfImages = project.id === 'giphy-read-receipts' ? [] : [...media.children].filter(figure => figure.tagName === 'FIGURE' &&
         figure.querySelector('img.artwork') && !figure.classList.contains('media-wide'));
       for (let i = 0; i < halfImages.length; i++) {
         const first = halfImages[i], second = halfImages[i + 1];

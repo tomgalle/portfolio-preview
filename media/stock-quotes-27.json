@@ -1,0 +1,1102 @@
+{
+  "retrievedAt": "2026-12-22T19:31:16.223376+00:00",
+  "source": "Yahoo Finance public delayed quotes; issuer/exchange sources for symbol-only entries",
+  "countries": {
+    "US": [
+      {
+        "symbol": "GME",
+        "name": "GameStop",
+        "verifiedName": "GameStop Corp.",
+        "currency": "USD",
+        "price": 20.36,
+        "changePercent": 0.197,
+        "quoteTime": 1797967867,
+        "timezone": "America/New_York",
+        "exchange": "NYSE",
+        "source": "https://finance.yahoo.com/quote/GME/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/GME?range=1d&interval=1d"
+      },
+      {
+        "symbol": "CROX",
+        "name": "Crocs",
+        "verifiedName": "Crocs, Inc.",
+        "currency": "USD",
+        "price": 142.58,
+        "changePercent": -1.034,
+        "quoteTime": 1797967857,
+        "timezone": "America/New_York",
+        "exchange": "NasdaqGS",
+        "source": "https://finance.yahoo.com/quote/CROX/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/CROX?range=1d&interval=1d"
+      },
+      {
+        "symbol": "RBLX",
+        "name": "Roblox",
+        "verifiedName": "Roblox Corporation",
+        "currency": "USD",
+        "price": 75.31,
+        "changePercent": -3.548,
+        "quoteTime": 1797967871,
+        "timezone": "America/New_York",
+        "exchange": "NYSE",
+        "source": "https://finance.yahoo.com/quote/RBLX/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/RBLX?range=1d&interval=1d"
+      }
+    ],
+    "JP": [
+      {
+        "symbol": "7974.T",
+        "name": "Nintendo",
+        "verifiedName": "Nintendo Co., Ltd.",
+        "currency": "JPY",
+        "price": 9181.0,
+        "changePercent": -0.853,
+        "quoteTime": 1797921000,
+        "timezone": "Asia/Tokyo",
+        "exchange": "Tokyo",
+        "source": "https://finance.yahoo.com/quote/7974.T/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/7974.T?range=1d&interval=1d"
+      },
+      {
+        "symbol": "7832.T",
+        "name": "Bandai Namco",
+        "verifiedName": "BANDAI NAMCO Holdings Inc.",
+        "currency": "JPY",
+        "price": 7338.0,
+        "changePercent": 0.866,
+        "quoteTime": 1797921000,
+        "timezone": "Asia/Tokyo",
+        "exchange": "Tokyo",
+        "source": "https://finance.yahoo.com/quote/7832.T/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/7832.T?range=1d&interval=1d"
+      },
+      {
+        "symbol": "9766.T",
+        "name": "Konami",
+        "verifiedName": "Konami Group Corporation",
+        "currency": "JPY",
+        "price": 32600.0,
+        "changePercent": 1.558,
+        "quoteTime": 1797921000,
+        "timezone": "Asia/Tokyo",
+        "exchange": "Tokyo",
+        "source": "https://finance.yahoo.com/quote/9766.T/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/9766.T?range=1d&interval=1d"
+      }
+    ],
+    "GB": [
+      {
+        "symbol": "GRG.L",
+        "name": "Greggs",
+        "verifiedName": "Greggs plc",
+        "currency": "GBp",
+        "price": 2224.0,
+        "changePercent": 0.18,
+        "quoteTime": 1797957331,
+        "timezone": "Europe/London",
+        "exchange": "LSE",
+        "source": "https://finance.yahoo.com/quote/GRG.L/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/GRG.L?range=1d&interval=1d"
+      },
+      {
+        "symbol": "GAW.L",
+        "name": "Games Workshop",
+        "verifiedName": "Games Workshop Group PLC",
+        "currency": "GBp",
+        "price": 14790.0,
+        "changePercent": 0.0,
+        "quoteTime": 1797957300,
+        "timezone": "Europe/London",
+        "exchange": "LSE",
+        "source": "https://finance.yahoo.com/quote/GAW.L/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/GAW.L?range=1d&interval=1d"
+      },
+      {
+        "symbol": "DOCS.L",
+        "name": "Dr. Martens",
+        "verifiedName": "Dr. Martens plc",
+        "currency": "GBp",
+        "price": 40.8,
+        "changePercent": -4.561,
+        "quoteTime": 1797957312,
+        "timezone": "Europe/London",
+        "exchange": "LSE",
+        "source": "https://finance.yahoo.com/quote/DOCS.L/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/DOCS.L?range=1d&interval=1d"
+      }
+    ],
+    "DE": [
+      {
+        "symbol": "BIRK",
+        "name": "Birkenstock",
+        "verifiedName": "Birkenstock Holding plc",
+        "currency": "USD",
+        "price": 27.47,
+        "changePercent": 2.043,
+        "quoteTime": 1797967850,
+        "timezone": "America/New_York",
+        "exchange": "NYSE",
+        "source": "https://finance.yahoo.com/quote/BIRK/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/BIRK?range=1d&interval=1d"
+      },
+      {
+        "symbol": "BOSS.DE",
+        "name": "Hugo Boss",
+        "verifiedName": "Hugo Boss AG",
+        "currency": "EUR",
+        "price": 37.83,
+        "changePercent": 0.079,
+        "quoteTime": 1797957310,
+        "timezone": "Europe/Berlin",
+        "exchange": "XETRA",
+        "source": "https://finance.yahoo.com/quote/BOSS.DE/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/BOSS.DE?range=1d&interval=1d"
+      },
+      {
+        "symbol": "PUM.DE",
+        "name": "Puma",
+        "verifiedName": "PUMA SE",
+        "currency": "EUR",
+        "price": 18.265,
+        "changePercent": -0.082,
+        "quoteTime": 1797957328,
+        "timezone": "Europe/Berlin",
+        "exchange": "XETRA",
+        "source": "https://finance.yahoo.com/quote/PUM.DE/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/PUM.DE?range=1d&interval=1d"
+      }
+    ],
+    "FR": [
+      {
+        "symbol": "UBI.PA",
+        "name": "Ubisoft",
+        "verifiedName": "Ubisoft Entertainment SA",
+        "currency": "EUR",
+        "price": 4.199,
+        "changePercent": 2.24,
+        "quoteTime": 1797957327,
+        "timezone": "Europe/Paris",
+        "exchange": "Paris",
+        "source": "https://finance.yahoo.com/quote/UBI.PA/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/UBI.PA?range=1d&interval=1d"
+      },
+      {
+        "symbol": "MC.PA",
+        "name": "LVMH",
+        "verifiedName": "LVMH Moët Hennessy - Louis Vuitton, Société Européenne",
+        "currency": "EUR",
+        "price": 367.5,
+        "changePercent": -0.622,
+        "quoteTime": 1797957402,
+        "timezone": "Europe/Paris",
+        "exchange": "Paris",
+        "source": "https://finance.yahoo.com/quote/MC.PA/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/MC.PA?range=1d&interval=1d"
+      }
+    ],
+    "BE": [
+      {
+        "symbol": "LOTB.BR",
+        "name": "Lotus Bakeries",
+        "verifiedName": "Lotus Bakeries NV",
+        "currency": "EUR",
+        "price": 14520.0,
+        "changePercent": 0.138,
+        "quoteTime": 1797957311,
+        "timezone": "Europe/Brussels",
+        "exchange": "Brussels",
+        "source": "https://finance.yahoo.com/quote/LOTB.BR/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/LOTB.BR?range=1d&interval=1d"
+      },
+      {
+        "symbol": "ABI.BR",
+        "name": "AB InBev",
+        "verifiedName": "Anheuser-Busch InBev SA/NV",
+        "currency": "EUR",
+        "price": 70.54,
+        "changePercent": 0.542,
+        "quoteTime": 1797957363,
+        "timezone": "Europe/Brussels",
+        "exchange": "Brussels",
+        "source": "https://finance.yahoo.com/quote/ABI.BR/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/ABI.BR?range=1d&interval=1d"
+      }
+    ],
+    "ZA": [
+      {
+        "symbol": "NPN.JO",
+        "name": "Naspers",
+        "verifiedName": "Naspers Limited",
+        "currency": "ZAc",
+        "price": 70685.0,
+        "changePercent": -0.854,
+        "quoteTime": 1797952195,
+        "timezone": "Africa/Johannesburg",
+        "exchange": "Johannesburg",
+        "source": "https://finance.yahoo.com/quote/NPN.JO/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/NPN.JO?range=1d&interval=1d"
+      },
+      {
+        "symbol": "SOL.JO",
+        "name": "Sasol",
+        "verifiedName": "Sasol Limited",
+        "currency": "ZAc",
+        "price": 19740.0,
+        "changePercent": 0.776,
+        "quoteTime": 1797951755,
+        "timezone": "Africa/Johannesburg",
+        "exchange": "Johannesburg",
+        "source": "https://finance.yahoo.com/quote/SOL.JO/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/SOL.JO?range=1d&interval=1d"
+      },
+      {
+        "symbol": "SHP.JO",
+        "name": "Shoprite",
+        "verifiedName": "Shoprite Holdings Ltd",
+        "currency": "ZAc",
+        "price": 35800.0,
+        "changePercent": 1.316,
+        "quoteTime": 1797951732,
+        "timezone": "Africa/Johannesburg",
+        "exchange": "Johannesburg",
+        "source": "https://finance.yahoo.com/quote/SHP.JO/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/SHP.JO?range=1d&interval=1d"
+      }
+    ],
+    "NL": [
+      {
+        "symbol": "HEIA.AS",
+        "name": "Heineken",
+        "verifiedName": "Heineken N.V.",
+        "currency": "EUR",
+        "price": 82.16,
+        "changePercent": 0.416,
+        "quoteTime": 1797957316,
+        "timezone": "Europe/Amsterdam",
+        "exchange": "Amsterdam",
+        "source": "https://finance.yahoo.com/quote/HEIA.AS/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/HEIA.AS?range=1d&interval=1d"
+      },
+      {
+        "symbol": "UMG.AS",
+        "name": "Universal Music",
+        "verifiedName": "Universal Music Group N.V.",
+        "currency": "EUR",
+        "price": 18.1,
+        "changePercent": 1.571,
+        "quoteTime": 1797957455,
+        "timezone": "Europe/Amsterdam",
+        "exchange": "Amsterdam",
+        "source": "https://finance.yahoo.com/quote/UMG.AS/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/UMG.AS?range=1d&interval=1d"
+      }
+    ],
+    "IT": [
+      {
+        "symbol": "RACE",
+        "name": "Ferrari",
+        "verifiedName": "Ferrari N.V.",
+        "currency": "USD",
+        "price": 409.943,
+        "changePercent": 1.353,
+        "quoteTime": 1797967865,
+        "timezone": "America/New_York",
+        "exchange": "NYSE",
+        "source": "https://finance.yahoo.com/quote/RACE/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/RACE?range=1d&interval=1d"
+      },
+      {
+        "symbol": "PIRC.MI",
+        "name": "Pirelli",
+        "verifiedName": "Pirelli & C. S.p.A.",
+        "currency": "EUR",
+        "price": 6.385,
+        "changePercent": 0.71,
+        "quoteTime": 1797957318,
+        "timezone": "Europe/Rome",
+        "exchange": "Milan",
+        "source": "https://finance.yahoo.com/quote/PIRC.MI/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/PIRC.MI?range=1d&interval=1d"
+      },
+      {
+        "symbol": "JUVE.MI",
+        "name": "Juventus",
+        "verifiedName": "Juventus Football Club S.p.A.",
+        "currency": "EUR",
+        "price": 1.639,
+        "changePercent": 5.064,
+        "quoteTime": 1797957304,
+        "timezone": "Europe/Rome",
+        "exchange": "Milan",
+        "source": "https://finance.yahoo.com/quote/JUVE.MI/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/JUVE.MI?range=1d&interval=1d"
+      }
+    ],
+    "ES": [
+      {
+        "symbol": "ITX.MC",
+        "name": "Inditex",
+        "verifiedName": "Industria de Diseño Textil, S.A.",
+        "currency": "EUR",
+        "price": 59.26,
+        "changePercent": 0.543,
+        "quoteTime": 1797957327,
+        "timezone": "Europe/Madrid",
+        "exchange": "MCE",
+        "source": "https://finance.yahoo.com/quote/ITX.MC/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/ITX.MC?range=1d&interval=1d"
+      },
+      {
+        "symbol": "PUIG.MC",
+        "name": "Puig",
+        "verifiedName": "Puig Brands, S.A.",
+        "currency": "EUR",
+        "price": 21.34,
+        "changePercent": -0.187,
+        "quoteTime": 1797957327,
+        "timezone": "Europe/Madrid",
+        "exchange": "MCE",
+        "source": "https://finance.yahoo.com/quote/PUIG.MC/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/PUIG.MC?range=1d&interval=1d"
+      }
+    ],
+    "PT": [
+      {
+        "symbol": "JMT.LS",
+        "name": "Jeronimo Martins",
+        "verifiedName": "Jerónimo Martins, SGPS, S.A.",
+        "currency": "EUR",
+        "price": 19.01,
+        "changePercent": 2.812,
+        "quoteTime": 1797957303,
+        "timezone": "Europe/Lisbon",
+        "exchange": "Lisbon",
+        "source": "https://finance.yahoo.com/quote/JMT.LS/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/JMT.LS?range=1d&interval=1d"
+      },
+      {
+        "symbol": "CTT.LS",
+        "name": "CTT",
+        "verifiedName": "CTT - Correios De Portugal, S.A.",
+        "currency": "EUR",
+        "price": 5.4,
+        "changePercent": 0.746,
+        "quoteTime": 1797957320,
+        "timezone": "Europe/Lisbon",
+        "exchange": "Lisbon",
+        "source": "https://finance.yahoo.com/quote/CTT.LS/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/CTT.LS?range=1d&interval=1d"
+      }
+    ],
+    "IS": [
+      {
+        "symbol": "ICEAIR.IC",
+        "name": "Icelandair",
+        "verifiedName": "Icelandair Group hf.",
+        "currency": "ISK",
+        "price": 0.626,
+        "changePercent": 0.968,
+        "quoteTime": 1797953393,
+        "timezone": "Europe/London",
+        "exchange": "Iceland",
+        "source": "https://finance.yahoo.com/quote/ICEAIR.IC/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/ICEAIR.IC?range=1d&interval=1d"
+      },
+      {
+        "symbol": "HAGA.IC",
+        "name": "Hagar",
+        "verifiedName": "Hagar hf",
+        "currency": "ISK",
+        "price": 130.0,
+        "changePercent": 0.775,
+        "quoteTime": 1797953394,
+        "timezone": "Europe/London",
+        "exchange": "Iceland",
+        "source": "https://finance.yahoo.com/quote/HAGA.IC/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/HAGA.IC?range=1d&interval=1d"
+      }
+    ],
+    "MX": [
+      {
+        "symbol": "BIMBOA.MX",
+        "name": "Grupo Bimbo",
+        "verifiedName": "Grupo Bimbo, S.A.B. de C.V.",
+        "currency": "MXN",
+        "price": 76.77,
+        "changePercent": 0.366,
+        "quoteTime": 1797966664,
+        "timezone": "America/Mexico_City",
+        "exchange": "Mexico",
+        "source": "https://finance.yahoo.com/quote/BIMBOA.MX/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/BIMBOA.MX?range=1d&interval=1d"
+      },
+      {
+        "symbol": "WALMEX.MX",
+        "name": "Walmart Mexico",
+        "verifiedName": "Wal-Mart de México, S.A.B. de C.V.",
+        "currency": "MXN",
+        "price": 49.33,
+        "changePercent": 1.107,
+        "quoteTime": 1797966666,
+        "timezone": "America/Mexico_City",
+        "exchange": "Mexico",
+        "source": "https://finance.yahoo.com/quote/WALMEX.MX/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/WALMEX.MX?range=1d&interval=1d"
+      },
+      {
+        "symbol": "CEMEXCPO.MX",
+        "name": "Cemex",
+        "verifiedName": "CEMEX, S.A.B. de C.V.",
+        "currency": "MXN",
+        "price": 18.36,
+        "changePercent": 0.935,
+        "quoteTime": 1797966664,
+        "timezone": "America/Mexico_City",
+        "exchange": "Mexico",
+        "source": "https://finance.yahoo.com/quote/CEMEXCPO.MX/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/CEMEXCPO.MX?range=1d&interval=1d"
+      }
+    ],
+    "FI": [
+      {
+        "symbol": "NOKIA.HE",
+        "name": "Nokia",
+        "verifiedName": "Nokia Oyj",
+        "currency": "EUR",
+        "price": 7.612,
+        "changePercent": -2.285,
+        "quoteTime": 1797956972,
+        "timezone": "Europe/Helsinki",
+        "exchange": "Helsinki",
+        "source": "https://finance.yahoo.com/quote/NOKIA.HE/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/NOKIA.HE?range=1d&interval=1d"
+      },
+      {
+        "symbol": "REMEDY.HE",
+        "name": "Remedy",
+        "verifiedName": "Remedy Entertainment Oyj",
+        "currency": "EUR",
+        "price": 14.0,
+        "changePercent": 1.156,
+        "quoteTime": 1797956994,
+        "timezone": "Europe/Helsinki",
+        "exchange": "Helsinki",
+        "source": "https://finance.yahoo.com/quote/REMEDY.HE/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/REMEDY.HE?range=1d&interval=1d"
+      },
+      {
+        "symbol": "MEKKO.HE",
+        "name": "Marimekko",
+        "verifiedName": "Marimekko Oyj",
+        "currency": "EUR",
+        "price": 9.26,
+        "changePercent": 0.762,
+        "quoteTime": 1797956996,
+        "timezone": "Europe/Helsinki",
+        "exchange": "Helsinki",
+        "source": "https://finance.yahoo.com/quote/MEKKO.HE/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/MEKKO.HE?range=1d&interval=1d"
+      }
+    ],
+    "AR": [
+      {
+        "symbol": "HAVA.BA",
+        "name": "Havanna",
+        "verifiedName": "Havanna Holding S.A.",
+        "currency": "ARS",
+        "price": 3745.0,
+        "changePercent": -1.447,
+        "quoteTime": 1797965825,
+        "timezone": "America/Argentina/Buenos_Aires",
+        "exchange": "Buenos Aires",
+        "source": "https://finance.yahoo.com/quote/HAVA.BA/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/HAVA.BA?range=1d&interval=1d"
+      },
+      {
+        "symbol": "YPFD.BA",
+        "name": "YPF",
+        "verifiedName": "YPF Sociedad Anónima",
+        "currency": "ARS",
+        "price": 6760.0,
+        "changePercent": 2.814,
+        "quoteTime": 1797966672,
+        "timezone": "America/Argentina/Buenos_Aires",
+        "exchange": "Buenos Aires",
+        "source": "https://finance.yahoo.com/quote/YPFD.BA/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/YPFD.BA?range=1d&interval=1d"
+      }
+    ],
+    "TH": [
+      {
+        "symbol": "CPALL.BK",
+        "name": "CP All",
+        "verifiedName": "CP ALL Public Company Limited",
+        "currency": "THB",
+        "price": 51.0,
+        "changePercent": 0.99,
+        "quoteTime": 1797932230,
+        "timezone": "Asia/Bangkok",
+        "exchange": "Thailand",
+        "source": "https://finance.yahoo.com/quote/CPALL.BK/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/CPALL.BK?range=1d&interval=1d"
+      },
+      {
+        "symbol": "MINT.BK",
+        "name": "Minor International",
+        "verifiedName": "Minor International Public Company Limited",
+        "currency": "THB",
+        "price": 23.45,
+        "changePercent": -1.055,
+        "quoteTime": 1797932230,
+        "timezone": "Asia/Bangkok",
+        "exchange": "Thailand",
+        "source": "https://finance.yahoo.com/quote/MINT.BK/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/MINT.BK?range=1d&interval=1d"
+      }
+    ],
+    "CA": [
+      {
+        "symbol": "SHOP",
+        "name": "Shopify",
+        "verifiedName": "Shopify Inc.",
+        "currency": "USD",
+        "price": 173.9,
+        "changePercent": 0.144,
+        "quoteTime": 1797967873,
+        "timezone": "America/New_York",
+        "exchange": "NasdaqGS",
+        "source": "https://finance.yahoo.com/quote/SHOP/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/SHOP?range=1d&interval=1d"
+      },
+      {
+        "symbol": "WEED.TO",
+        "name": "Canopy Growth",
+        "verifiedName": "Canopy Growth Corporation",
+        "currency": "CAD",
+        "price": 0.57,
+        "changePercent": -5.0,
+        "quoteTime": 1797967356,
+        "timezone": "America/Toronto",
+        "exchange": "Toronto",
+        "source": "https://finance.yahoo.com/quote/WEED.TO/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/WEED.TO?range=1d&interval=1d"
+      }
+    ],
+    "MA": [
+      {
+        "symbol": "IAM.PA",
+        "name": "Maroc Telecom",
+        "verifiedName": "Itissalat Al-Maghrib (IAM) S.A.",
+        "currency": "EUR",
+        "price": 8.46,
+        "changePercent": 0.714,
+        "quoteTime": 1797952467,
+        "timezone": "Europe/Paris",
+        "exchange": "Paris",
+        "source": "https://finance.yahoo.com/quote/IAM.PA/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/IAM.PA?range=1d&interval=1d"
+      },
+      {
+        "symbol": "CSE:ATW",
+        "name": "Attijariwafa Bank",
+        "source": "https://www.casablanca-bourse.com/en/live-market/instruments/ATW"
+      }
+    ],
+    "KR": [
+      {
+        "symbol": "035720.KS",
+        "name": "Kakao",
+        "verifiedName": "Kakao Corp.",
+        "currency": "KRW",
+        "price": 30400.0,
+        "changePercent": 0.165,
+        "quoteTime": 1797921003,
+        "timezone": "Asia/Seoul",
+        "exchange": "KSE",
+        "source": "https://finance.yahoo.com/quote/035720.KS/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/035720.KS?range=1d&interval=1d"
+      },
+      {
+        "symbol": "035420.KS",
+        "name": "Naver",
+        "verifiedName": "NAVER Corporation",
+        "currency": "KRW",
+        "price": 155800.0,
+        "changePercent": -0.511,
+        "quoteTime": 1797921016,
+        "timezone": "Asia/Seoul",
+        "exchange": "KSE",
+        "source": "https://finance.yahoo.com/quote/035420.KS/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/035420.KS?range=1d&interval=1d"
+      },
+      {
+        "symbol": "041510.KQ",
+        "name": "SM Entertainment",
+        "verifiedName": "SM Entertainment Co., Ltd.",
+        "currency": "KRW",
+        "price": 91100.0,
+        "changePercent": 4.713,
+        "quoteTime": 1797921006,
+        "timezone": "Asia/Seoul",
+        "exchange": "KOSDAQ",
+        "source": "https://finance.yahoo.com/quote/041510.KQ/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/041510.KQ?range=1d&interval=1d"
+      }
+    ],
+    "NO": [
+      {
+        "symbol": "MOWI.OL",
+        "name": "Mowi",
+        "verifiedName": "Mowi ASA",
+        "currency": "NOK",
+        "price": 221.8,
+        "changePercent": 1.837,
+        "quoteTime": 1797953191,
+        "timezone": "Europe/Oslo",
+        "exchange": "Oslo",
+        "source": "https://finance.yahoo.com/quote/MOWI.OL/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/MOWI.OL?range=1d&interval=1d"
+      },
+      {
+        "symbol": "SALM.OL",
+        "name": "SalMar",
+        "verifiedName": "SalMar ASA",
+        "currency": "NOK",
+        "price": 555.5,
+        "changePercent": 1.461,
+        "quoteTime": 1797953106,
+        "timezone": "Europe/Oslo",
+        "exchange": "Oslo",
+        "source": "https://finance.yahoo.com/quote/SALM.OL/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/SALM.OL?range=1d&interval=1d"
+      }
+    ],
+    "AU": [
+      {
+        "symbol": "WOW.AX",
+        "name": "Woolworths",
+        "verifiedName": "Woolworths Group Limited",
+        "currency": "AUD",
+        "price": 36.11,
+        "changePercent": 0.028,
+        "quoteTime": 1797916534,
+        "timezone": "Australia/Sydney",
+        "exchange": "ASX",
+        "source": "https://finance.yahoo.com/quote/WOW.AX/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/WOW.AX?range=1d&interval=1d"
+      },
+      {
+        "symbol": "ZIP.AX",
+        "name": "Zip",
+        "verifiedName": "Zip Co Limited",
+        "currency": "AUD",
+        "price": 11.02,
+        "changePercent": -0.542,
+        "quoteTime": 1797916791,
+        "timezone": "Australia/Sydney",
+        "exchange": "ASX",
+        "source": "https://finance.yahoo.com/quote/ZIP.AX/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/ZIP.AX?range=1d&interval=1d"
+      }
+    ],
+    "SG": [
+      {
+        "symbol": "G13.SI",
+        "name": "Genting Singapore",
+        "verifiedName": "Genting Singapore Limited",
+        "currency": "SGD",
+        "price": 0.545,
+        "changePercent": 1.869,
+        "quoteTime": 1797930250,
+        "timezone": "Asia/Singapore",
+        "exchange": "SES",
+        "source": "https://finance.yahoo.com/quote/G13.SI/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/G13.SI?range=1d&interval=1d"
+      },
+      {
+        "symbol": "D01.SI",
+        "name": "DFI Retail",
+        "verifiedName": "DFI Retail Group Holdings Limited",
+        "currency": "USD",
+        "price": 3.46,
+        "changePercent": 2.671,
+        "quoteTime": 1797930682,
+        "timezone": "Asia/Singapore",
+        "exchange": "SES",
+        "source": "https://finance.yahoo.com/quote/D01.SI/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/D01.SI?range=1d&interval=1d"
+      }
+    ],
+    "GR": [
+      {
+        "symbol": "BELA.AT",
+        "name": "Jumbo",
+        "verifiedName": "Jumbo S.A.",
+        "currency": "EUR",
+        "price": 28.1,
+        "changePercent": 1.444,
+        "quoteTime": 1797952329,
+        "timezone": "Europe/Athens",
+        "exchange": "Athens",
+        "source": "https://finance.yahoo.com/quote/BELA.AT/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/BELA.AT?range=1d&interval=1d"
+      },
+      {
+        "symbol": "AEGN.AT",
+        "name": "Aegean Airlines",
+        "verifiedName": "Aegean Airlines S.A.",
+        "currency": "EUR",
+        "price": 11.37,
+        "changePercent": 2.803,
+        "quoteTime": 1797952210,
+        "timezone": "Europe/Athens",
+        "exchange": "Athens",
+        "source": "https://finance.yahoo.com/quote/AEGN.AT/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/AEGN.AT?range=1d&interval=1d"
+      }
+    ],
+    "TR": [
+      {
+        "symbol": "BIMAS.IS",
+        "name": "BIM",
+        "verifiedName": "BIM Birlesik Magazalar A.S.",
+        "currency": "TRY",
+        "price": 391.5,
+        "changePercent": -1.571,
+        "quoteTime": 1797952193,
+        "timezone": "Europe/Istanbul",
+        "exchange": "Istanbul",
+        "source": "https://finance.yahoo.com/quote/BIMAS.IS/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/BIMAS.IS?range=1d&interval=1d"
+      },
+      {
+        "symbol": "ULKER.IS",
+        "name": "Ulker",
+        "verifiedName": "Ülker Bisküvi Sanayi A.S.",
+        "currency": "TRY",
+        "price": 55.6,
+        "changePercent": -2.967,
+        "quoteTime": 1797952164,
+        "timezone": "Europe/Istanbul",
+        "exchange": "Istanbul",
+        "source": "https://finance.yahoo.com/quote/ULKER.IS/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/ULKER.IS?range=1d&interval=1d"
+      },
+      {
+        "symbol": "THYAO.IS",
+        "name": "Turkish Airlines",
+        "verifiedName": "Türk Hava Yollari Anonim Ortakligi",
+        "currency": "TRY",
+        "price": 333.5,
+        "changePercent": -1.767,
+        "quoteTime": 1797952187,
+        "timezone": "Europe/Istanbul",
+        "exchange": "Istanbul",
+        "source": "https://finance.yahoo.com/quote/THYAO.IS/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/THYAO.IS?range=1d&interval=1d"
+      }
+    ],
+    "PE": [
+      {
+        "symbol": "BVN",
+        "name": "Buenaventura",
+        "verifiedName": "Compañía de Minas Buenaventura S.A.A.",
+        "currency": "USD",
+        "price": 20.77,
+        "changePercent": -0.288,
+        "quoteTime": 1797967776,
+        "timezone": "America/New_York",
+        "exchange": "NYSE",
+        "source": "https://finance.yahoo.com/quote/BVN/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/BVN?range=1d&interval=1d"
+      },
+      {
+        "symbol": "BAP",
+        "name": "Credicorp",
+        "verifiedName": "Credicorp Ltd.",
+        "currency": "USD",
+        "price": 346.44,
+        "changePercent": -0.385,
+        "quoteTime": 1797967846,
+        "timezone": "America/New_York",
+        "exchange": "NYSE",
+        "source": "https://finance.yahoo.com/quote/BAP/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/BAP?range=1d&interval=1d"
+      }
+    ],
+    "IN": [
+      {
+        "symbol": "ETERNAL.NS",
+        "name": "Eternal / Zomato",
+        "verifiedName": "Eternal Limited",
+        "currency": "INR",
+        "price": 397.95,
+        "changePercent": -0.859,
+        "quoteTime": 1797934166,
+        "timezone": "Asia/Kolkata",
+        "exchange": "NSE",
+        "source": "https://finance.yahoo.com/quote/ETERNAL.NS/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/ETERNAL.NS?range=1d&interval=1d"
+      },
+      {
+        "symbol": "IRCTC.NS",
+        "name": "Indian Railway Catering",
+        "verifiedName": "Indian Railway Catering & Tourism Corporation Limited",
+        "currency": "INR",
+        "price": 429.05,
+        "changePercent": -0.912,
+        "quoteTime": 1797933604,
+        "timezone": "Asia/Kolkata",
+        "exchange": "NSE",
+        "source": "https://finance.yahoo.com/quote/IRCTC.NS/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/IRCTC.NS?range=1d&interval=1d"
+      },
+      {
+        "symbol": "NYKAA.NS",
+        "name": "Nykaa",
+        "verifiedName": "FSN E-Commerce Ventures Limited",
+        "currency": "INR",
+        "price": 382.0,
+        "changePercent": -0.43,
+        "quoteTime": 1797934166,
+        "timezone": "Asia/Kolkata",
+        "exchange": "NSE",
+        "source": "https://finance.yahoo.com/quote/NYKAA.NS/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/NYKAA.NS?range=1d&interval=1d"
+      }
+    ],
+    "CN": [
+      {
+        "symbol": "BABA",
+        "name": "Alibaba",
+        "verifiedName": "Alibaba Group Holding Limited",
+        "currency": "USD",
+        "price": 84.56,
+        "changePercent": -0.189,
+        "quoteTime": 1797967869,
+        "timezone": "America/New_York",
+        "exchange": "NYSE",
+        "source": "https://finance.yahoo.com/quote/BABA/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/BABA?range=1d&interval=1d"
+      },
+      {
+        "symbol": "BILI",
+        "name": "Bilibili",
+        "verifiedName": "Bilibili Inc.",
+        "currency": "USD",
+        "price": 12.972,
+        "changePercent": -0.366,
+        "quoteTime": 1797967873,
+        "timezone": "America/New_York",
+        "exchange": "NasdaqGS",
+        "source": "https://finance.yahoo.com/quote/BILI/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/BILI?range=1d&interval=1d"
+      }
+    ],
+    "BR": [
+      {
+        "symbol": "ALPA4.SA",
+        "name": "Alpargatas / Havaianas",
+        "verifiedName": "Alpargatas S.A.",
+        "currency": "BRL",
+        "price": 10.19,
+        "changePercent": -2.488,
+        "quoteTime": 1797966958,
+        "timezone": "America/Sao_Paulo",
+        "exchange": "São Paulo",
+        "source": "https://finance.yahoo.com/quote/ALPA4.SA/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/ALPA4.SA?range=1d&interval=1d"
+      },
+      {
+        "symbol": "PETR4.SA",
+        "name": "Petrobras",
+        "verifiedName": "Petróleo Brasileiro S.A. - Petrobras",
+        "currency": "BRL",
+        "price": 40.59,
+        "changePercent": 0.1552,
+        "quoteTime": 1797966970,
+        "timezone": "America/Sao_Paulo",
+        "exchange": "São Paulo",
+        "source": "https://finance.yahoo.com/quote/PETR4.SA/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/PETR4.SA?range=1d&interval=1d"
+      }
+    ],
+    "CH": [
+      {
+        "symbol": "LOGN.SW",
+        "name": "Logitech",
+        "verifiedName": "Logitech International S.A.",
+        "currency": "CHF",
+        "price": 84.6,
+        "changePercent": 0.047,
+        "quoteTime": 1797957080,
+        "timezone": "Europe/Zurich",
+        "exchange": "Swiss",
+        "source": "https://finance.yahoo.com/quote/LOGN.SW/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/LOGN.SW?range=1d&interval=1d"
+      },
+      {
+        "symbol": "NESN.SW",
+        "name": "Nestle",
+        "verifiedName": "Nestlé S.A.",
+        "currency": "CHF",
+        "price": 85.91,
+        "changePercent": 1.225,
+        "quoteTime": 1797957080,
+        "timezone": "Europe/Zurich",
+        "exchange": "Swiss",
+        "source": "https://finance.yahoo.com/quote/NESN.SW/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/NESN.SW?range=1d&interval=1d"
+      }
+    ],
+    "DK": [
+      {
+        "symbol": "CARL-B.CO",
+        "name": "Carlsberg",
+        "verifiedName": "Carlsberg A/S",
+        "currency": "DKK",
+        "price": 1021.5,
+        "changePercent": 0.839,
+        "quoteTime": 1797955189,
+        "timezone": "Europe/Copenhagen",
+        "exchange": "Copenhagen",
+        "source": "https://finance.yahoo.com/quote/CARL-B.CO/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/CARL-B.CO?range=1d&interval=1d"
+      },
+      {
+        "symbol": "PNDORA.CO",
+        "name": "Pandora",
+        "verifiedName": "Pandora A/S",
+        "currency": "DKK",
+        "price": 903.2,
+        "changePercent": 1.689,
+        "quoteTime": 1797955170,
+        "timezone": "Europe/Copenhagen",
+        "exchange": "Copenhagen",
+        "source": "https://finance.yahoo.com/quote/PNDORA.CO/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/PNDORA.CO?range=1d&interval=1d"
+      },
+      {
+        "symbol": "NOVO-B.CO",
+        "name": "Novo Nordisk",
+        "verifiedName": "Novo Nordisk A/S",
+        "currency": "DKK",
+        "price": 273.45,
+        "changePercent": 1.428,
+        "quoteTime": 1797955180,
+        "timezone": "Europe/Copenhagen",
+        "exchange": "Copenhagen",
+        "source": "https://finance.yahoo.com/quote/NOVO-B.CO/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/NOVO-B.CO?range=1d&interval=1d"
+      }
+    ],
+    "SE": [
+      {
+        "symbol": "EMBRAC-B.ST",
+        "name": "Embracer",
+        "verifiedName": "Embracer Group AB (publ)",
+        "currency": "SEK",
+        "price": 106.7,
+        "changePercent": 1.378,
+        "quoteTime": 1797956975,
+        "timezone": "Europe/Stockholm",
+        "exchange": "Stockholm",
+        "source": "https://finance.yahoo.com/quote/EMBRAC-B.ST/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/EMBRAC-B.ST?range=1d&interval=1d"
+      },
+      {
+        "symbol": "HM-B.ST",
+        "name": "H&M",
+        "verifiedName": "H & M Hennes & Mauritz AB (publ)",
+        "currency": "SEK",
+        "price": 172.65,
+        "changePercent": 1.261,
+        "quoteTime": 1797956984,
+        "timezone": "Europe/Stockholm",
+        "exchange": "Stockholm",
+        "source": "https://finance.yahoo.com/quote/HM-B.ST/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/HM-B.ST?range=1d&interval=1d"
+      }
+    ],
+    "PL": [
+      {
+        "symbol": "CDR.WA",
+        "name": "CD Projekt",
+        "verifiedName": "CD Projekt Red S.A.",
+        "currency": "PLN",
+        "price": 306.4,
+        "changePercent": -1.637,
+        "quoteTime": 1797955379,
+        "timezone": "Europe/Warsaw",
+        "exchange": "Warsaw",
+        "source": "https://finance.yahoo.com/quote/CDR.WA/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/CDR.WA?range=1d&interval=1d"
+      },
+      {
+        "symbol": "DNP.WA",
+        "name": "Dino",
+        "verifiedName": "Dino Polska S.A.",
+        "currency": "PLN",
+        "price": 37.08,
+        "changePercent": 0.898,
+        "quoteTime": 1797955184,
+        "timezone": "Europe/Warsaw",
+        "exchange": "Warsaw",
+        "source": "https://finance.yahoo.com/quote/DNP.WA/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/DNP.WA?range=1d&interval=1d"
+      }
+    ],
+    "IE": [
+      {
+        "symbol": "RYA.IR",
+        "name": "Ryanair",
+        "verifiedName": "Ryanair Holdings plc",
+        "currency": "EUR",
+        "price": 26.32,
+        "changePercent": -0.642,
+        "quoteTime": 1797957025,
+        "timezone": "Europe/Dublin",
+        "exchange": "Irish",
+        "source": "https://finance.yahoo.com/quote/RYA.IR/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/RYA.IR?range=1d&interval=1d"
+      },
+      {
+        "symbol": "GL9.IR",
+        "name": "Glenveagh",
+        "verifiedName": "Glanbia plc",
+        "currency": "EUR",
+        "price": 18.43,
+        "changePercent": -0.054,
+        "quoteTime": 1797957006,
+        "timezone": "Europe/Dublin",
+        "exchange": "Irish",
+        "source": "https://finance.yahoo.com/quote/GL9.IR/",
+        "apiSource": "https://query1.finance.yahoo.com/v8/finance/chart/GL9.IR?range=1d&interval=1d"
+      }
+    ],
+    "NG": [
+      {
+        "symbol": "NGX:DANGCEM",
+        "name": "Dangote Cement",
+        "source": "https://ngxgroup.com/exchange/data/company-profile/?symbol=DANGCEM"
+      },
+      {
+        "symbol": "NGX:NB",
+        "name": "Nigerian Breweries",
+        "source": "https://www.nbplc.com/investor-relations/"
+      }
+    ],
+    "KE": [
+      {
+        "symbol": "NSE:SCOM",
+        "name": "Safaricom",
+        "source": "https://www.safaricom.co.ke/investor-relations"
+      },
+      {
+        "symbol": "NSE:EABL",
+        "name": "East African Breweries",
+        "source": "https://www.eabl.com/investors"
+      }
+    ]
+  }
+}

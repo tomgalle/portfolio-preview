@@ -1,4 +1,5 @@
 :root {
+  --royal-blue: #0000ff;
   --underline-thickness: 1.9px;
   --underline-offset: 5.7px;
   font-family: "Times New Roman", Times, serif;
@@ -420,7 +421,7 @@ a, a:visited, a:hover, a:focus-visible { color: #000; }
 /* Classic internet blue for links inside page content. */
 .project a, .project a:visited, .project a:hover, .project a:focus-visible,
 .info-page a, .info-page a:visited, .info-page a:hover, .info-page a:focus-visible {
-  color: #0000ff;
+  color: var(--royal-blue);
 }
 
 /* Original styling experiment: no underlines anywhere in the navigation. */
@@ -680,7 +681,7 @@ a, a:visited, a:hover, a:focus-visible { color: #000; }
 .project .press-outlet-mark:visited,
 .project .press-outlet-mark:hover,
 .project .press-outlet-mark:focus-visible {
-  color: #0000ff !important;
+  color: var(--royal-blue) !important;
   font-family: "Times New Roman", Times, serif;
   font-size: 17.1px;
   font-weight: 400;
@@ -1283,7 +1284,7 @@ a, a:visited, a:hover, a:focus-visible { color: #000; }
   .press-coverage { --press-logo-scale: .8; }
 }
 @media (max-width: 760px) {
-  main { padding-left: 24px; padding-right: 12px; }
+  main { padding-left: 24px; padding-right: 24px; }
   .content { width: 100%; max-width: 100%; margin-left: 0; margin-right: 0; }
 }
 @media (max-width: 600px) {
@@ -1542,5 +1543,703 @@ a, a:visited, a:hover, a:focus-visible { color: #000; }
   object-fit:fill;
 }
 .project[data-project-id="call-trump"] .call-trump-detail img { border:1px solid #ccc; box-sizing:border-box; }
-.personal-talks a:hover,.personal-talks a:focus-visible { color:#0000ff!important; }
-.personal-talks .talk-photo-link:hover img,.personal-talks .talk-photo-link:focus-visible img { outline:1px solid #0000ff; outline-offset:-1px; }
+.personal-talks a:hover,.personal-talks a:focus-visible { color:var(--royal-blue)!important; }
+.personal-talks .talk-photo-link:hover img,.personal-talks .talk-photo-link:focus-visible img { outline:1px solid var(--royal-blue); outline-offset:-1px; }
+
+/* Cloudscape feed study only. Main local and public site remain untouched. */
+body.cloud-feed {background:transparent;isolation:isolate;}
+#cloudscape {position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:none;background:linear-gradient(#b8cce8,#e6edf7 63%,#fff);}
+body.cloud-feed #cloudscape {display:block;}
+body.cloud-feed .mobile-header {background:rgb(237 243 251 / 65%);backdrop-filter:blur(8px);}
+.cloud-trial-switch {position:fixed;left:15px;bottom:12px;z-index:30;background:#ffffffd9;padding:6px 9px;border:1px solid #ddd;font:12px/1.3 "Times New Roman",Times,serif;}
+.cloud-trial-switch a {color:var(--royal-blue);}
+
+/* Falling photographic planes in a camera-projected 3D space. */
+body.image-rain-active {overflow:hidden;}
+body.image-rain-active main {height:100dvh;min-height:0;padding-bottom:0;}
+.image-rain-stage {position:fixed;left:var(--content-left);right:0;top:0;bottom:0;perspective:1050px;perspective-origin:50% 42%;overflow:hidden;pointer-events:none;z-index:1;}
+.image-rain-space {position:absolute;inset:0;transform-style:preserve-3d;}
+.rain-card {position:absolute;left:50%;top:0;transform-style:preserve-3d;will-change:transform;}
+.rain-card-front,.rain-card-back {position:absolute;inset:0;backface-visibility:hidden;transform:translateZ(1px);background:#f9f8f6;box-shadow:0 0 0 1px #ffffff90;}
+.rain-card-front img {display:block;width:100%;height:100%;object-fit:contain;}
+.rain-card-back {transform:rotateY(180deg) translateZ(1px);background:linear-gradient(145deg,#fff,#e4e6e9);}
+.rain-card-edge {position:absolute;left:0;right:0;top:0;height:2px;background:#d6d9df;transform-origin:top;transform:rotateX(-90deg);}
+.rain-motion {position:fixed;right:22px;bottom:18px;z-index:30;background:#ffffffc9;border:1px solid #bbb;padding:6px 10px;font:14px "Times New Roman",Times,serif;color:#000;cursor:pointer;}
+.rain-motion:hover {color:var(--royal-blue);text-decoration:underline;text-underline-offset:var(--underline-offset);}
+body.cloud-feed .sidebar {z-index:10;}
+body.cloud-feed .sidebar-heading .brand-circle,
+body.cloud-feed .mobile-header .brand-mobile-inline {filter:drop-shadow(0 0 7px #fff) drop-shadow(0 2px 12px #fff);}
+body.cloud-feed #navigation :is(a,button):is(:hover,:focus-visible) {text-shadow:none!important;color:var(--royal-blue)!important;text-decoration:underline!important;text-decoration-thickness:var(--underline-thickness)!important;text-underline-offset:var(--underline-offset)!important;}
+@media(max-width:760px){.image-rain-stage{left:0;top:65px;perspective:800px;}.rain-motion{bottom:42px;right:12px;}.cloud-trial-switch{left:8px;right:8px;font-size:11px;bottom:8px;}}
+body.cloud-feed #navigation :is(a,button) {transition:none!important;}
+
+/* Thin solid photo panels: front, back and four real 3D edge planes. */
+.rain-card-front {transform:translateZ(3px);}
+.rain-card-back {transform:rotateY(180deg) translateZ(3px);}
+.rain-card-edge {position:absolute;background:#d1d5dc;backface-visibility:visible;}
+.rain-card-edge--top {left:0;right:0;top:0;bottom:auto;width:auto;height:6px;transform-origin:50% 0;transform:translateZ(3px) rotateX(-90deg);background:#f1f2f4;}
+.rain-card-edge--bottom {left:0;right:0;top:auto;bottom:0;width:auto;height:6px;transform-origin:50% 100%;transform:translateZ(3px) rotateX(90deg);background:#aeb5bf;}
+.rain-card-edge--left {left:0;right:auto;top:0;bottom:0;width:6px;height:auto;transform-origin:0 50%;transform:translateZ(3px) rotateY(90deg);background:#d2d7de;}
+.rain-card-edge--right {left:auto;right:0;top:0;bottom:0;width:6px;height:auto;transform-origin:100% 50%;transform:translateZ(3px) rotateY(-90deg);background:#bcc3cc;}
+
+/* One black menu shadow; a quieter, softer white halo for the logo. */
+body.cloud-feed #navigation :is(a,button) {text-shadow:2px 3px 12px rgb(0 0 0 / 40%),1px 2px 20px rgb(0 0 0 / 24%)!important;}
+body.cloud-feed #navigation :is(a,button):is(:hover,:focus-visible) {text-shadow:none!important;}
+body.cloud-feed .sidebar-heading .brand-circle,
+body.cloud-feed .mobile-header .brand-mobile-inline {filter:drop-shadow(0 0 12px rgb(255 255 255 / 55%)) drop-shadow(0 2px 22px rgb(255 255 255 / 30%));}
+
+/* Calmer rain: slimmer three-pixel photo boards. */
+.rain-card-front {transform:translateZ(1.5px);}
+.rain-card-back {transform:rotateY(180deg) translateZ(1.5px);}
+.rain-card-edge--top {height:3px;transform:translateZ(1.5px) rotateX(-90deg);}
+.rain-card-edge--bottom {height:3px;transform:translateZ(1.5px) rotateX(90deg);}
+.rain-card-edge--left {width:3px;transform:translateZ(1.5px) rotateY(90deg);}
+.rain-card-edge--right {width:3px;transform:translateZ(1.5px) rotateY(-90deg);}
+
+/* Let the image rain occupy the full viewport behind the navigation. */
+.image-rain-stage {left:0;right:0;}
+
+/* White menu halos preserve contrast over the full-page image rain. */
+body.cloud-feed #navigation :is(a,button) {text-shadow:0 0 3px #fff,0 0 7px rgb(255 255 255 / 95%),0 2px 13px rgb(255 255 255 / 85%)!important;}
+body.cloud-feed #navigation :is(a,button):is(:hover,:focus-visible) {text-shadow:0 0 3px #fff,0 0 7px rgb(255 255 255 / 95%),0 2px 13px rgb(255 255 255 / 85%)!important;}
+/* Weather app typography and compact controls. */
+.weather-modes {position:fixed;top:20px;right:24px;z-index:40;display:flex;align-items:baseline;gap:12px;font:18px "Times New Roman",Times,serif;text-shadow:0 0 4px #fff,0 0 10px #fff;}
+.weather-mode,.weather-panel button {padding:0;border:0;background:transparent;color:#000;font:inherit;cursor:pointer;}
+.weather-mode:hover,.weather-mode:focus-visible,.weather-mode[aria-pressed="true"],.weather-panel button:hover,.weather-panel button:focus-visible {color:var(--royal-blue);text-decoration:underline;text-decoration-thickness:var(--underline-thickness);text-underline-offset:var(--underline-offset);}
+.weather-panel {position:fixed;right:24px;bottom:22px;z-index:40;max-width:330px;font:18px/1.3 "Times New Roman",Times,serif;text-shadow:0 0 3px #fff,0 0 8px #fff,0 0 15px #fff;}
+.weather-location {font-size:21px;}
+.weather-current {display:flex;align-items:baseline;gap:14px;margin:2px 0 10px;}
+.weather-temperature {font-size:42px;line-height:1;}
+.weather-condition {font-style:italic;}
+.weather-day {display:grid;grid-template-columns:5.7em 5.2em minmax(0,1fr);gap:8px;line-height:1.4;font-size:15px;}
+.weather-actions {font-size:14px;margin-top:12px;}
+.weather-actions button {text-decoration:underline;text-underline-offset:var(--underline-offset);}
+.weather-note,.weather-status {font-size:12px;margin:5px 0;max-width:34ch;}
+.weather-note:empty,.weather-status:empty {display:none;}
+.weather-credit {font-size:11px;color:#444!important;}
+.weather-search {margin-top:8px;max-width:100%;}
+.weather-search input {width:calc(100% - 45px);max-width:240px;border:0;border-bottom:1px solid #000;background:#ffffffc9;font:16px "Times New Roman",Times,serif;padding:3px 4px;border-radius:0;}
+.weather-search>button {margin-left:7px;}
+.weather-results {display:grid;gap:5px;max-height:180px;overflow:auto;margin-top:8px;}
+.weather-results button {text-align:left;font-size:15px;background:#ffffffb8;}
+.weather-panel button:disabled {opacity:.5;cursor:wait;}
+.rain-motion {top:56px;bottom:auto;right:24px;}
+body.weather-only {overflow:hidden;}
+body.weather-only main {height:100dvh;min-height:0;padding:0;}
+@media(max-width:760px){
+ .weather-modes{top:80px;right:14px;font-size:15px;gap:10px;}
+ .rain-motion{top:110px;right:14px;bottom:auto;font-size:12px;}
+ .weather-panel{right:14px;bottom:45px;font-size:15px;max-width:min(310px,calc(100vw - 28px));}
+ .weather-location{font-size:18px;}.weather-temperature{font-size:34px;}.weather-current{margin-bottom:5px;}
+ .weather-day{font-size:13px;gap:6px;grid-template-columns:5em 4.7em minmax(0,1fr);}.weather-actions{margin-top:7px;font-size:13px;}
+ .weather-note,.weather-status{font-size:11px;}.weather-credit{font-size:10px;}
+}
+
+/* FEED is the unchanged scrolling portfolio; WEATHER is the raining scene. */
+body.weather-only main {padding:0;}
+.weather-panel {font-size:22px;max-width:370px;}
+.weather-location {font-size:26px;}
+.weather-local-time {font-size:20px;margin-top:3px;}
+.weather-temperature {font-size:52px;}
+.weather-actions {font-size:17px;margin-top:10px;}
+.weather-attribution {position:fixed;left:15px;bottom:48px;z-index:40;font:11px/1.3 "Times New Roman",Times,serif;text-shadow:0 0 5px #fff;}
+.weather-attribution summary {cursor:pointer;}
+.weather-attribution[open] {background:#fff;padding:6px;}
+.weather-attribution .weather-credit {display:block;margin-top:5px;}
+@media(max-width:760px){.weather-panel{font-size:18px;max-width:min(330px,calc(100vw - 28px));}.weather-location{font-size:22px;}.weather-local-time{font-size:18px;}.weather-temperature{font-size:43px;}.weather-actions{font-size:15px;}.weather-attribution{left:8px;bottom:42px;}}
+
+/* Clear rectangular mode buttons and one-line city / local time. */
+.weather-modes .weather-mode {border:1px solid #000;background:#fff;color:#000;padding:4px 10px;text-decoration:none!important;text-shadow:none!important;line-height:1.2;}
+.weather-modes .weather-mode:hover,.weather-modes .weather-mode:focus-visible {border-color:var(--royal-blue);color:var(--royal-blue);}
+.weather-modes .weather-mode[aria-pressed="true"],.weather-modes .weather-mode[aria-pressed="true"]:hover {background:var(--royal-blue);border-color:var(--royal-blue);color:#fff;}
+.weather-mode:focus-visible {outline:1px solid var(--royal-blue);outline-offset:3px;}
+.weather-location .weather-local-time {display:inline;font:inherit;margin:0;white-space:nowrap;}
+.rain-motion {top:63px;}
+@media(max-width:760px){.weather-modes .weather-mode{padding:4px 8px;}.rain-motion{top:120px;}}
+
+/* Compact Read Receipts sticker grid. */
+.project[data-project-id="giphy-read-receipts"] .project-media.manual-widths-gallery {width:100%;max-width:1100px;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:18px;}
+.project[data-project-id="giphy-read-receipts"] .project-media > figure {aspect-ratio:1;margin:0;}
+.project[data-project-id="giphy-read-receipts"] .project-media > figure img {width:100%;height:100%;object-fit:contain;}
+@media(min-width:1449px){.project[data-project-id="giphy-read-receipts"] .project-media.manual-widths-gallery {grid-template-columns:repeat(5,minmax(0,1fr));}}
+@media(max-width:760px){.project[data-project-id="giphy-read-receipts"] .project-media.manual-widths-gallery {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}}
+
+/* Illustrative conversations retain the actual animated sticker assets. */
+.project[data-project-id="giphy-read-receipts"] .giphy-message-examples {
+  grid-column:1 / -1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px; margin-bottom:calc(var(--visible-section-gap) - 18px); align-items:start;
+}
+.project[data-project-id="giphy-read-receipts"] .giphy-chat-example {margin:0;min-width:0;border:1px solid #dcdcdc;border-radius:12px;overflow:hidden;background:#fff;}
+.giphy-chat-app {font:16px/1.35 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#111;}
+.giphy-chat-toolbar {height:54px;display:grid;grid-template-columns:36px 1fr 36px;align-items:center;text-align:center;padding:0 12px;border-bottom:1px solid #dedede;background:#fafafa;}
+.giphy-chat-contact {font-weight:600;}
+.giphy-chat-back {color:#007aff;font-size:38px;line-height:1;text-align:left;}
+.giphy-chat-info {border:1.5px solid #007aff;color:#007aff;border-radius:50%;font:italic 600 15px/18px Georgia,serif;width:20px;height:20px;justify-self:end;}
+.giphy-chat-transcript {height:326px;box-sizing:border-box;padding:17px 14px;}
+.giphy-chat-time {font-size:11px;color:#8e8e93;text-align:center;margin:0 0 20px;}
+.giphy-chat-row {display:flex;margin-top:11px;}
+.giphy-chat-out {justify-content:flex-end;}
+.giphy-chat-attachment {position:relative;max-width:84%;}
+.giphy-chat-bubble {position:relative;margin:0;padding:8px 12px;border-radius:17px;background:#e5e5ea;}
+.giphy-chat-out .giphy-chat-bubble {color:#fff;background:#007aff;}
+.giphy-chat-bubble::before {content:"";position:absolute;bottom:0;left:-4px;width:10px;height:13px;border-radius:0 0 10px 0;background:#e5e5ea;}
+.giphy-chat-out .giphy-chat-bubble::before {left:auto;right:-4px;border-radius:0 0 0 10px;background:#007aff;}
+.giphy-chat-sticker {position:absolute;width:150px;height:150px;max-width:none;object-fit:contain;z-index:1;pointer-events:none;}
+.giphy-chat-seen .giphy-chat-sticker {right:-5px;top:-6px;transform:rotate(-8deg);}
+.giphy-chat-fomo .giphy-chat-sticker {right:-3px;top:-12px;transform:rotate(7deg);}
+.giphy-chat-rip .giphy-chat-sticker {left:36px;top:-10px;transform:rotate(-5deg);}
+.giphy-chat-screenshotted .giphy-chat-sticker {left:70px;top:-8px;width:140px;height:140px;transform:rotate(6deg);filter:contrast(1.15);mix-blend-mode:multiply;}
+.giphy-chat-pray .giphy-chat-sticker {right:-7px;top:-3px;width:140px;height:140px;transform:rotate(-6deg);filter:contrast(1.15);mix-blend-mode:multiply;}
+.giphy-chat-depressed .giphy-chat-sticker {right:-16px;top:-14px;width:140px;height:140px;transform:rotate(6deg);}
+.giphy-chat-composer {height:44px;border-top:1px solid #dedede;background:#fafafa;display:flex;align-items:center;gap:10px;padding:0 12px;color:#929297;}
+.giphy-chat-camera {position:relative;width:18px;height:13px;border-radius:3px;background:#929297;flex:none;}
+.giphy-chat-camera::before {content:"";position:absolute;width:7px;height:7px;box-sizing:border-box;left:5px;top:3px;border:1.5px solid #fafafa;border-radius:50%;}
+.giphy-chat-camera::after {content:"";position:absolute;width:8px;height:3px;top:-2px;left:5px;border-radius:2px 2px 0 0;background:#929297;}
+.giphy-chat-app-icon {font-size:24px;}
+.giphy-chat-input {font-size:14px;line-height:28px;border:1px solid #d3d3d6;border-radius:16px;padding:0 12px;flex:1;background:#fff;}
+.giphy-chat-caption {display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:10px 12px;font:11px/1.3 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#707075;border-top:1px solid #e8e8e8;}
+.giphy-chat-replay {border:0;background:none;color:#007aff;font:inherit;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:2px;}
+.giphy-chat-replay:hover,.giphy-chat-replay:focus-visible {color:var(--royal-blue);}
+@media (min-width:761px) and (max-width:1100px) {
+  .project[data-project-id="giphy-read-receipts"] .giphy-message-examples {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (max-width:760px) {
+  .project[data-project-id="giphy-read-receipts"] .giphy-message-examples {grid-template-columns:1fr;gap:18px;margin-bottom:calc(var(--visible-section-gap) - 14px);}
+  .giphy-chat-transcript {height:302px;}
+}
+
+/* A slim information strip replaces the floating weather widgets. */
+:root {--weather-dock-height:38px;}
+body {padding-bottom:var(--weather-dock-height);}
+.cloud-trial-switch {display:none!important;}
+.weather-dock {position:fixed;inset:auto 0 0;z-index:60;display:flex;align-items:center;gap:12px;height:var(--weather-dock-height);padding:3px 12px;border-top:1px solid #000;background:#fff;color:#000;font:14px/1.2 "Times New Roman",Times,serif;text-shadow:none;}
+.weather-dock .weather-modes {position:static;display:flex;align-items:center;gap:4px;flex:none;font:inherit;text-shadow:none;}
+.weather-dock .weather-mode {padding:3px 7px;line-height:1.1;}
+.weather-hd-badge {display:block;width:151px;height:auto;flex:none;filter:drop-shadow(.6px 1px .2px #0005);}
+.weather-ticker {display:block;flex:1;min-width:0;height:100%;overflow:hidden;position:relative;padding:0;border:0;background:transparent;text-align:left;color:#000;font:inherit;white-space:nowrap;cursor:pointer;}
+.weather-ticker-track {display:flex;align-items:center;width:max-content;height:100%;animation:weather-ticker-left var(--ticker-duration,24s) linear infinite;will-change:transform;}
+.weather-ticker-run,.weather-ticker-item {display:inline-flex;align-items:center;flex:none;white-space:nowrap;}
+.weather-ticker-item {gap:12px;padding-right:32px;}
+.weather-ticker :is(.weather-place-name,.weather-local-time,.weather-temperature,.weather-condition) {font:inherit;margin:0;line-height:inherit;}
+.weather-ticker .weather-condition {font-style:italic;}
+.weather-ticker-separator {color:#000;}
+.weather-ticker:hover .weather-ticker-track,.weather-ticker:focus-visible .weather-ticker-track,.weather-ticker.is-paused .weather-ticker-track {animation-play-state:paused;}
+.weather-ticker:focus-visible {outline:1px solid var(--royal-blue);outline-offset:-1px;}
+@keyframes weather-ticker-left {to {transform:translateX(calc(-1 * var(--ticker-distance,600px)));}}
+.weather-dock .weather-actions {display:flex;align-items:center;gap:12px;flex:none;margin:0;font:inherit;white-space:nowrap;}
+.weather-dock .weather-actions button {border:0;background:none;color:#000;font:inherit;padding:0;text-decoration:none;cursor:pointer;}
+.weather-dock .weather-actions button:is(:hover,:focus-visible) {color:var(--royal-blue);text-decoration:underline;}
+.weather-dock .weather-actions button:disabled {opacity:.5;cursor:wait;}
+.weather-dock .rain-motion {position:static;inset:auto;flex:none;width:18px;height:22px;padding:0;border:0;background:none;color:#000;font-size:0;line-height:1;}
+.weather-dock .rain-motion::before {content:"Ⅱ";font:15px/1 "Times New Roman",Times,serif;}
+.weather-dock .rain-motion[aria-pressed="true"]::before {content:"▶";font-size:11px;}
+.weather-dock .rain-motion:is(:hover,:focus-visible) {color:var(--royal-blue);}
+.weather-dock .weather-attribution {position:relative;inset:auto;flex:none;margin:0;padding:0;background:none;font:14px/1 "Times New Roman",Times,serif;text-shadow:none;}
+.weather-dock .weather-attribution summary {list-style:none;cursor:pointer;}
+.weather-dock .weather-attribution summary::-webkit-details-marker {display:none;}
+.weather-dock .weather-attribution[open] {background:none;padding:0;}
+.weather-dock .weather-attribution[open] .weather-credit {position:absolute;bottom:calc(100% + 15px);right:0;width:max-content;margin:0;padding:10px;border:1px solid #000;background:#fff;font-size:12px;}
+.weather-dock .weather-attribution summary:is(:hover,:focus-visible) {color:var(--royal-blue);}
+.weather-dock .weather-status {position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.weather-search-popup {position:absolute;right:12px;bottom:calc(100% + 8px);width:min(330px,calc(100vw - 24px));padding:20px 14px 14px;border:1px solid #000;background:#fff;box-shadow:2px 2px 0 #0002;}
+.weather-search-popup .weather-search {margin:0;}
+.weather-search-popup .weather-search input {width:calc(100% - 45px);max-width:none;}
+.weather-search-popup .weather-search button,.weather-search-close {border:0;background:none;font:inherit;cursor:pointer;}
+.weather-search-close {position:absolute;right:5px;top:3px;padding:0;font-size:18px;}
+.weather-search-popup .weather-note {font-size:12px;line-height:1.3;}
+.weather-search-popup .weather-results button {text-align:left;background:none;}
+@media (max-width:900px) {.weather-dock{gap:9px;}.weather-hd-badge{width:120px;}.weather-dock .weather-actions{gap:9px;}}
+@media (max-width:650px) {
+ :root{--weather-dock-height:34px;}
+ .weather-dock{gap:6px;padding:3px 6px;font-size:12px;}
+ .weather-hd-badge{display:none;}
+ .weather-dock .weather-mode{padding:3px 4px;}
+ .weather-dock .weather-actions{gap:9px;}
+ .weather-dock .rain-motion{width:16px;}
+ .weather-dock .weather-attribution{font-size:13px;}
+ .weather-ticker-item{gap:9px;padding-right:24px;}
+}
+@media (max-width:420px) {
+ .weather-dock{gap:4px;padding-inline:4px;font-size:11px;}
+ .weather-dock .weather-modes{gap:3px;}
+ .weather-dock .weather-mode{padding-inline:3px;}
+ .weather-dock .weather-actions{gap:7px;}
+ .weather-dock .rain-motion{width:14px;}
+ .weather-dock .weather-attribution{font-size:12px;}
+}
+@media (prefers-reduced-motion:reduce) {
+ .weather-ticker{overflow-x:auto;scrollbar-width:none;}
+ .weather-ticker::-webkit-scrollbar{display:none;}
+ .weather-ticker-track{animation:none;will-change:auto;}
+ .weather-ticker-run:nth-child(2){display:none;}
+}
+
+.weather-hd-inline{display:none;}
+@media(max-width:650px){.weather-hd-inline{display:block;width:120px;height:20px;flex:none;}}
+
+/* Matched controls and the gold badge as the final fixed item. */
+.weather-dock :is(.weather-mode,.weather-actions button) {border:1px solid #000;background:#fff;color:#000;font:inherit;line-height:1.1;padding:3px 7px;text-decoration:none!important;cursor:pointer;}
+.weather-dock :is(.weather-mode,.weather-actions button):is(:hover,:focus-visible) {color:var(--royal-blue);border-color:var(--royal-blue);}
+.weather-dock .weather-mode[aria-pressed="true"],.weather-dock .weather-mode[aria-pressed="true"]:hover {background:var(--royal-blue);border-color:var(--royal-blue);color:#fff;}
+.weather-dock .weather-actions {gap:4px;}
+.weather-dock .weather-place-name {font-weight:700;}
+.weather-dock .weather-hd-badge {display:block;width:151px;flex:none;margin:0;}
+.weather-dock :is(.rain-motion,.feed-scroll-control) {position:static;inset:auto;flex:none;width:18px;height:22px;padding:0;border:0;background:none;color:#000;font-size:0;line-height:1;}
+.weather-dock :is(.rain-motion,.feed-scroll-control)::before {content:"Ⅱ";font:15px/1 "Times New Roman",Times,serif;}
+.weather-dock :is(.rain-motion,.feed-scroll-control)[aria-pressed="true"]::before {content:"▶";font-size:11px;}
+.weather-dock :is(.rain-motion,.feed-scroll-control):is(:hover,:focus-visible) {color:var(--royal-blue);}
+.weather-search-popup :is(.weather-credit,.weather-facts-credit) {display:block;margin-top:8px;font-size:11px;}
+body.document-footer {padding-bottom:0;}
+body.document-footer main {min-height:calc(100dvh - var(--weather-dock-height));}
+.weather-dock.weather-dock-document {position:relative;inset:auto;width:100%;}
+@media(max-width:900px){.weather-dock .weather-hd-badge{width:120px;}}
+@media(max-width:650px){
+ .weather-dock :is(.weather-mode,.weather-actions button){padding-inline:4px;}
+ .weather-dock .weather-hd-badge{width:92px;}
+ .weather-dock :is(.rain-motion,.feed-scroll-control){width:16px;}
+}
+@media(max-width:420px){
+ .weather-dock :is(.weather-mode,.weather-actions button){padding-inline:3px;}
+ .weather-dock .weather-actions{gap:3px;}
+ .weather-dock .weather-hd-badge{width:72px;}
+ .weather-dock :is(.rain-motion,.feed-scroll-control){width:12px;}
+}
+@media(max-width:360px){
+ .weather-dock{font-size:10.5px;gap:3px;padding-inline:3px;}
+ .weather-dock :is(.weather-mode,.weather-actions button){padding-inline:2px;}
+}
+
+/* Shared button blue, country stock symbols and visitor counter. */
+.weather-dock .weather-place-name {color:var(--royal-blue);font-weight:700;}
+.weather-stock-fact {display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
+.weather-visitors {display:inline-flex;align-items:center;gap:5px;flex:none;font:12px/1 "Times New Roman",Times,serif;white-space:nowrap;}
+.weather-visitors-number {font:700 12px/1.1 "Courier New",monospace;letter-spacing:.5px;padding:2px 3px;border:1px solid #999;background:#f4f4f4;}
+.weather-dock :is(.rain-motion,.feed-scroll-control) {width:26px;height:24px;padding:2px 4px;border:1px solid #000;background:#fff;}
+.weather-dock :is(.rain-motion,.feed-scroll-control)[aria-pressed="true"] {background:var(--royal-blue);border-color:var(--royal-blue);color:#fff;}
+.weather-search-popup .weather-stock-credit {display:block;margin-top:8px;font-size:11px;}
+
+/* Phone composition: full circular logo, floating MENU, centred navigation. */
+@media(max-width:760px){
+ :root{--phone-logo-size:clamp(180px,46vw,230px);--weather-dock-height:58px;}
+ body .mobile-header{position:relative;display:block;height:calc(var(--phone-logo-size) + 60px);padding:24px 0 36px;background:transparent!important;backdrop-filter:none!important;pointer-events:none;z-index:20;}
+ body.weather-only .mobile-header{position:fixed;inset:0 0 auto;}
+ .mobile-header>a{display:block;width:var(--phone-logo-size);height:var(--phone-logo-size);margin:0 auto;pointer-events:auto;}
+ .mobile-header .brand-phone-circle{display:block;width:100%;height:auto;max-width:none;filter:drop-shadow(0 0 10px #ffffff90);}
+ #menu-toggle{position:fixed;top:20px;right:18px;padding:0;pointer-events:auto;font:22.1px/1.1 "Times New Roman",Times,serif;text-transform:uppercase;text-shadow:0 0 6px #fff,0 0 12px #fff;}
+ #menu-toggle:is(:hover,:focus-visible),#menu-close:is(:hover,:focus-visible){color:var(--royal-blue);text-decoration:underline;}
+ body.menu-open .mobile-header{visibility:hidden;}
+ body.menu-open .sidebar{z-index:50;padding:24px 20px 82px;background:#fff;overflow-y:auto;text-align:center;}
+ .sidebar .sidebar-heading{position:relative;display:flex;flex-direction:column;align-items:center;margin-bottom:38px;}
+ .sidebar-heading .name{display:block;max-width:none;width:154.56px;margin:0 auto;}
+ .sidebar-heading .name>.brand-circle{display:block;width:154.56px;height:auto;}
+ .sidebar-heading .brand-mobile-inline{display:none;}
+ #menu-close{position:fixed;right:18px;top:20px;padding:0;font:21px/1.1 "Times New Roman",Times,serif;text-transform:uppercase;}
+ #navigation{width:100%;max-width:560px;margin:0 auto;text-align:center;}
+ #navigation .category-toggle,#navigation .info-link{font-size:clamp(23.4px,5.94vw,28.8px);text-align:center;line-height:1.2;font-weight:400;}
+ #navigation .nav-group{margin-bottom:13px;}
+ #navigation .info-menu{margin-top:22px;}
+ #navigation .info-link{margin-inline:auto;}
+ #navigation .project-list{padding:9px 0 15px;margin-inline:auto;max-width:100%;}
+ #navigation .project-list a,#navigation .project-list li{font-size:clamp(21px,5.5vw,25px);text-align:center;line-height:1.25;}
+ #navigation .info-link,#navigation .menu-separator{margin-bottom:13px;}
+ .image-rain-stage{top:0;}
+ .weather-dock{display:grid;grid-template-columns:auto auto 1fr auto auto;grid-template-rows:20px 28px;gap:1px 6px;height:58px;padding:3px 6px;font-size:12px;}
+ .weather-dock .weather-ticker{grid-column:1/-1;grid-row:1;width:100%;}
+ .weather-dock .weather-modes{grid-column:1;grid-row:2;}
+ .weather-dock .weather-actions{grid-column:2;grid-row:2;gap:3px;}
+ .weather-dock .weather-visitors{grid-column:3;grid-row:2;justify-self:end;}
+ .weather-visitors-label{display:none;}
+ .weather-dock :is(.rain-motion,.feed-scroll-control){grid-column:4;grid-row:2;width:24px;height:24px;}
+ .weather-dock .weather-hd-badge{grid-column:5;grid-row:2;width:80px;justify-self:end;}
+ .weather-dock :is(.weather-mode,.weather-actions button){padding-inline:4px;}
+ .weather-visitors-number{font-size:11px;letter-spacing:0;padding:2px;}
+}
+@media(max-width:420px){
+ .weather-dock{font-size:11px;gap:1px 4px;padding-inline:4px;}
+ .weather-dock .weather-hd-badge{width:62px;}
+ .weather-dock :is(.weather-mode,.weather-actions button){padding-inline:3px;}
+ .weather-dock .weather-visitors-number{font-size:10px;}
+ .weather-dock :is(.rain-motion,.feed-scroll-control){width:22px;}
+}
+@media(max-width:360px){
+ .weather-dock{font-size:10px;gap:1px 3px;padding-inline:3px;}
+ .weather-dock :is(.weather-mode,.weather-actions button){padding-inline:2px;}
+ .weather-dock .weather-hd-badge{width:52px;}
+ .weather-dock .weather-visitors-number{font-size:9px;}
+ .weather-dock :is(.rain-motion,.feed-scroll-control){width:20px;}
+}
+
+
+/* Phone-only sunny landing and quiet cloud-backed navigation. */
+@media(max-width:760px){
+ :root{--weather-dock-height:0px;}
+ body{padding-bottom:0;}
+ body.weather-only .mobile-header{inset:0;height:100dvh;padding:0;}
+ body.weather-only .mobile-header>a{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);}
+ body.menu-open .sidebar{background:transparent!important;}
+ body.menu-open main{visibility:hidden;}
+ body.menu-open .image-rain-stage{display:none!important;}
+ .weather-dock,.weather-dock.weather-dock-document{display:contents!important;}
+ .weather-dock>:not(.weather-visitors):not(.weather-hd-badge){display:none!important;}
+ .weather-dock .weather-visitors{display:none!important;}
+ .weather-dock .weather-visitors-number{font-size:12px;padding:2px 3px;letter-spacing:.5px;}
+ .weather-dock .weather-hd-badge{position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:60;width:115px;height:auto;pointer-events:none;}
+}
+
+
+.category-mobile-heading{display:none;}
+@media(max-width:760px){
+ body.weather-only{--phone-logo-size:clamp(172.8px,44.16vw,220.8px);}
+ .category-mobile-heading{display:flex;align-items:baseline;gap:12px;margin:0 0 24px;}
+ .category-mobile-heading h1{margin:0;font:400 24px/1.2 "Times New Roman",Times,serif;text-transform:capitalize;}
+ .category-mobile-back{border:0;background:transparent;padding:0;font:28px/1 "Times New Roman",Times,serif;cursor:pointer;}
+ .category-mobile-back:is(:hover,:focus-visible){color:var(--royal-blue);text-decoration:underline;}
+ .weather-dock,.weather-dock.weather-dock-document{display:flex!important;position:relative;inset:auto;margin:0;width:100%;height:auto;min-height:0;justify-content:flex-end;padding:0 12px max(12px,env(safe-area-inset-bottom));border:0;background:transparent;}
+ .weather-dock>:not(.weather-hd-badge){display:none!important;}
+ .weather-dock .weather-hd-badge{position:static;width:115px;height:auto;}
+ body.weather-only .weather-dock{position:absolute;left:0;right:0;bottom:0;}
+}
+
+
+/* Compact phone category masthead. The title sits beside the smaller logo. */
+.mobile-category-title{display:none;}
+@media(max-width:760px){
+ body .mobile-header.has-category{display:flex;align-items:center;gap:16px;height:auto;padding:65px 24px 18px;}
+ .mobile-header.has-category>a{flex:0 0 88px;width:88px;height:88px;margin:0;}
+ .mobile-header.has-category .mobile-category-title{display:block;min-width:0;margin:0;font:400 24px/1.15 "Times New Roman",Times,serif;text-transform:capitalize;}
+ .category-mobile-heading{margin-bottom:32px;}
+ .category-mobile-back{font-size:18px;line-height:1.2;}
+ #navigation .project-list{display:none!important;}
+}
+
+
+/* Keep phone reading text comfortable alongside the compact category masthead. */
+@media(max-width:760px){
+ :root{font-size:16px;--project-copy-size:16px;--card-copy-size:16px;}
+ .press-preserved-links{font-size:14px;}
+ .press-coverage .press-feature-copy .press-preserved-links{display:flex;flex-wrap:wrap;white-space:normal;margin:6px 0 0;gap:5px;line-height:1.4;}
+}
+
+.weather-stock-up{color:#146b3a;}
+.weather-stock-down{color:#b22222;}
+.weather-stock-flat{color:#555;}
+
+@media(max-width:760px){
+ .mobile-header.has-category>a{display:none;}
+ body .mobile-header.has-category{padding-bottom:10px;}
+}
+
+
+/* Match mobile page controls on the same top line. */
+.mobile-project-back{display:none;}
+@media(max-width:760px){
+ body .mobile-header.has-category{padding-top:20px;padding-right:98px;padding-bottom:10px;align-items:flex-start;}
+ .mobile-header.has-category .mobile-category-title{font-size:22.1px;line-height:1.1;}
+ body .mobile-header.has-project{height:76px;padding:0;}
+ .mobile-header.has-project>a[aria-label="TOMGALLE.COM · Home"]{display:none;}
+ .mobile-header:is(.has-project,.has-info)>.mobile-project-back{display:block;position:fixed;left:24px;top:20px;width:auto;height:auto;margin:0;padding:0;pointer-events:auto;font:22.1px/1.1 "Times New Roman",Times,serif;text-shadow:0 0 6px #fff,0 0 12px #fff;}
+ .mobile-header:is(.has-project,.has-info)>.mobile-project-back:is(:hover,:focus-visible){color:var(--royal-blue);text-decoration:underline;}
+ .mobile-header.has-info{--phone-logo-size:154.56px;}
+}
+
+@media(max-width:760px){
+ .mobile-header.has-category .mobile-category-title{font-size:26px;}
+ .category-mobile-back{font-size:22px;}
+}
+
+
+/* A ten-percent larger desktop reading scale; photo geometry stays unchanged. */
+@media(min-width:761px){
+ :root{font-size:16.72px;--menu-font-size:calc(1.1 * clamp(19px,calc(15.2px + .52782vw),24.7px));--submenu-font-size:calc(1.1 * clamp(17.1px,calc(15.2px + .32984vw),20.9px));--project-copy-size:calc(1.1 * clamp(15px,calc(12px + .55vw),19px));--card-copy-size:calc(1.1 * clamp(16.15px,calc(15px + .35vw),19.95px));}
+ .sidebar-heading .brand-circle{width:calc(1.1 * clamp(121.6px,calc(95px + 3.75vw),157.7px));}
+ .press-preserved-links{font-size:12.54px;}
+ .weather-dock{font-size:15.4px;}
+ .weather-visitors,.weather-visitors-number{font-size:13.2px;}
+}
+@media(min-width:761px) and (max-width:1800px){
+ :root{--menu-font-size:calc(1.1 * clamp(18px,calc(14px + .4vw),22px));--submenu-font-size:calc(1.1 * clamp(16.5px,calc(12px + .4vw),18.5px));--project-copy-size:calc(1.1 * clamp(14.5px,calc(10.2px + .45vw),16px));--card-copy-size:calc(1.1 * clamp(14.5px,calc(10.5px + .4vw),16.5px));}
+ .sidebar-heading .brand-circle{width:calc(1.1 * clamp(105px,calc(65px + 4vw),132px));}
+}
+@media(max-width:760px){.weather-dock .weather-hd-badge{width:145.475px;}}
+
+
+/* Shadow-free navigation in both backgrounds and at every viewport size. */
+body #navigation :is(a,button),
+body #navigation :is(a,button):is(:hover,:focus-visible),
+body.cloud-feed #navigation :is(a,button),
+body.cloud-feed #navigation :is(a,button):is(:hover,:focus-visible),
+#menu-toggle,#menu-close,.mobile-header .mobile-project-back{ text-shadow:none!important; }
+body.cloud-feed .sidebar-heading .brand-circle,
+body.cloud-feed .mobile-header .brand-mobile-inline,
+.mobile-header .brand-phone-circle{ filter:none!important; }
+
+
+/* One shared interface blue for project links and all navigation feedback. */
+body #navigation .project-list a,
+body #navigation .project-list a:visited,
+body #navigation .project-list a[aria-current="page"],
+body.cloud-feed #navigation .project-list a{color:#000!important;}
+body #navigation .project-list a:is(:hover,:focus-visible),
+body.cloud-feed #navigation .project-list a:is(:hover,:focus-visible){color:#000!important;text-decoration-line:underline!important;text-decoration-thickness:var(--underline-thickness);text-underline-offset:var(--underline-offset);}
+@media(min-width:761px){#navigation .project-list{padding-top:.6em;}}
+
+
+/* Personal press reads as centred logo, quotation and source links on phones. */
+@media(max-width:760px){
+ .personal-press .press-coverage .press-featured-list{gap:36px;}
+ .personal-press .press-coverage .press-feature{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;}
+ .personal-press .press-coverage .press-wordmark-link{align-self:center;align-items:center;justify-content:center;max-width:100%;}
+ .personal-press .press-coverage .press-wordmark{zoom:1;}
+ .personal-press .press-coverage .press-feature-copy{width:100%;max-width:34ch;flex:0 1 auto;text-align:center;}
+ .personal-press .press-coverage .press-feature-copy .press-feature-headline{display:block;line-height:1.4;text-align:center;overflow-wrap:anywhere;}
+ .personal-press .press-coverage .press-feature-copy .press-preserved-links{justify-content:center;margin:8px 0 0;gap:6px;}
+}
+
+
+/* Layered important rules give every text link the same interaction despite older local overrides. */
+@layer link-interactions{
+ a[href]:is(:hover,:focus-visible),
+ a[href]:is(:hover,:focus-visible) .project-card-title,
+ #navigation .category-toggle:is(:hover,:focus-visible),
+ #menu-toggle:is(:hover,:focus-visible),
+ #menu-close:is(:hover,:focus-visible),
+ .category-mobile-back:is(:hover,:focus-visible){
+  color:var(--royal-blue)!important;
+  text-decoration-line:underline!important;
+  text-decoration-thickness:var(--underline-thickness)!important;
+  text-underline-offset:var(--underline-offset)!important;
+ }
+}
+
+
+/* A gently drifting, translucent cloud lies above photos and below desktop navigation. */
+.menu-cloud{position:fixed;z-index:5;pointer-events:none;display:none;}
+body.image-rain-active .menu-cloud{display:block;}
+.menu-cloud canvas{position:absolute;inset:0;width:100%;height:100%;will-change:opacity,transform;}
+.menu-cloud canvas:first-child{opacity:.9;animation:menu-cloud-breathe-a 14s ease-in-out -4s infinite alternate;}
+.menu-cloud canvas:last-child{opacity:.15;animation:menu-cloud-breathe-b 18s ease-in-out -9s infinite alternate;}
+@keyframes menu-cloud-breathe-a{
+ from{opacity:.82;transform:translate(-15px,9px) rotate(-1deg) scale(1.025,.98);}
+ 48%{opacity:.58;transform:translate(7px,-5px) rotate(.3deg) scale(.99,1.035);}
+ to{opacity:.38;transform:translate(25px,-13px) rotate(1.1deg) scale(1.05,1.015);}
+}
+@keyframes menu-cloud-breathe-b{
+ from{opacity:.23;transform:translate(19px,-9px) rotate(.8deg) scale(1.04,1.015);}
+ 55%{opacity:.52;transform:translate(-5px,6px) rotate(-.4deg) scale(1.015,.985);}
+ to{opacity:.70;transform:translate(-23px,15px) rotate(-1.2deg) scale(.985,1.045);}
+}
+@media(max-width:760px){.menu-cloud{display:none!important;}}
+@media(prefers-reduced-motion:reduce){.menu-cloud canvas{animation:none!important;will-change:auto;}}
+
+
+/* Smaller category previews with centred filenames beneath each image. */
+.category-overview .project-card{width:84.24%;justify-self:center;text-align:center;}
+.category-overview .project-card-title{text-align:center;}
+
+
+/* A modest laptop scale keeps footer text readable and leaves room for the ticker. */
+@media(min-width:761px){
+ :root{--weather-dock-height:clamp(34px,calc(26px + .8vw),38px);}
+ .weather-dock{font-size:clamp(14px,calc(11px + .3vw),15.4px);gap:clamp(7px,.75vw,12px);padding-inline:clamp(8px,.75vw,12px);}
+ .weather-dock .weather-hd-badge{width:clamp(116px,10.5vw,151px);}
+ .weather-dock .weather-visitors,.weather-dock .weather-visitors-number{font-size:clamp(12px,calc(9px + .3vw),13.2px);}
+ .weather-ticker-item{gap:clamp(8px,.75vw,12px);padding-right:clamp(22px,2vw,32px);}
+}
+@media(min-width:761px) and (max-width:1200px){
+ .weather-dock :is(.weather-mode,.weather-actions button){padding-inline:6px;}
+}
+
+/* A softly offset black shadow lifts the category file previews. */
+.category-overview .project-card :is(figure,.project-card-fallback){box-shadow:5px 6px 8.8px rgb(0 0 0 / 27%);}
+
+
+/* Selected navigation uses the same royal blue as hover feedback. */
+@layer link-interactions{
+ #navigation :is(a[aria-current="page"],.category-toggle[data-active="true"]){color:var(--royal-blue)!important;}
+}
+
+
+/* A little breathing room between file rows. */
+.category-overview .project-grid{row-gap:32px;}
+@media(max-width:760px){.category-overview .project-grid{row-gap:26px;}}
+
+/* Slightly larger filenames retain the current responsive type scale. */
+.category-overview .project-card-title{font-size:calc(var(--card-copy-size) * 1.01574);}
+
+
+/* File labels sit slightly farther beneath the previews. */
+.category-overview .project-card-title{margin-top:14px;}
+#navigation .project-list{display:none!important;}
+@media(min-width:1801px){
+ #navigation :is(.category-toggle,.info-link,.menu-separator){font-size:calc(var(--menu-font-size) * .95);}
+}
+
+
+/* Three files across when the content area has room. */
+@media(min-width:1100px){.category-overview .project-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+
+
+/* Tablet and desktop refinements leave the phone layout unchanged. */
+@media(min-width:761px){
+ #navigation :is(.category-toggle,.info-link,.menu-separator){font-size:calc(var(--menu-font-size) * .88);}
+ .category-overview .project-card{width:94.3488%;}
+}
+@media(min-width:1801px){
+ #navigation :is(.category-toggle,.info-link,.menu-separator){font-size:calc(var(--menu-font-size) * .836);}
+ .category-overview .project-card-title{font-size:calc(var(--card-copy-size) * .914166);}
+}
+
+
+/* Use the desktop canvas without a second percentage-based right margin. */
+@media(min-width:761px) and (max-width:1800px){
+ .content{width:100%;max-width:none;}
+ .category-overview{width:100%;max-width:982.3px;}
+}
+/* A narrower tablet rail leaves more room beside the category links. */
+@media(min-width:761px) and (max-width:1100px){
+ :root{--sidebar-width:208px;--content-left:232px;}
+ .sidebar{padding-left:24px;padding-right:10px;}
+ main{padding-right:24px;}
+}
+/* Quieter content typography on wide displays; navigation keeps its own scale. */
+@media(min-width:1801px){
+ :root{--project-copy-size:calc(.935 * clamp(15px,calc(12px + .55vw),19px));--card-copy-size:calc(.935 * clamp(16.15px,calc(15px + .35vw),19.95px));}
+}
+/* Every mobile project press row gets the same logo frame and quote starting point. */
+@media(max-width:760px){
+ .project .press-coverage:not(.project-awards-list) .press-feature{grid-template-columns:clamp(72px,22vw,96px) minmax(0,1fr);column-gap:14px;align-items:start;}
+ .project .press-coverage:not(.project-awards-list) .press-featured-list{gap:14px;}
+ .project .press-coverage:not(.project-awards-list) .press-feature .press-wordmark-link{display:flex;width:100%;min-width:0;height:22px;min-height:22px;padding:0;align-self:start;justify-self:stretch;align-items:center;justify-content:center;text-align:center;}
+ .project .press-coverage:not(.project-awards-list) .press-feature .press-wordmark{display:block;width:100%;height:22px;max-width:100%;max-height:22px;zoom:1;object-fit:contain;object-position:center;transform-origin:center;}
+ .project .press-coverage:not(.project-awards-list) .press-feature .press-wordmark-link:not(:has(img)){height:auto;font:700 12px/1.2 Arial,sans-serif;white-space:normal;overflow-wrap:anywhere;}
+ .project .press-coverage-secondary .press-wordmark-link{justify-content:center;align-items:center;}
+}
+
+
+/* The longer intersection title can use its full file-grid cell. */
+.category-overview .project-card[href="#website-apps/what-if-we-kissed-at-the-intersection-of-art-technology"] .project-card-title{width:105.989689%;margin-left:-2.9948445%;}
+.project-file-title-line{display:block;white-space:nowrap;}
+@media(max-width:760px){
+ .category-overview .project-card[href="#website-apps/what-if-we-kissed-at-the-intersection-of-art-technology"] .project-card-title{width:118.708452%;margin-left:-9.354226%;}
+ .project{--phone-press-logo-column:clamp(72px,22vw,96px);}
+ .project .press-coverage-secondary{display:grid!important;grid-template-columns:repeat(2,var(--phone-press-logo-column))!important;width:calc(var(--phone-press-logo-column)*2 + 14px)!important;max-width:100%;gap:14px;}
+ .project .press-coverage-secondary .press-logo-only{min-width:0;min-height:26px;}
+ .project .press-coverage-secondary .press-logo-only .press-wordmark-link{display:flex;width:100%;height:26px;min-height:26px;padding:0;align-items:center;justify-content:center;text-align:center;}
+ .project[data-project-id] .press-coverage-secondary .press-logo-only .press-wordmark{display:block;width:100%;height:22px;max-width:100%;max-height:22px;zoom:1;object-fit:contain;object-position:center;transform-origin:center;}
+}
+
+@media(max-width:760px){
+ .project .press-coverage-secondary .press-logo-only .press-wordmark-link:not(:has(img)){height:auto;font:700 12px/1.2 Arial,sans-serif;white-space:normal;overflow-wrap:anywhere;}
+}
+
+
+/* A three-percent lift to filenames from the laptop preset upwards. */
+@media(min-width:1280px) and (max-width:1800px){
+ .category-overview .project-card-title{font-size:calc(var(--card-copy-size) * 1.0462122);}
+}
+@media(min-width:1801px){
+ .category-overview .project-card-title{font-size:calc(var(--card-copy-size) * .94159098);}
+}
+
+
+/* Five-percent larger thumbnail images from the Wide preview preset upwards. */
+@media(min-width:1920px){
+ .category-overview .project-card{width:99.06624%;}
+ .category-overview .project-card[href="#website-apps/what-if-we-kissed-at-the-intersection-of-art-technology"] .project-card-title{width:100.942561%;margin-left:-.4712805%;}
+}
+
+
+/* Early-web file annotations: native Corp Gear spin plus a yellow pixel badge. */
+.project-title-tail{display:inline-block;white-space:nowrap;}
+.project-title-spin{display:inline-block;width:29px;height:29px;margin-left:4px;vertical-align:middle;line-height:0;}
+.project-title-spin img{display:block;width:100%;height:100%;object-fit:contain;}
+.project-viral-badge{display:inline-block;width:80px;height:25px;max-width:none;margin-left:5px;vertical-align:middle;object-fit:contain;}
+.category-overview .has-project-badges{width:105.989689%;margin-left:-2.9948445%;}
+@media(max-width:760px){.category-overview .has-project-badges{width:118.708452%;margin-left:-9.354226%;}}
+@media(min-width:1920px){.category-overview .has-project-badges{width:100.942561%;margin-left:-.4712805%;}}
+
+
+/* A three-percent reduction from tablet through Desktop; phone/Wide unchanged. */
+@media(min-width:761px) and (max-width:1919px){
+ .category-overview .project-card{width:91.518336%;}
+ .category-overview .has-project-badges,
+ .category-overview .project-card[href="#website-apps/what-if-we-kissed-at-the-intersection-of-art-technology"] .project-card-title{width:109.267720%;margin-left:-4.633860%;}
+}
+@media(min-width:761px) and (max-width:1279px){
+ .category-overview .project-card-title{font-size:calc(var(--card-copy-size) * .9852678);}
+}
+@media(min-width:1280px) and (max-width:1800px){
+ .category-overview .project-card-title{font-size:calc(var(--card-copy-size) * 1.014825834);}
+}
+@media(min-width:1801px) and (max-width:1919px){
+ .category-overview .project-card-title{font-size:calc(var(--card-copy-size) * .9133432506);}
+}
+
+
+/* Scale the existing talks composition uniformly. */
+.personal-talks{width:95%;zoom:.95;}
+/* Tablet press uses the same centered profile entries and aligned project marks as phone. */
+@media(min-width:761px) and (max-width:1100px){
+ .personal-press .press-coverage .press-featured-list{gap:36px;}
+ .personal-press .press-coverage .press-feature{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;}
+ .personal-press .press-coverage .press-wordmark-link{align-self:center;align-items:center;justify-content:center;max-width:100%;}
+ .personal-press .press-coverage .press-wordmark{zoom:1;}
+ .personal-press .press-coverage .press-feature-copy{width:100%;max-width:34ch;flex:0 1 auto;text-align:center;}
+ .personal-press .press-coverage .press-feature-copy .press-feature-headline{display:block;line-height:1.4;text-align:center;overflow-wrap:anywhere;}
+ .personal-press .press-coverage .press-feature-copy .press-preserved-links{display:flex;flex-wrap:wrap;justify-content:center;margin:8px 0 0;gap:6px;font-size:14px;}
+ .project{--phone-press-logo-column:96px;}
+ .project .press-coverage:not(.project-awards-list) .press-feature{grid-template-columns:96px minmax(0,1fr);column-gap:14px;align-items:start;}
+ .project .press-coverage:not(.project-awards-list) .press-featured-list{gap:14px;}
+ .project .press-coverage:not(.project-awards-list) .press-feature .press-wordmark-link{display:flex;width:100%;min-width:0;height:22px;min-height:22px;padding:0;align-self:start;justify-self:stretch;align-items:center;justify-content:center;text-align:center;}
+ .project .press-coverage:not(.project-awards-list) .press-feature .press-wordmark{display:block;width:100%;height:22px;max-width:100%;max-height:22px;zoom:1;object-fit:contain;object-position:center;transform-origin:center;}
+ .project .press-coverage:not(.project-awards-list) .press-feature .press-wordmark-link:not(:has(img)){height:auto;font:700 12px/1.2 Arial,sans-serif;white-space:normal;overflow-wrap:anywhere;}
+ .project .press-coverage .press-feature-copy .press-preserved-links{display:flex;flex-wrap:wrap;white-space:normal;margin:6px 0 0;gap:5px;font-size:14px;}
+ .project .press-coverage-secondary{display:grid!important;grid-template-columns:repeat(2,96px)!important;width:206px!important;max-width:100%;gap:14px;}
+ .project .press-coverage-secondary .press-logo-only{min-width:0;min-height:26px;}
+ .project .press-coverage-secondary .press-logo-only .press-wordmark-link{display:flex;width:100%;height:26px;min-height:26px;padding:0;align-items:center;justify-content:center;text-align:center;}
+ .project[data-project-id] .press-coverage-secondary .press-logo-only .press-wordmark{display:block;width:100%;height:22px;max-width:100%;max-height:22px;zoom:1;object-fit:contain;object-position:center;transform-origin:center;}
+ .project .press-coverage-secondary .press-logo-only .press-wordmark-link:not(:has(img)){height:auto;font:700 12px/1.2 Arial,sans-serif;white-space:normal;overflow-wrap:anywhere;}
+}
+
+
+/* Keep the filename itself centered; annotations float beside it. */
+.project-file-name{display:inline-block;position:relative;max-width:100%;vertical-align:baseline;}
+.project-file-annotations{position:absolute;left:100%;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;white-space:nowrap;text-decoration:none;}
+.project-viral-badge{width:76px;height:23.75px;}
+@media(max-width:1100px){
+ .has-project-badges .project-file-name{max-width:calc(100% - 126px);}
+}
+@layer link-interactions{
+ .project-card:is(:hover,:focus-visible) .project-file-name{color:var(--royal-blue)!important;text-decoration-line:underline!important;text-decoration-thickness:var(--underline-thickness)!important;text-underline-offset:var(--underline-offset)!important;}
+}
+/* Wider file gutters, plus another image-only enlargement on the Wide preset. */
+.category-overview .project-grid{column-gap:36px;}
+@media(min-width:1920px){
+ .category-overview{width:1032.7px;max-width:100%;}
+ .category-overview .project-grid{column-gap:48px;}
+ .category-overview .project-card :is(figure,.project-card-fallback){width:105%;margin-left:-2.5%;}
+}
+/* Preserve the two-line title with roomier gutters at the narrowest two-column size. */
+.category-overview .project-card[href="#website-apps/what-if-we-kissed-at-the-intersection-of-art-technology"] .project-card-title{width:calc(105.989689% + 14px);margin-left:calc(-2.9948445% - 7px);}
+@media(max-width:760px){
+ .category-overview .project-card[href="#website-apps/what-if-we-kissed-at-the-intersection-of-art-technology"] .project-card-title{width:calc(118.708452% + 14px);margin-left:calc(-9.354226% - 7px);}
+}
+@media(min-width:761px) and (max-width:1919px){
+ .category-overview .project-card[href="#website-apps/what-if-we-kissed-at-the-intersection-of-art-technology"] .project-card-title{width:calc(109.267720% + 14px);margin-left:calc(-4.633860% - 7px);}
+}
+@media(min-width:1920px){
+ .category-overview .project-card[href="#website-apps/what-if-we-kissed-at-the-intersection-of-art-technology"] .project-card-title{width:calc(100.942561% + 14px);margin-left:calc(-.4712805% - 7px);}
+}
+
+
+/* Keep commissioned brand styling while reserving room for the badge. */
+.has-commissioned-viral .project-file-name{max-width:calc(100% - 126px);}
+/* A quieter personal Press/Talks page on Laptop and Desktop presets. */
+@media(min-width:1280px) and (max-width:1919px){
+ .personal-press{width:90%;zoom:.9;}
+}
+/* Wide-preset menu text and its circular logo are four percent smaller. */
+@media(min-width:1920px){
+ #navigation :is(.category-toggle,.info-link,.menu-separator){font-size:calc(var(--menu-font-size) * .80256);}
+ .sidebar-heading .brand-circle{width:calc(1.056 * clamp(121.6px,calc(95px + 3.75vw),157.7px));}
+}
