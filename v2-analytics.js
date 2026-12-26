@@ -24,7 +24,7 @@
   document.head.append(tag);
   let lastRoute = null, previous = cleanURL(document.referrer);
   function routeView() {
-    const route = location.hash.slice(1) || 'weather';
+    const route = location.hash.slice(1) || (document.body.classList.contains('v2-index') ? 'index' : 'weather');
     if (route === 'main' || route === lastRoute) return;
     const valid = ['index', 'weather', 'feed', 'bio', 'press'].includes(route) ||
       window.PORTFOLIO?.categories.some(c => route === c.id || c.projects.some(p => route === c.id + '/' + p.id));

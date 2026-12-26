@@ -1,10 +1,10 @@
 (() => {
   'use strict';
-  if (!location.hash || ['#weather','#feed'].includes(location.hash)) history.replaceState(null, '', '#index');
+  if (['#index', '#weather', '#feed'].includes(location.hash)) history.replaceState(null, '', location.pathname + location.search);
   // Display mode is independent of the current category or project route.
   window.PORTFOLIO_DISPLAY_MODE = location.hash === '#feed' ? 'feed' : 'weather';
   function syncHomeLinks() {
-    document.querySelectorAll('a[data-home-link]').forEach(link => { link.href = '#index'; });
+    document.querySelectorAll('a[data-home-link]').forEach(link => { link.href = location.pathname + location.search; });
   }
   window.setPortfolioDisplayMode = next => {
     if (!['feed', 'weather'].includes(next)) return;
@@ -83,8 +83,8 @@
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     if (mobile.matches && event.currentTarget.closest('.mobile-header') && ['#weather','#feed'].includes(location.hash)) { setMenu(true); return; }
-    const home = event.currentTarget.hash || '#weather';
-    if (location.hash === home) render();
+    const home = '#index';
+    if (!location.hash || location.hash === home) render();
     else location.hash = home.slice(1);
   };
   feedLink.addEventListener('click', returnToFeed);
@@ -954,8 +954,8 @@
     };
   }
   function render() {
-    if (['', '#feed', '#weather'].includes(location.hash)) { history.replaceState(null, '', '#index'); }
-    const route = location.hash.slice(1);
+    if (['#index', '#feed', '#weather'].includes(location.hash)) { history.replaceState(null, '', location.pathname + location.search); }
+    const route = location.hash.slice(1) || 'index';
     document.body.classList.toggle('v2-home', route === 'index');
     if (route === 'main') { main.focus(); return; }
     stopFeedScroll();
@@ -965,7 +965,7 @@
     const project = category?.projects.find(p => p.id === projectId);
     const categoryPage = !!category && category.id !== 'feed' && !projectId;
     // V2 has a single work wall; legacy category URLs belong to the phone layout only.
-    if(categoryPage){history.replaceState(null,'','#index');render();return;}
+    if(categoryPage){history.replaceState(null,'',location.pathname+location.search);render();return;}
     document.querySelector('.mobile-header>a[data-home-link]').setAttribute('aria-label', mobile.matches && ['weather','feed'].includes(route) ? 'Open menu' : 'TOMGALLE.COM · Home');
     document.querySelector('.mobile-header').classList.toggle('has-category', categoryPage);
     document.querySelector('.mobile-header').classList.toggle('has-project', !!project);

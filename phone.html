@@ -7,15 +7,15 @@
   <meta property="og:title" content="Tom Galle · Artist &amp; Digital Creative">
   <meta property="og:description" content="Art, internet culture and digital creative work by Tom Galle.">
   <meta property="og:url" content="https://tomgalle.com/">
-  <meta property="og:image" content="https://tomgalle.com/assets/icons/tomgalle-social-preview-cloud-sky-v7.jpg">
-  <meta property="og:image:secure_url" content="https://tomgalle.com/assets/icons/tomgalle-social-preview-cloud-sky-v7.jpg">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1731">
-  <meta property="og:image:height" content="909">
-  <meta property="og:image:alt" content="Tom Galle Internet Services yin-yang logo on a bright cloudy blue sky">
+  <meta property="og:image" content="https://tomgalle.com/assets/icons/tomgalle-social-preview.png">
+  <meta property="og:image:secure_url" content="https://tomgalle.com/assets/icons/tomgalle-social-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tom Galle Internet Services yin-yang logo on white">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Tom Galle · Artist &amp; Digital Creative">
-  <meta name="twitter:image" content="https://tomgalle.com/assets/icons/tomgalle-social-preview-cloud-sky-v7.jpg">
+  <meta name="twitter:image" content="https://tomgalle.com/assets/icons/tomgalle-social-preview.png">
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,7 +27,7 @@
   if (phone.matches === phonePage) return;
   const url = new URL(phone.matches ? 'phone.html' : './', location.href);
   url.search = location.search;
-  url.hash = phone.matches ? (['','#index'].includes(location.hash) ? '#weather' : location.hash) : (['','#weather','#feed'].includes(location.hash) ? '#index' : location.hash);
+  url.hash = phone.matches ? (['','#index'].includes(location.hash) ? '#weather' : location.hash) : (['','#index','#weather','#feed'].includes(location.hash) ? '' : location.hash);
   location.replace(url.href);
  }
  phone.addEventListener('change', syncLayout);
@@ -49,7 +49,7 @@
 <script src="phone-live/weather.js?v=8k-58" defer></script>
 
 <link rel="stylesheet" href="giphy-thumbnail.css?v=87">
-<script src="v2-analytics.js?v=publication-86" defer></script>
+<script src="v2-analytics-100.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
