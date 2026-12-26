@@ -48,7 +48,7 @@
    if(cursor>=queue.length&&nextCursor)loadNextPage();
    const images=queue.slice(cursor,cursor+12);cursor+=images.length;
    gallery.append(...images.map(asset=>{const figure=make('figure'),image=make('img');image.src=asset.url?api+asset.url:asset.src;image.alt=approved.length?'An image submitted and approved for this gallery':'An image from Tom Galle’s archive';image.loading='lazy';image.decoding='async';if(asset.width&&asset.height){image.width=asset.width;image.height=asset.height;}figure.append(image);return figure;}));
-   sentinel.textContent=!approved.length?'':(cursor<queue.length||nextCursor)?'More images below…':'You’re all caught up. New approved images will appear here.';
+   sentinel.textContent=!approved.length?'':(cursor<queue.length||nextCursor)?'More images below…':'You’re all caught up. New images will appear here.';
    if(cursor<queue.length)requestAnimationFrame(()=>{const r=sentinel.getBoundingClientRect();if(r.top<innerHeight+500&&r.bottom>0)appendBatch();});
   }
   function paintGallery(){
