@@ -11,6 +11,16 @@
  const cards=new Map();
  function shuffle(items){ for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}return items;}
  function decorateFeedTile(tile,asset){if(asset.src.includes('4a3dd5f424542c96'))tile.classList.add('v2-app-store-preview');}
+ // Different crops and exports of these photographs share one visual identity.
+ const feedAliases={
+  'assets/f2de8065a5f08c47':'assets/c925a54c450fe4ea',
+  'assets/f9112c35469a23b8':'assets/95d0f4457c0e431e'
+ };
+ function feedKey(src){const key=src.split(/[?#]/)[0].replace(/(?:-\d+)?\.(?:webp|jpe?g|png|gif)$/i,'');return feedAliases[key]||key;}
+ function uniqueFeed(){
+  const seen=new Set();
+  return (window.V2_FEED||window.PORTFOLIO.feed).filter(asset=>{const key=feedKey(asset.src);if(seen.has(key))return false;seen.add(key);return true;});
+ }
  // A fresh arrangement each visit, stable while browsing this page.
  const shuffled=shuffle(links.map((link,index)=>({link,index})));
  for(const {link,index} of shuffled){
@@ -53,13 +63,12 @@
   if(cols===lastColumns)return;lastColumns=cols;
   grid.querySelectorAll('.v2-grid-filler').forEach(e=>e.remove());
   const needed=(cols-grid.children.length%cols)%cols;
-  const key=src=>src.replace(/-\d+\.(webp|jpe?g|png)$/i,'');
-  const used=new Set([...grid.querySelectorAll('img')].map(img=>key(img.getAttribute('src'))));
-  const feed=shuffle([...(window.V2_FEED || window.PORTFOLIO.feed)]);
+  const used=new Set([...grid.querySelectorAll('img')].map(img=>feedKey(img.getAttribute('src'))));
+  const feed=shuffle(uniqueFeed());
   for(const asset of feed){
    if(grid.querySelectorAll('.v2-grid-filler').length>=needed)break;
-   if(used.has(key(asset.src)))continue;
-   used.add(key(asset.src));
+   if(used.has(feedKey(asset.src)))continue;
+   used.add(feedKey(asset.src));
    const tile=document.createElement('div');tile.className='v2-board-picture v2-grid-filler';tile.setAttribute('aria-hidden','true');
    const img=new Image();img.src=asset.src;img.alt='';img.loading='eager';
    if(asset.srcset){img.srcset=asset.srcset;img.sizes='20vw';}
@@ -69,7 +78,7 @@
  fillGrid();shuffle([...grid.children]).forEach(tile=>grid.append(tile));window.addEventListener('resize',fillGrid);
  const workTiles=[...grid.children];
  function archiveGrid(){
-  const feed=shuffle([...(window.V2_FEED || window.PORTFOLIO.feed)]);
+  const feed=shuffle(uniqueFeed());
   const cols=innerWidth>=2240?5:innerWidth>1000?4:innerWidth>600?3:2;
   const count=Math.ceil(cards.size/cols)*cols;
   const tiles=feed.slice(0,count).map(asset=>{const tile=document.createElement('div');tile.className='v2-board-picture';const img=new Image();img.src=asset.src;img.alt='Visual work by Tom Galle';img.loading='lazy';if(asset.srcset){img.srcset=asset.srcset;img.sizes='(max-width:600px) 29vw, 17vw';}decorateFeedTile(tile,asset);tile.append(img);return tile;});

@@ -1,0 +1,2292 @@
+:root {
+  --royal-blue: #0000ff;
+  --underline-thickness: 1.9px;
+  --underline-offset: 5.7px;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 15.2px;
+  color: #000;
+  background: #fff;
+  --sidebar-width: 327.75px;
+  --content-width: 982.3px;
+  --content-left: 365.75px;
+}
+* { box-sizing: border-box; }
+*,*::before,*::after { text-decoration-thickness:var(--underline-thickness); text-underline-offset:var(--underline-offset); text-decoration-skip-ink:none; }
+del,s { text-decoration-thickness:auto; }
+body { margin: 0; }
+a { color: #000; text-underline-offset: var(--underline-offset); }
+a:visited { color: #000; }
+a:hover { color: #000; }
+button { font: inherit; color: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 1.9px solid #000; outline-offset: 3.8px; }
+.skip-link { position: fixed; top: 7.6px; left: 7.6px; transform: translateY(-150%); z-index: 20; background: white; padding: 9.5px; }
+.skip-link:focus { transform: none; }
+.sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: var(--sidebar-width); padding: 55.1px 13.3px 42.75px 55.1px; overflow-y: auto; scrollbar-width: thin; }
+.sidebar-heading { margin-bottom: 32.3px; }
+.name, .name:visited { font-size: 1rem; font-weight: 400; color: #000; text-decoration-line: none; }
+.brand-wordmark { display: block; width: 256.5px; max-width: 100%; height: auto; }
+.feed-link, .feed-link:visited, .feed-link[aria-current="page"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 4.75px;
+  margin: 0 0 15.2px 0;
+  padding: 1.9px 0;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.25;
+  color: #000;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: 2.85px 3.8px 7.6px rgb(0 30 255 / 58%), 1.9px 2.85px 12.35px rgb(0 30 255 / 30%);
+  text-decoration-line: none;
+}
+.feed-link:hover { color: #000; background: transparent; text-shadow: 2.85px 3.8px 7.6px rgb(0 30 255 / 68%), 1.9px 2.85px 12.35px rgb(0 30 255 / 36%); }
+.feed-pointer {
+  display: inline-block;
+  font-style: normal;
+  font-size: 1em;
+  font-weight: 400;
+  line-height: 1;
+  animation: feed-point 2.8s ease-in-out infinite;
+}
+@keyframes feed-point {
+  0%, 15%, 100% { transform: translateX(0); }
+  55%, 65% { transform: translateX(2.85px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feed-pointer { animation: none; }
+}
+.nav-group { margin-bottom: 15.2px; }
+.category-toggle { background: transparent; border: 0; padding: 1.9px 0; text-align: left; font-family: "Times New Roman", Times, serif; font-size: 1.5rem; font-weight: 400; text-transform: capitalize; cursor: pointer; line-height: 1.25; color: #000; transition: text-shadow .18s ease; }
+.category-toggle:hover { text-shadow: 2.85px 3.8px 6.65px rgb(0 0 0 / 48%), 1.9px 2.85px 11.4px rgb(0 0 0 / 26%); }
+.category-toggle::after { content: none; display: none; }
+.category-toggle[aria-expanded="true"]::after { content: none; display: none; }
+.category-toggle[aria-current="page"] { color: #000; }
+.category-toggle[data-active="true"] { font-weight: 400; text-decoration-line: underline; text-decoration-thickness: var(--underline-thickness); text-underline-offset: var(--underline-offset); text-shadow: 2.85px 3.8px 6.65px rgb(0 0 0 / 44%), 1.9px 2.85px 11.4px rgb(0 0 0 / 24%); }
+.project-list { list-style: none; margin: 19px 0; padding: 0 0 0 20.9px; font-family: "Times New Roman", Times, serif; }
+.project-list li { margin: 0; padding: 0; line-height: 1.38; }
+.project-menu-icon { display: inline-block; width: 34.2px; height: 32.3px; margin-left: 4.75px; vertical-align: middle; line-height: 0; }
+.project-menu-icon img { display: block; width: 100%; height: 100%; object-fit: contain; image-rendering: auto; }
+.project-list a, .project-list a:visited { display: inline-block; padding: 4.75px 0; font-size: 1.3125rem; line-height: 1.2; color: #000; text-decoration-line: none; transition: text-shadow .18s ease; }
+.project-list a:hover, .project-list a:focus-visible { text-shadow: 2.85px 3.8px 6.65px rgb(0 0 0 / 48%), 1.9px 2.85px 11.4px rgb(0 0 0 / 26%); }
+.project-list a[aria-current="page"] { color: #000; font-weight: 400; text-decoration-line: none; text-shadow: 2.85px 3.8px 6.65px rgb(0 0 0 / 44%), 1.9px 2.85px 11.4px rgb(0 0 0 / 24%); }
+main { margin-left: var(--content-left); padding: 55.1px 26.6px 85.5px 0; min-height: 100vh; }
+.content { width: var(--content-width); max-width: 94%; }
+.category-title { font-size: 1rem; font-weight: 400; line-height: 1.4; margin: 0 0 22.8px; text-transform: capitalize; }
+.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34.2px 22.8px; }
+.project-card, .project-card:visited { display: block; min-width: 0; color: #000; text-decoration-line: none; }
+.project-card figure, .project-card-fallback { margin: 0; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: #f3f3f3; }
+.project-card .artwork, .project-card-fallback video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.project-card-title { display: block; margin-top: 9.5px; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; }
+.project-card:hover .project-card-title { text-decoration-line: underline; }
+.project-card-fallback { display: flex; align-items: center; justify-content: center; }
+.feed { display: flex; flex-direction: column; width: 785.84px; max-width: 100%; gap: 15.2px; }
+.feed figure { margin: 0; }
+.feed-scroll-control {
+  position: fixed;
+  right: 22.8px;
+  bottom: 19px;
+  z-index: 4;
+  padding: 6.65px 9.5px;
+  border: 0;
+  border-radius: 0;
+  background: rgb(255 255 255 / 94%);
+  color: #000;
+  font-size: .8125rem;
+  text-decoration-line: underline;
+  text-underline-offset: var(--underline-offset);
+  cursor: pointer;
+}
+.artwork { display: block; width: 100%; height: auto; }
+.project-title { font-size: 1rem; font-weight: 400; line-height: 1.4; margin: 0 0 21.85px; }
+.project-description { font-size: 1rem; line-height: 1.45; margin-bottom: 32.3px; overflow-wrap: anywhere; }
+.project-description p { margin: 0 0 17.1px; }
+.project-description > :last-child { margin-bottom: 0; }
+.project-media { display: flex; flex-direction: column; gap: 22.8px; }
+.project-media figure { margin: 0; }
+.project-notes { margin-top: 33.25px; font-size: .875rem; line-height: 1.5; }
+.project-notes-heading { margin: 0; font-size: inherit; font-weight: 400; line-height: inherit; text-decoration-line: underline; text-decoration-thickness: var(--underline-thickness); text-underline-offset: var(--underline-offset); text-decoration-skip-ink: none; }
+.project-notes .notes-body { margin-top: 19px; overflow-wrap: anywhere; }
+.video-shell { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #f2f2f2; }
+.video-shell iframe, .video-shell video { display: block; position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+.video-shell .play-video { position: absolute; inset: 0; width: 100%; border: 0; background: transparent; color: #000; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 9.5px; font-size: .875rem; }
+.play-icon { width: 0; height: 0; border-top: 5.7px solid transparent; border-bottom: 5.7px solid transparent; border-left: 9.5px solid currentColor; }
+.video-link { margin: 7.6px 0 0; font-size: .8125rem; }
+.local-video { width: 100%; display: block; background: #000; }
+.empty-state { font-size: 1rem; }
+.mobile-header, #menu-close { display: none; }
+[hidden] { display: none !important; }
+@media (max-width: 1050px) and (min-width: 761px) {
+  :root { --content-left: 327.75px; --sidebar-width: 318.25px; }
+}
+@media (max-width: 520px) {
+  .project-grid { grid-template-columns: 1fr; gap: 26.6px; }
+}
+@media (max-width: 760px) {
+  .mobile-header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding: 17.1px 17.1px; background: white; }
+  .mobile-header a, .mobile-header a:visited { color: #000; text-decoration-line: none; }
+  .mobile-header button, #menu-close { border: 0; background: transparent; padding: 7.6px 0 7.6px 15.2px; text-decoration-line: underline; text-underline-offset: var(--underline-offset); font-size: .875rem; cursor: pointer; }
+  main { margin-left: 0; padding: 9.5px 17.1px 57px; }
+  .content { width: var(--content-width); margin: 0 auto; }
+  .sidebar { display: none; position: fixed; inset: 0; width: 100%; background: white; z-index: 10; padding: 24.7px 22.8px 38px 24.7px; }
+  body.menu-open { overflow: hidden; }
+  body.menu-open .sidebar { display: block; }
+  #menu-close { display: inline-block; }
+  .sidebar-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32.3px; }
+  .project-list a { font-size: 1.3125rem; padding: 5.7px 0; }
+  .category-toggle { font-size: 1.5rem; padding: 4.75px 0; }
+
+  .feed { gap: 11.4px; }
+  .project-title { margin-bottom: 19px; }
+}
+
+.feed-link { position: relative; }
+.feed-link[aria-current="page"] { text-decoration-line: none; }
+.feed-link[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2.85px; height: 1.9px; background: currentColor; }
+
+/* Underline-free styling trial. */
+a, a:visited, a:hover, a:focus-visible, button, summary, .category-toggle[data-active="true"], .project-list a[aria-current="page"], .project-card:hover .project-card-title, .feed-scroll-control, .project-notes summary, .mobile-header button, #menu-close { text-decoration-line: none; }
+.feed-link[aria-current="page"]::after { display: none; }
+
+/* Consistent selection styling: plain text until selected. */
+.feed-link, .feed-link:visited, .feed-link:hover,
+.category-toggle, .category-toggle:hover,
+.project-list a, .project-list a:visited,
+.project-list a:hover, .project-list a:focus-visible {
+  text-shadow: none;
+}
+.feed-link[aria-current="page"], .feed-link[aria-current="page"]:hover,
+.category-toggle[data-active="true"], .category-toggle[data-active="true"]:hover,
+.project-list a[aria-current="page"], .project-list a[aria-current="page"]:hover,
+.project-list a[aria-current="page"]:focus-visible {
+  text-shadow: 2.85px 3.8px 6.65px rgb(0 0 0 / 44%), 1.9px 2.85px 11.4px rgb(0 0 0 / 24%);
+}
+
+/* Selected-only underlines; shadow settings saved in old/menu-shadow-settings-20261204. */
+.feed-link, .feed-link:visited, .feed-link:hover,
+.category-toggle, .category-toggle:hover, .category-toggle[data-active="true"],
+.project-list a, .project-list a:visited, .project-list a:hover,
+.project-list a:focus-visible, .project-list a[aria-current="page"] {
+  text-shadow: none;
+}
+.feed-link[aria-current="page"], .feed-link[aria-current="page"]:hover,
+.category-toggle[data-active="true"], .category-toggle[data-active="true"]:hover,
+.project-list a[aria-current="page"], .project-list a[aria-current="page"]:hover,
+.project-list a[aria-current="page"]:focus-visible {
+  text-shadow: none;
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
+  text-decoration-skip-ink: none;
+}
+/* One continuous line across Feed and its pointing-hand icon. */
+.feed-link[aria-current="page"], .feed-link[aria-current="page"]:hover { text-decoration-line: none; }
+.feed-link[aria-current="page"]::after { display: block; bottom: 0; }
+
+.info-menu { margin-top: 19px; }
+.menu-separator { font-size: 1.5rem; line-height: 1.25; margin-bottom: 15.2px; }
+.info-link, .info-link:visited, .info-link:hover {
+  display: block;
+  width: fit-content;
+  margin-bottom: 15.2px;
+  padding: 1.9px 0;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  color: #000;
+  text-shadow: none;
+  text-decoration-line: none;
+}
+.info-link[aria-current="page"] {
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
+  text-decoration-skip-ink: none;
+}
+
+/* Bio and Press: soft purple shadow. */
+.info-link[aria-current="page"], .info-link[aria-current="page"]:hover {
+  text-shadow: 2.85px 3.8px 6.65px rgb(128 0 220 / 40%), 1.9px 2.85px 11.4px rgb(128 0 220 / 22%);
+}
+
+/* Always-visible purple shadows on Bio and Press. */
+.info-link, .info-link:visited, .info-link:hover, .info-link:focus-visible,
+.info-link[aria-current="page"], .info-link[aria-current="page"]:hover {
+  text-shadow: 2.85px 3.8px 6.65px rgb(128 0 220 / 40%), 1.9px 2.85px 11.4px rgb(128 0 220 / 22%);
+}
+
+/* Feed type trial inspired by the bold sans-serif reference. */
+.feed-link, .feed-link:visited, .feed-link:hover, .feed-link[aria-current="page"],
+.feed-link[aria-current="page"]:hover {
+  font-family: "Times New Roman", Times, serif;
+  font-weight: 400;
+  text-shadow: 2.85px 3.8px 6.65px rgb(92 220 36 / 55%), 1.9px 2.85px 11.4px rgb(92 220 36 / 32%);
+}
+
+/* Colored menu-shadow trial. */
+.category-toggle::after { content: none; }
+.nav-group { --menu-shadow-color: 44 100 230; }
+.nav-group:nth-of-type(2) { --menu-shadow-color: 220 65 155; }
+.nav-group:nth-of-type(3) { --menu-shadow-color: 230 130 25; }
+.nav-group:nth-of-type(4) { --menu-shadow-color: 0 165 150; }
+.nav-group:nth-of-type(5) { --menu-shadow-color: 220 65 65; }
+.nav-group:nth-of-type(6) { --menu-shadow-color: 128 65 220; }
+.nav-group .category-toggle, .nav-group .category-toggle:hover,
+.nav-group .category-toggle[data-active="true"],
+.nav-group .project-list a, .nav-group .project-list a:visited,
+.nav-group .project-list a:hover, .nav-group .project-list a[aria-current="page"] {
+  text-shadow: 2.85px 3.8px 6.65px rgb(var(--menu-shadow-color) / 40%), 1.9px 2.85px 11.4px rgb(var(--menu-shadow-color) / 22%);
+}
+
+/* Menu color groups: Feed green, work grey, Bio/Press purple. */
+.nav-group, .nav-group:nth-of-type(n) { --menu-shadow-color: 110 110 110; }
+
+/* Project submenus stay plain in every state. */
+.nav-group .project-list a,
+.nav-group .project-list a:visited,
+.nav-group .project-list a:hover,
+.nav-group .project-list a:focus-visible,
+.nav-group .project-list a[aria-current="page"] {
+  text-shadow: none;
+}
+
+/* Softer, wider and slightly more visible menu shadows. */
+.feed-link, .feed-link:visited, .feed-link:hover,
+.feed-link[aria-current="page"], .feed-link[aria-current="page"]:hover {
+  text-shadow: 2.85px 3.8px 11.4px rgb(92 220 36 / 76%), 1.9px 2.85px 19.95px rgb(92 220 36 / 49%);
+}
+.nav-group .category-toggle, .nav-group .category-toggle:hover,
+.nav-group .category-toggle[data-active="true"] {
+  text-shadow: 2.85px 3.8px 11.4px rgb(110 110 110 / 61%), 1.9px 2.85px 19.95px rgb(110 110 110 / 39%);
+}
+.info-link, .info-link:visited, .info-link:hover, .info-link:focus-visible,
+.info-link[aria-current="page"], .info-link[aria-current="page"]:hover {
+  text-shadow: 2.85px 3.8px 11.4px rgb(128 0 220 / 61%), 1.9px 2.85px 19.95px rgb(128 0 220 / 39%);
+}
+
+.mobile-header .brand-wordmark { max-width: min(256.5px, calc(100vw - 104.5px)); }
+
+/* Feed promo badge between the wordmark and project categories. */
+#navigation .feed-link, #navigation .feed-link:visited,
+#navigation .feed-link:hover, #navigation .feed-link[aria-current="page"] {
+  display: block;
+  width: 114px;
+  max-width: 100%;
+  margin: 0 0 32.3px;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  text-shadow: none;
+  text-decoration-line: none;
+  line-height: 0;
+}
+#navigation .feed-link::after { display: none; }
+.feed-badge { display: block; width: 100%; height: auto; }
+
+/* Slightly thicker navy edge on the restored single-line logo. */
+.brand-wordmark {
+  filter: drop-shadow(0.6175px 0 0 #020329) drop-shadow(-0.6175px 0 0 #020329)
+          drop-shadow(0 0.6175px 0 #020329) drop-shadow(0 -0.6175px 0 #020329);
+}
+
+/* Plain stretched Arial Black wordmark trial. */
+.brand-text {
+  display: inline-block;
+  font-family: "Arial Black", Arial, Helvetica, sans-serif;
+  font-size: 22.8px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.95px;
+  color: #000;
+  white-space: nowrap;
+  transform: scaleX(1.14);
+  transform-origin: left center;
+}
+@media (max-width: 760px) {
+  .mobile-header .brand-text { font-size: clamp(17.1px, 5vw, 22.8px); transform: scaleX(1.08); }
+}
+
+/* Original animated yin-yang, with its surrounding square clipped away. */
+.feed-tools { display: flex; align-items: center; gap: 11.4px; margin-bottom: 32.3px; }
+#navigation .feed-tools .feed-link { margin: 0; flex: 0 0 114px; }
+.yin-yang-icon { display: block; width: 45.6px; height: 45.6px; flex: 0 0 45.6px; object-fit: contain; clip-path: circle(45% at 50% 50%); }
+
+/* Temporarily hide Feed while exploring the wordmark. */
+#navigation .feed-tools .feed-link { display: none; }
+
+/* Circular Arial Black wordmark around the original animated yin-yang. */
+.brand-circle { display: block; width: 146.205px; height: auto; max-width: 100%; }
+#navigation .feed-tools { display: none; }
+@media (max-width: 760px) {
+  .mobile-header .brand-circle { width: 54.72px; }
+  .sidebar-heading .name { max-width: calc(100% - 47.5px); }
+  .sidebar-heading .brand-circle { width: 146.205px; }
+}
+
+/* Readable straight wordmark at the mobile breakpoint. */
+.brand-mobile-inline { display: none; }
+@media (max-width: 760px) {
+  .sidebar-heading .brand-circle { display: none; }
+  .brand-mobile-inline { display: inline-flex; align-items: center; gap: 7.6px; max-width: 100%; }
+  .brand-mobile-symbol { display: block; width: 38px; height: 38px; flex: 0 0 38px; overflow: visible; }
+  .brand-mobile-label { font-family: "Arial Black", Arial, Helvetica, sans-serif; font-size: clamp(14.25px, 4.2vw, 19px); font-weight: 900; line-height: 1.1; letter-spacing: -0.475px; white-space: nowrap; }
+  .mobile-header > a { display: flex; min-width: 0; }
+  .sidebar-heading .name { max-width: calc(100% - 42.75px); }
+}
+
+/* Five-percent reduction for the straight mobile logo as well. */
+@media (max-width: 760px) {
+  .brand-mobile-symbol { width: 36.1px; height: 36.1px; flex-basis: 36.1px; }
+  .brand-mobile-inline { gap: 7.22px; }
+  .brand-mobile-label { font-size: clamp(13.5375px, 3.99vw, 18.05px); }
+}
+
+/* Match content typography to the 19.95px project submenu links. */
+body { font-size: 1.3125rem; color: #000; }
+a, a:visited, a:hover, a:focus-visible { color: #000; }
+.project-card, .project-card:visited, .project-card:hover { color: #000; }
+.project-card-title, .project-title, .project-description,
+.project-notes, .video-link, .empty-state, .info-page {
+  font-size: 1.3125rem;
+  line-height: 1.45;
+  color: #000;
+}
+
+/* Original old-web rose beside Bio. */
+.category-menu-icon { display: inline-block; width: 32.3px; height: 41.8px; object-fit: contain; margin-left: 6.65px; vertical-align: middle; image-rendering: pixelated; }
+
+.websites-menu-icon { display: inline-block; width: 22.8px; height: 28.5px; object-fit: contain; margin-left: 6.65px; vertical-align: middle; image-rendering: pixelated; }
+
+.visual-menu-icon { display: inline-block; width: 32.3px; height: 28.5px; object-fit: contain; margin-left: 6.65px; vertical-align: middle; image-rendering: pixelated; }
+
+.performance-menu-icon { display: inline-block; width: 28.5px; height: 36.1px; object-fit: contain; margin-left: 6.65px; vertical-align: middle; image-rendering: pixelated; }
+
+.client-menu-icon { display: inline-block; width: 34.2px; height: 30.4px; object-fit: contain; margin-left: 6.65px; vertical-align: middle; image-rendering: pixelated; }
+
+.commissioned-menu-icon { display: inline-block; width: 39.9px; height: 22.8px; object-fit: contain; margin-left: 6.65px; vertical-align: middle; image-rendering: pixelated; }
+
+/* Equal space from category to submenu and from submenu to next category. */
+.project-list { margin: 0; padding: 19px 0 19px 20.9px; }
+.nav-group:has(.category-toggle[aria-expanded="true"]) { margin-bottom: 0; }
+
+
+
+/* Underline only the title in each project page's content. */
+.project .project-title {
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
+  text-decoration-skip-ink: none;
+}
+
+/* Portrait campaign clips: three columns, then two or one as space narrows. */
+.portrait-videos { container-type: inline-size; }
+.project-video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26.6px 20.9px;
+  align-items: start;
+}
+.project-video-grid .video-shell { aspect-ratio: 9 / 16; }
+.project-video-grid .project-video { min-width: 0; }
+@container (max-width: 722px) {
+  .project-video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 456px) {
+  .project-video-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Opening-frame thumbnails reveal the embedded player on click. */
+.video-poster-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.poster-play { position: relative; display: flex; align-items: center; justify-content: center; width: 49.4px; height: 49.4px; border-radius: 50%; background: rgb(0 0 0 / 58%); }
+.poster-play .play-icon { margin-left: 3.8px; border-top-width: 7.6px; border-bottom-width: 7.6px; border-left: 12.35px solid #fff; }
+.video-poster:hover .poster-play, .video-poster:focus-visible .poster-play { background: rgb(0 0 0 / 80%); }
+
+/* Breathing room after the last image or project information section. */
+.project { padding-bottom: clamp(114px, 16vh, 209px); }
+.project a { text-decoration-line: underline; text-underline-offset: var(--underline-offset); }
+.project-notes + .project-notes { margin-top: 22.8px; }
+
+/* Main Press page uses the same article format as project press links. */
+.press-links a { text-decoration-line: underline; text-underline-offset: var(--underline-offset); }
+.press-links { padding-bottom: 114px; }
+
+/* Content-page headings match the main menu's 22.8px type. */
+.project-title { font-size: 1.5rem; line-height: 1.25; }
+
+/* Classic internet blue for links inside page content. */
+.project a, .project a:visited, .project a:hover, .project a:focus-visible,
+.info-page a, .info-page a:visited, .info-page a:hover, .info-page a:focus-visible {
+  color: var(--royal-blue);
+}
+
+/* Original styling experiment: no underlines anywhere in the navigation. */
+#navigation a, #navigation a:visited, #navigation a:hover, #navigation a:focus-visible,
+#navigation button, #navigation button:hover, #navigation button:focus-visible {
+  text-decoration-line: none;
+}
+#navigation .feed-link::after { display: none; }
+
+/* Neon green hover feedback for main menu and submenu links. */
+#navigation .category-toggle:hover, #navigation .category-toggle:focus-visible,
+#navigation .project-list a:hover, #navigation .project-list a:focus-visible,
+#navigation .info-link:hover, #navigation .info-link:focus-visible {
+  text-shadow: 2.85px 3.8px 11.4px rgb(57 255 20 / 85%), 1.9px 2.85px 19.95px rgb(57 255 20 / 55%);
+}
+
+/* Match all project submenu labels to the main menu's gray shadow. */
+#navigation .project-list a {
+  text-shadow: 2.85px 3.8px 11.4px rgb(110 110 110 / 61%), 1.9px 2.85px 19.95px rgb(110 110 110 / 39%);
+}
+
+/* Underlines identify selected categories, projects and information pages. */
+#navigation .category-toggle[data-active="true"],
+#navigation .project-list a[aria-current="page"],
+#navigation .info-link[aria-current="page"] {
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
+  text-decoration-skip-ink: none;
+}
+
+/* Gently scale navigation type without changing article typography. */
+:root {
+  --menu-font-size: clamp(19px, calc(15.2px + .5556vw), 24.7px);
+  --submenu-font-size: clamp(17.1px, calc(15.2px + .3472vw), 20.9px);
+}
+#navigation .category-toggle,
+#navigation .info-link,
+#navigation .menu-separator { font-size: var(--menu-font-size); }
+#navigation .project-list a { font-size: var(--submenu-font-size); }
+
+/* Keep the logo in proportion with the responsive navigation. */
+.sidebar-heading .brand-circle { width: clamp(121.6px, calc(95px + 3.75vw), 157.7px); }
+@media (max-width: 760px) {
+  .brand-mobile-symbol {
+    width: clamp(30.4px, 8.5vw, 36.1px);
+    height: clamp(30.4px, 8.5vw, 36.1px);
+    flex-basis: clamp(30.4px, 8.5vw, 36.1px);
+  }
+}
+
+/* Scale menu rhythm with its type, including balanced expanded sections. */
+.sidebar-heading { margin-bottom: calc(var(--menu-font-size) * 1.4167); }
+#navigation .nav-group,
+#navigation .info-menu { font-size: var(--menu-font-size); }
+#navigation .nav-group { margin-bottom: .6667em; }
+#navigation .category-toggle,
+#navigation .info-link { padding-block: .08333em; }
+#navigation .project-list {
+  padding: .83333em 0 .83333em .91667em;
+}
+#navigation .project-list li { font-size: var(--submenu-font-size); }
+#navigation .project-list a { padding-block: .2381em; }
+#navigation .info-menu { margin-top: .83333em; }
+#navigation .info-link,
+#navigation .menu-separator { margin-bottom: .6667em; }
+#navigation .nav-group:has(.category-toggle[aria-expanded="true"]) { margin-bottom: 0; }
+#navigation .nav-group:has(.category-toggle[aria-expanded="true"]) + .info-menu { margin-top: 0; }
+@media (max-width: 760px) {
+  #navigation .category-toggle { padding-block: .20833em; }
+  #navigation .project-list a { padding-block: .28571em; }
+}
+
+/* Optional project information sits above the visuals, closed initially. */
+.project details.project-notes { margin: 0 0 15.2px; }
+.project details.project-notes summary { cursor: pointer; }
+.project details.project-notes[open] .notes-body { margin-bottom: 22.8px; }
+.project details.project-notes:has(+ .project-media) { margin-bottom: 32.3px; }
+
+/* Two-column project trial: introductory copy and secondary information,
+   then pairs of uncropped images with wide media across both columns. */
+.project-header { margin-bottom: 32.3px; }
+.project-intro, .project-information { min-width: 0; }
+.project-header .project-description { margin-bottom: 0; }
+.project-information { margin-top: 22.8px; }
+.project-information details.project-notes:last-child { margin-bottom: 0; }
+@media (min-width: 1281px) {
+  .project-header {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22.8px;
+    align-items: start;
+  }
+  .project-header:not(:has(.project-information)) { grid-template-columns: minmax(0, 1fr); }
+  .project-information { margin-top: 0; }
+  .project-media {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  .project-media > * { min-width: 0; }
+  .project-media > .media-wide,
+  .project-media > .project-video,
+  .project-media > .portrait-videos { grid-column: 1 / -1; }
+}
+
+/* Uneven columns retain native image proportions rather than repeating rows. */
+.project-image-group { display: flex; flex-direction: column; gap: 22.8px; }
+.project-image-column { display: contents; }
+@media (min-width: 1281px) {
+  .project-header { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .project-media { display: flex; flex-direction: column; align-items: stretch; }
+  .project-image-group {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 22.8px;
+  }
+  .project-image-column { display: flex; flex-direction: column; gap: 22.8px; min-width: 0; }
+}
+
+/* Let project pages use the available desktop canvas. */
+@media (min-width: 761px) {
+  .content { width: 100%; max-width: 1520px; }
+}
+
+/* Always-visible project information with a quieter press list. */
+.project-description, .project-notes, .info-page { font-size: 19px; }
+.project-information .project-notes { margin: 0 0 22.8px; }
+.project-information .project-notes:last-child { margin-bottom: 0; }
+.project-information .project-notes-heading {
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
+}
+.project-information .notes-body { margin-top: 11.4px; }
+.project-press .notes-body { font-size: 17.1px; line-height: 1.4; }
+@media (min-width: 1281px) {
+  .project-image-group { grid-template-columns: minmax(0, var(--balanced-left, 57.4468%)) minmax(0, 1fr); }
+  .project-image-group.single-image-group { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Per-project image layouts, selected in the editor. */
+.project[data-layout="normal"] .project-media { max-width: 779px; }
+.project[data-layout="wide"] .project-media { max-width: none; }
+.project-shows, .project-intro > .project-press { margin-top: 22.8px; }
+.project .project-notes-heading { text-decoration-line: underline; text-decoration-thickness: var(--underline-thickness); text-underline-offset: var(--underline-offset); }
+@media (min-width: 1281px) {
+  .project[data-layout="wide"] .project-image-group,
+  .project[data-layout="normal"] .project-image-group { display: flex; flex-direction: column; }
+  .project[data-layout="wide"] .project-image-column,
+  .project[data-layout="normal"] .project-image-column { display: contents; }
+}
+
+/* Each editor text block can use the left column, right column, or full width. */
+.project-header.project-positioned-text { display: flex; flex-direction: column; gap: 22.8px; }
+.project-positioned-text > .project-title { margin-bottom: 0; }
+.project-text-band, .project-text-column { display: flex; flex-direction: column; gap: 22.8px; min-width: 0; }
+.project-text-column:empty { display: none; }
+.project-positioned-text .project-notes { margin: 0; }
+.project-positioned-text .notes-body { margin-top: 11.4px; }
+.project-text-full { width: 100%; }
+@media (min-width: 1281px) {
+  .project-text-band { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; }
+  .project-text-column:empty { display: flex; }
+}
+
+/* Match the page's right edge to the sidebar's left inset. */
+@media (min-width: 761px) {
+  main { padding-right: 55.1px; }
+}
+
+/* Optional balanced text flow across two full-width columns. */
+@media (min-width: 1281px) {
+  .project-description.project-text-two-columns,
+  .project-text-two-columns > .notes-body {
+    column-count: 2;
+    column-gap: 22.8px;
+    column-fill: balance;
+    orphans: 3;
+    widows: 3;
+  }
+  .project-text-two-columns .notes-body > :first-child { margin-top: 0; }
+  .project-text-two-columns .notes-body > :last-child { margin-bottom: 0; }
+}
+
+/* Text shares the exact leading gallery column widths and gutter. */
+@media (min-width: 1281px) {
+  .project-text-band,
+  .aligned-text-flow {
+    grid-template-columns: minmax(0, var(--page-column-left, calc(57.4468% - 13.0978px))) minmax(0, 1fr);
+  }
+  .project-description.project-text-two-columns,
+  .project-text-two-columns > .notes-body { column-count: auto; }
+  .aligned-text-flow { display: grid; gap: 22.8px; align-items: start; }
+  .aligned-text-column { min-width: 0; overflow-wrap: anywhere; }
+  .aligned-text-column > :first-child { margin-top: 0; }
+  .aligned-text-column > :last-child { margin-bottom: 0; }
+}
+
+/* One vertical rhythm between text sections and the image gallery. */
+.project { --content-block-gap: 17.1px; --visible-section-gap: 30px; }
+.project-header.project-positioned-text {
+  gap: var(--content-block-gap);
+  margin-bottom: var(--content-block-gap);
+}
+.project-text-band, .project-text-column { row-gap: var(--content-block-gap); }
+.project-positioned-text .project-description > :last-child,
+.project-positioned-text .notes-body > :last-child { margin-bottom: 0; }
+
+/* Category previews retain their earlier fixed desktop width. */
+.category-overview { width: 982.3px; max-width: 100%; }
+
+
+
+/* Project titles belong to their description block, aligned with peer headings. */
+.project-introduction .project-title {
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0;
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
+}
+.project-introduction > .project-description { margin-top: 11.4px; }
+
+/* Corp Gear prototype: compact outlet wordmarks and revealed headlines. */
+.press-outlet-body { column-count: auto !important; }
+.press-outlets { position: relative; display: flex; flex-wrap: wrap; gap: 11.4px 17.1px; align-items: center; }
+.press-outlet-mark, .press-outlet-mark:visited {
+  display: inline-flex; align-items: center; min-height: 41.8px;
+  padding: 5.7px 0; color: #000 !important; text-decoration-line: none !important;
+  font-family: Arial, Helvetica, sans-serif; font-size: 14.25px; font-weight: 900;
+  letter-spacing: -0.475px; line-height: 1.1;
+}
+.press-outlet-mark:hover { text-decoration-line: underline !important; text-underline-offset: var(--underline-offset); }
+.press-outlet-popup {
+  position: absolute; top: calc(100% + 7.6px); left: 0; z-index: 4;
+  width: min(399px, 100%); padding: 11.4px 13.3px; background: #fff;
+  border: 0.95px solid #000; box-shadow: 2.85px 2.85px 0 rgb(0 0 0 / 15%);
+  font-size: 17.1px; line-height: 1.35; visibility: hidden; opacity: 0;
+}
+.press-outlet-popup::before { content: ''; position: absolute; left: 0; right: 0; top: -9.5px; height: 9.5px; }
+.press-outlet-headline { display: block; }
+.press-outlet-open { display: inline-block; margin-top: 7.6px; font-size: 15.2px; }
+.press-outlet:hover .press-outlet-popup,
+.press-outlet:focus-within .press-outlet-popup,
+.press-outlet.is-open .press-outlet-popup { visibility: visible; opacity: 1; }
+
+@media (max-width: 760px), (hover: none) {
+  .press-outlet:not(.is-open) .press-outlet-popup { visibility: hidden; opacity: 0; }
+}
+
+/* Outlet names use the same typography and blue as other press links. */
+.project .press-outlet-mark,
+.project .press-outlet-mark:visited,
+.project .press-outlet-mark:hover,
+.project .press-outlet-mark:focus-visible {
+  color: var(--royal-blue) !important;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 17.1px;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.4;
+  text-decoration-line: underline !important;
+  text-underline-offset: var(--underline-offset);
+}
+
+/* Use ordinary body links rather than padded wordmark controls. */
+.project-press .notes-body.press-outlet-body { font-size: 19px; line-height: 1.45; }
+.press-outlets { gap: 1.9px 17.1px; align-items: baseline; }
+.press-outlet { line-height: 1.45; }
+.project .press-outlet-mark,
+.project .press-outlet-mark:visited,
+.project .press-outlet-mark:hover,
+.project .press-outlet-mark:focus-visible {
+  display: inline-block;
+  min-height: 0;
+  padding: 0;
+  font: inherit;
+  letter-spacing: normal;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
+}
+
+/* Keep each separator with the preceding outlet when links wrap. */
+.press-outlet-separator { display: inline-block; margin-left: 11.4px; color: #000; }
+.press-outlets { column-gap: 11.4px; }
+
+/* Shared typography and paragraph rhythm for every project text section. */
+.project-positioned-text .project-title,
+.project-positioned-text .project-notes-heading,
+.project-positioned-text .project-notes,
+.project-positioned-text .notes-body {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 19px;
+  line-height: 1.45;
+}
+.project-positioned-text .project-title,
+.project-positioned-text .project-notes-heading { margin: 0; font-weight: 400; }
+.project-positioned-text .notes-body { margin-top: 11.4px; }
+.project-positioned-text .notes-body p { margin: 0 0 17.1px; }
+.project-positioned-text .notes-body > :first-child { margin-top: 0; }
+.project-positioned-text .notes-body > :last-child { margin-bottom: 0; }
+
+
+/* Middle single-column image width; original image proportions are preserved. */
+.project[data-layout="medium"] .project-media { max-width: 997.5px; }
+@media (min-width: 1281px) {
+  .project[data-layout="medium"] .project-image-group { display: flex; flex-direction: column; }
+  .project[data-layout="medium"] .project-image-column { display: contents; }
+}
+/* Corp Gear: five early-web press marks, then the remaining coverage as text. */
+.press-icon-row { align-items: center; gap: 11.4px 19px; margin: 0 0 13.3px; }
+.press-outlet-icon { perspective: 304px; }
+.project .press-icon-link { display: flex; width: 62.7px; height: 62.7px; align-items: center; justify-content: center; text-decoration-line: none !important; }
+.press-logo { width: auto; height: auto; max-width: 58.9px; max-height: 52.25px; object-fit: contain; filter: url(#press-sharpen) drop-shadow(1.9px 2.85px 0 rgba(0,0,0,.24)); animation: press-logo-turn 18s linear infinite; transform-origin: center; }
+.press-outlet-icon:nth-child(3) .press-logo { max-width: 74.1px; }
+.press-outlet-icon:hover .press-logo, .press-outlet-icon:focus-within .press-logo { animation-play-state: paused; }
+@keyframes press-logo-turn { to { transform: rotateY(360deg); } }
+.press-outlet-icon .press-outlet-popup { top: calc(100% + 4.75px); z-index: 20; }
+@media (prefers-reduced-motion: reduce) { .press-logo { animation: none; } }
+@media (max-width: 760px) { .press-icon-row { gap: 7.6px 11.4px; } .project .press-icon-link { width: 52.25px; height: 57px; } .press-logo { max-width: 47.5px; max-height: 44.65px; } }
+
+
+/* Corp Gear press study: three full headlines, then quiet, static wordmarks. */
+.press-coverage .press-featured-list { display: flex; flex-direction: column; gap: 25.65px; margin-bottom: 30.4px; }
+.press-coverage .press-feature { margin: 0; min-width: 0; }
+.project .press-coverage .press-wordmark-link { display: inline-flex; align-items: center; padding: 2.85px 0; min-height: 32.3px; text-decoration-line: none !important; color: #000 !important; }
+.press-coverage .press-wordmark { display: block; width: auto; height: auto; max-width: 161.5px; max-height: 23.75px; object-fit: contain; animation: none; transform: none; filter: none; }
+.press-coverage .press-white-original { filter: brightness(0); }
+.project .press-coverage .press-feature-headline,
+.project .press-coverage .press-feature-headline:visited { display: block; margin-top: 4.75px; font: inherit; color: #000 !important; text-decoration-line: none; }
+.project .press-coverage .press-feature-headline:is(a):hover,
+.project .press-coverage .press-feature-headline:is(a):focus-visible { text-decoration-line: underline; text-underline-offset: var(--underline-offset); }
+.press-coverage .press-coverage-secondary { position: relative; display: flex; flex-wrap: wrap; gap: 13.3px 24.7px; align-items: center; }
+.press-coverage-secondary .press-logo-only { position: static; line-height: 1; }
+.press-coverage-secondary .press-wordmark { max-width: 112.1px; max-height: 19.95px; }
+.press-coverage-secondary .press-outlet-popup { top: calc(100% + 8.55px); left: 0; width: min(399px, 100%); box-sizing: border-box; }
+.press-coverage .press-wordmark-link:focus-visible { outline: 0.95px solid #000; outline-offset: 4.75px; }
+@media (max-width: 760px) {
+  .press-coverage .press-featured-list { gap: 22.8px; margin-bottom: 25.65px; }
+  .press-coverage .press-coverage-secondary { gap: 11.4px 20.9px; }
+  .press-coverage-secondary .press-wordmark { max-width: 99.75px; max-height: 19.95px; }
+}
+
+
+/* Match visual weight, allowing for each masthead's natural proportions. */
+.press-coverage .press-wordmark {
+  width: var(--wordmark-width, 106.4px);
+  height: auto;
+  max-width: 100%;
+  max-height: none;
+}
+.press-coverage .press-feature {
+  display: grid;
+  grid-template-columns: 133px minmax(0, 1fr);
+  column-gap: 17.1px;
+  align-items: end;
+}
+.project .press-coverage .press-feature .press-wordmark-link {
+  min-height: 0;
+  padding: 0;
+  align-items: flex-end;
+  justify-self: start;
+  max-width: 100%;
+}
+.project .press-coverage .press-feature-headline,
+.project .press-coverage .press-feature-headline:visited {
+  margin: 0;
+  font-style: italic;
+  line-height: 1.3;
+}
+.press-coverage .press-outlet-headline { font-style: italic; }
+@media (max-width: 760px) {
+  .press-coverage .press-feature { grid-template-columns: 106.4px minmax(0, 1fr); column-gap: 13.3px; }
+  .press-coverage-secondary .press-wordmark { max-width: 125.4px; }
+}
+
+
+/* The editor's 2-column press mode keeps featured stories left and logos right. */
+@media (min-width: 1281px) {
+  .project-text-two-columns > .press-coverage {
+    display: grid;
+    grid-template-columns: minmax(0, var(--page-column-left, calc(57.4468% - 13.0978px))) minmax(0, 1fr);
+    gap: 22.8px;
+    align-items: start;
+  }
+  .project-text-two-columns > .press-coverage .press-featured-list {
+    min-width: 0;
+    margin-bottom: 0;
+  }
+  .project-text-two-columns > .press-coverage .press-coverage-secondary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(119.7px, 100%), 1fr));
+    grid-auto-rows: 41.8px;
+    gap: 11.4px 20.9px;
+    align-items: center;
+    align-content: start;
+    min-width: 0;
+    line-height: 1.3;
+  }
+  .project-text-two-columns > .press-coverage .press-logo-only {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    height: 41.8px;
+    line-height: 1.3;
+  }
+  .project .project-text-two-columns > .press-coverage .press-logo-only .press-wordmark-link {
+    min-height: 41.8px;
+    padding: 0;
+    max-width: 100%;
+    line-height: 1.3;
+  }
+}
+
+
+/* Shared compact rhythm for featured press and the logo-only rows. */
+.press-coverage { --press-row-gap: 13.3px; --press-row-height: 30.4px; }
+.press-coverage .press-featured-list {
+  display: grid;
+  grid-auto-rows: minmax(var(--press-row-height), auto);
+  gap: var(--press-row-gap);
+}
+.press-coverage .press-feature { min-height: var(--press-row-height); }
+.press-coverage .press-coverage-secondary { row-gap: var(--press-row-gap); }
+.press-coverage-secondary .press-logo-only {
+  display: flex;
+  align-items: center;
+  min-height: var(--press-row-height);
+}
+.project .press-coverage .press-logo-only .press-wordmark-link {
+  min-height: var(--press-row-height);
+  padding-top: 0;
+  padding-bottom: 0;
+  line-height: 1.3;
+}
+.press-coverage-secondary .press-wordmark { max-height: var(--press-row-height); }
+@media (min-width: 1281px) {
+  .project-text-two-columns > .press-coverage .press-coverage-secondary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: var(--press-row-height);
+    row-gap: var(--press-row-gap);
+  }
+  .project-text-two-columns > .press-coverage .press-logo-only {
+    height: var(--press-row-height);
+    min-height: var(--press-row-height);
+  }
+  .project .project-text-two-columns > .press-coverage .press-logo-only .press-wordmark-link {
+    min-height: var(--press-row-height);
+  }
+}
+
+/* Headline-only speech balloons anchored to individual publication marks. */
+.press-coverage-secondary .press-logo-only { position: relative; }
+.press-coverage-secondary .press-outlet-popup {
+ top: calc(100% + 9.5px); bottom: auto; box-sizing: border-box;
+ border: 0.95px solid #000; border-radius: 0; padding: 9.5px 11.4px;
+ background: #fff; color: #000; box-shadow: none; z-index: 20;
+ line-height: 1.3; font-size: 16.15px;
+}
+.press-coverage-secondary .press-outlet-popup::before,
+.press-coverage-secondary .press-outlet-popup::after {
+ content: ''; position: absolute; left: var(--balloon-tail, 50%); top: -7.6px;
+ border-left: 6.65px solid transparent; border-right: 6.65px solid transparent;
+ border-bottom: 7.6px solid #000; transform: translateX(-50%);
+}
+.press-coverage-secondary .press-outlet-popup::after { top: -5.7px; border-bottom-color: #fff; }
+.project-media-divider { grid-column: 1 / -1; margin: 0; font: inherit; font-weight: normal; }
+.project-image-group { min-width: 0; }
+.project-image-column { min-width: 0; }
+
+.press-coverage-secondary .press-outlet-popup::before,.press-coverage-secondary .press-outlet-popup::after {right:auto;width:0;height:0;}
+
+/* Every text band occupies the whole project canvas, even with short copy. */
+.project-header.project-positioned-text {align-items:stretch;width:100%;}
+.project-text-band {width:100%;}
+.press-coverage-secondary .press-wordmark-link {max-width:100%;}
+
+.project-media-divider {font-size:19px;line-height:1.45;}
+
+/* Separate in-gallery section headings while matching the page headings. */
+.project-media-divider {margin-top:30.4px;text-decoration-line: underline;text-decoration-thickness: var(--underline-thickness);text-underline-offset: var(--underline-offset);text-decoration-skip-ink:none;}
+
+/* Match visible section gaps, including the gallery transition. */
+.project-positioned-text [data-section-tail] {padding-bottom:0;margin-bottom:var(--section-tail-space, 0px);}
+
+/* Personal interviews use the same full logo-and-headline treatment as project press. */
+.personal-press .press-coverage .press-featured-list {margin-bottom:0;}
+.personal-press .press-coverage .press-wordmark-link {display:inline-flex;align-items:flex-end;justify-self:start;max-width:100%;padding:0;min-height:0;color:#000!important;text-decoration-line: none!important;}
+.personal-press .press-coverage .press-feature-headline,
+.personal-press .press-coverage .press-feature-headline:visited {display:block;margin:0;font:inherit;font-style:italic;line-height:1.3;color:#000!important;text-decoration-line: none;overflow-wrap:anywhere;}
+.personal-press .press-coverage .press-feature-headline:is(a):hover,
+.personal-press .press-coverage .press-feature-headline:is(a):focus-visible {text-decoration-line: underline;text-underline-offset: var(--underline-offset);}
+.personal-press .press-wordmark {filter:grayscale(1) contrast(10);mix-blend-mode:multiply;}
+
+/* Center personal press marks optically within their shared logo column. */
+.personal-press .press-coverage .press-wordmark-link {justify-self:stretch;justify-content:center;}
+
+/* Archived press retains publication identity and offers a local PDF fallback. */
+.press-preserved-links { display:flex; gap:11.4px; font-size:11.4px; line-height:1.4; margin-top:3.8px; }
+.press-feature > .press-preserved-links { grid-column:2; }
+.project .press-preserved-links a { color:#555; text-decoration-line: underline; }
+.drake-press .press-wordmark { max-width:121.6px; max-height:22.8px; filter:grayscale(1); }
+.drake-press .press-coverage-secondary .press-wordmark-link { width:100%; justify-content:flex-start; }
+.drake-press .press-coverage-secondary .press-wordmark { max-width:106.4px; max-height:22.8px; }
+
+.drake-press .press-white-original { filter:brightness(0); }
+.drake-press img[src$="drake-bw-spin.png"], .drake-press img[src$="drake-bw-xxl.png"] { max-height:28.5px; }
+
+/* Keep preserved-source links beside each Drake Weather headline. */
+.drake-press .press-feature-copy { grid-column:2; min-width:0; line-height:1.3; }
+.project .drake-press .press-feature-copy .press-feature-headline { display:inline; }
+.drake-press .press-feature-copy .press-preserved-links { display:inline-flex; margin:0 0 0 8.55px; gap:0; vertical-align:baseline; white-space:nowrap; }
+.drake-press .press-preserved-links a + a::before { content:" / "; white-space:pre; display:inline; color:#777; text-decoration-line: none; }
+.project .drake-press .press-feature .press-wordmark-link { justify-self:stretch; justify-content:flex-start; text-align:left; }
+
+.drake-press .press-wordmark { object-position:left center; }
+.drake-press .press-coverage-secondary .press-wordmark { object-position:left center; }
+.drake-press .press-feature { align-items:start; }
+.drake-press .press-feature-copy { display:flex; align-items:baseline; gap:8.55px; }
+.project .drake-press .press-feature-copy .press-feature-headline { flex:1; min-width:0; }
+.drake-press .press-feature-copy .press-preserved-links { flex-shrink:0; margin:0; }
+
+/* Source links follow the headline text and have independent underlines. */
+.drake-press .press-feature-copy { display:block; text-align:left; }
+.project .drake-press .press-feature-copy .press-feature-headline { display:inline; }
+.drake-press .press-feature-copy .press-preserved-links { display:inline-flex; gap:8.55px; margin-left:8.55px; vertical-align:baseline; }
+.drake-press .press-preserved-links a + a::before { content:none; }
+.project .drake-press .press-preserved-links a { display:inline; text-decoration-line:underline; text-underline-offset: var(--underline-offset); padding:0; }
+
+.drake-press .press-headline-tail { white-space:nowrap; }
+.drake-press .press-feature-copy .press-preserved-links { gap:5.7px; }
+.press-source-separator { text-decoration-line: none; color:#888; }
+
+/* Award recognition uses the same logo-and-credit treatment as press. */
+.project-awards-list .press-feature { grid-template-columns:89.3px minmax(0,1fr); align-items:center; gap:17.1px; }
+.project-awards-list .press-wordmark { width:71.44px; max-width:71.44px; max-height:41.04px; object-fit:contain; object-position:left center; }
+.project-awards-list .press-featured-list { margin-bottom:0; }
+
+/* Keep the logo block flush with its column and stack awards directly below it. */
+.drake-press-aside { display:flex; flex-direction:column; align-items:stretch; gap:28.5px; width:100%; min-width:0; justify-self:start; margin:0; padding:0; }
+.drake-press-aside .press-coverage-secondary { width:100%; margin:0; padding:0; justify-content:flex-start; }
+.drake-press-aside > .project-notes { width:100%; margin:0; padding:0; text-align:left; }
+.drake-press-aside .project-awards-list .press-featured-list { margin:0; }
+.drake-press .press-coverage-secondary .press-wordmark { max-width:min(106.4px,100%); }
+
+/* Compact, left-aligned columns for the preserved press logo blocks. */
+.project .drake-press .press-coverage-secondary {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:13.3px 22.8px;
+  justify-content:start;
+  align-content:start;
+  width:min(100%,319.2px);
+  max-width:100%;
+}
+.project .drake-press .press-logo-only .press-wordmark-link {
+  width:auto;
+  justify-content:flex-start;
+}
+@media (max-width:520px) {
+  .project .drake-press .press-coverage-secondary { grid-template-columns:repeat(2,minmax(0,1fr)); width:min(100%,212.8px); }
+}
+
+/* Punch a Monet follows a fixed, chronological gameplay sequence. */
+.project-media.monet-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22.8px; align-items:start; }
+.project-media.monet-gallery > figure { width:100%; min-width:0; margin:0; }
+.project-media.monet-gallery > .media-wide { grid-column:1 / -1; }
+@media (max-width:760px) { .project-media.monet-gallery { grid-template-columns:1fr; gap:17.1px; } }
+
+/* Keep full press headlines and source links in one natural text flow on every page. */
+.press-coverage .press-feature-copy { grid-column:2; min-width:0; display:block; line-height:1.3; text-align:left; }
+.project .press-coverage .press-feature-copy .press-feature-headline,
+.personal-press .press-coverage .press-feature-copy .press-feature-headline { display:inline; margin:0; white-space:normal; overflow-wrap:normal; }
+.press-coverage .press-feature-copy .press-preserved-links { display:inline-flex; gap:5.7px; margin:0 0 0 8.55px; vertical-align:baseline; white-space:nowrap; }
+.press-coverage .press-feature-copy .press-preserved-links a { display:inline; color:#555; text-decoration-line:underline; text-underline-offset: var(--underline-offset); padding:0; }
+
+/* Reduce vertical content spacing by one quarter while preserving horizontal gutters. */
+.project-media, .project-image-group, .project-image-column { row-gap:17.1px; }
+.project-media.monet-gallery { row-gap:17.1px; }
+.project-media-divider { margin-top:22.8px; }
+.project-grid { row-gap:25.65px; }
+.feed { row-gap:11.4px; }
+.drake-press-aside { row-gap:21.375px; }
+@media (max-width:760px) {
+  .project-media.monet-gallery { row-gap:12.825px; }
+  .feed { row-gap:8.55px; }
+}
+@media (max-width:520px) {
+  .project-grid { row-gap:19.95px; }
+}
+
+/* Carry the same reduction through text paragraphs and press rows. */
+.project-description p, .project-positioned-text .notes-body p { margin-bottom:12.825px; }
+.project-positioned-text .project-description > :last-child,
+.project-positioned-text .notes-body > :last-child { margin-bottom:0; }
+.project-introduction > .project-description,
+.project-positioned-text .notes-body { margin-top:8.55px; }
+.press-coverage { --press-row-gap:9.975px; }
+.project .drake-press .press-coverage-secondary { row-gap:9.975px; }
+.info-page > .project-title { margin-bottom:16.3875px; }
+
+/* Mood Chat: give the longer Prosthetic Knowledge wordmark more room. */
+.project[data-project-id="mood-chat"] .press-coverage-secondary img[src$="outlet-prostheticknowledge-tumblr-com.svg"] {
+  width:152px;
+  max-width:152px;
+  max-height:30.4px;
+}
+
+/* Corporate Landscape: panoramic scenes, paired details, then installation views. */
+.project-media.landscape-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:17.1px 22.8px; align-items:start; }
+.project-media.landscape-gallery > figure { width:100%; min-width:0; margin:0; }
+.project-media.landscape-gallery > .media-wide { grid-column:1 / -1; }
+@media (max-width:760px) {
+  .project-media.landscape-gallery { grid-template-columns:1fr; }
+}
+
+/* Equal paired frames preserve the edited sequence; trim editor-edge artifacts visually. */
+.project-media.landscape-gallery > figure { overflow:hidden; }
+.project-media.landscape-gallery > figure:not(.media-wide) { aspect-ratio:16 / 9; }
+.project-media.landscape-gallery > figure:not(.media-wide) img { width:100%; height:100%; object-fit:cover; }
+.project-media.landscape-gallery > .trim-render-edge img { transform:scale(1.012); transform-origin:center; }
+@media (max-width:760px) {
+  .project-media.landscape-gallery > figure:not(.media-wide) { aspect-ratio:auto; }
+  .project-media.landscape-gallery > figure:not(.media-wide) img { height:auto; }
+}
+
+/* Match horizontal gallery gutters to the vertical rhythm across projects. */
+.project-media, .project-image-group, .project-media.monet-gallery,
+.project-media.landscape-gallery { column-gap:17.1px; }
+@media (min-width:1281px) {
+  .project-text-band, .aligned-text-flow { column-gap:17.1px; }
+}
+@media (max-width:760px) {
+  .project-media.monet-gallery { column-gap:12.825px; }
+}
+
+/* Million iPhone original app assets */
+.project[data-project-id="1000000-for-iphone"] .press-feature { grid-template-columns: 85.5px minmax(0,1fr); column-gap:17.1px; }
+.project-media.million-gallery { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:17.1px; align-items:start; }
+.million-gallery > .project-video, .million-gallery > .million-store-sticker { grid-column:1 / -1; }
+.million-gallery > figure { margin:0; min-width:0; }
+.million-gallery > figure img { width:100%; height:auto; display:block; }
+.million-gallery > .million-app-icon { grid-column:span 2; width:min(100%,243.2px); }
+.million-gallery > .million-wordmark { grid-column:span 2; align-self:center; }
+@media(max-width:760px) { .project-media.million-gallery {grid-template-columns:repeat(2,minmax(0,1fr));} .million-gallery > .million-app-icon {width:171px;} }
+
+.project[data-project-id="1000000-for-iphone"] .press-feature { align-items:center; }
+
+.project[data-project-id="1000000-for-iphone"] .press-featured-list { grid-column:1 / -1; }
+
+/* Refreshed million-dollar project presentation. */
+.million-gallery > .million-wordmark {grid-column:1 / -1; width:100%;aspect-ratio:5 / 1;overflow:hidden;}
+.million-gallery > .million-wordmark img {height:100%;object-fit:cover;}
+.million-gallery > .million-preview {aspect-ratio:9 / 16; overflow:hidden;}
+.million-gallery > .million-preview img {height:100%;object-fit:cover;}
+.million-gallery > .million-rapper {grid-column:span 2;}
+.million-gallery > .million-rapper img {aspect-ratio:4 / 5;object-fit:cover;}
+.million-mockup-caption {font-size:11.4px;line-height:1.4;margin-top:5.7px;color:#666;}
+@media(max-width:760px){.million-gallery > .million-rapper {grid-column:1 / -1;}}
+
+/* Keep the rounded original icon beside the refreshed Impact wordmark. */
+.million-gallery > .million-brand {grid-column:1 / -1;display:flex;align-items:center;gap:22.8px;min-width:0;}
+.million-brand > figure {margin:0;min-width:0;}
+.million-brand > .million-app-icon {flex:0 0 17%;width:17%;}
+.million-brand > .million-app-icon img {display:block;width:100%;height:auto;border-radius:22%;}
+.million-brand > .million-wordmark {flex:1;aspect-ratio:5 / 1;overflow:hidden;}
+.million-brand > .million-wordmark img {display:block;width:100%;height:100%;object-fit:cover;}
+@media(max-width:760px){.million-gallery > .million-brand {gap:11.4px;}}
+
+/* Give the million-dollar brand row more breathing room. */
+.million-gallery > .million-brand {margin-block:17.1px;}
+
+.million-gallery > .million-obama {grid-column:1 / -1;}
+
+/* Super Important Tweet: homepage, workflow and the resulting tweet. */
+.project-media.sit-gallery {display:grid;grid-template-columns:1.174fr 1fr;gap:17.1px;align-items:stretch;}
+.sit-gallery > figure {margin:0;min-width:0;}
+.sit-gallery > .sit-hero {grid-column:1 / -1;}
+.sit-gallery > .sit-overview {grid-column:1;grid-row:span 2;}
+.sit-gallery > .sit-editor,.sit-gallery > .sit-example {grid-column:2;}
+.sit-gallery img {display:block;width:100%;height:auto;}
+.sit-gallery .sit-overview img {height:100%;object-fit:contain;}
+@media(max-width:760px){.project-media.sit-gallery{grid-template-columns:1fr;}.sit-gallery > .sit-hero,.sit-gallery > .sit-overview,.sit-gallery > .sit-editor,.sit-gallery > .sit-example {grid-column:1;grid-row:auto;}.sit-gallery .sit-overview img{height:auto;}}
+
+/* Call Trump: recovered homepage followed by two equally sized interface views. */
+.project-media.call-trump-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17.1px;align-items:start;}
+.call-trump-gallery>figure{margin:0;min-width:0;}
+.call-trump-gallery>.call-trump-hero{grid-column:1/-1;}
+.call-trump-gallery img{display:block;width:100%;height:auto;}
+@media(max-width:760px){.project-media.call-trump-gallery{grid-template-columns:1fr;}}
+
+/* Keep Call Trump's longer publication names legible within the compact aside. */
+[data-project-id="call-trump"] .drake-press .press-coverage-secondary{grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,315.4px);gap:17.1px 22.8px;}
+[data-project-id="call-trump"] .drake-press .press-coverage-secondary .press-wordmark{width:146.3px!important;max-width:100%;max-height:28.5px;}
+
+/* Bieber Art Map: original map, paired photo and Rio view, then a wide location view. */
+.project-media.bieber-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17.1px;align-items:start;}
+.bieber-gallery>figure{margin:0;min-width:0;}
+.bieber-gallery>.bieber-map,.bieber-gallery>.bieber-gold-coast{grid-column:1/-1;}
+.bieber-gallery img{display:block;width:100%;height:auto;}
+@media(max-width:760px){.project-media.bieber-gallery{grid-template-columns:1fr;}}
+
+/* Call Trump: introductory artwork, then the website view at full width. */
+.call-trump-gallery>.call-trump-detail{grid-column:1/-1;}
+.call-trump-gallery>.call-trump-detail img{border:0.95px solid #dedede;box-sizing:border-box;}
+
+/* Art & Technology: full-world views followed by paired details. */
+.project[data-project-id="what-if-we-kissed-at-the-intersection-of-art-technology"] .project-media {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:17.1px; align-items:start;
+}
+.project[data-project-id="what-if-we-kissed-at-the-intersection-of-art-technology"] .project-media > .media-wide,
+.project[data-project-id="what-if-we-kissed-at-the-intersection-of-art-technology"] .project-media > .project-video { grid-column:1 / -1; }
+.project[data-project-id="what-if-we-kissed-at-the-intersection-of-art-technology"] .project-media > figure:not(.project-video) { aspect-ratio:16 / 9; }
+.project[data-project-id="what-if-we-kissed-at-the-intersection-of-art-technology"] .project-media > figure:not(.project-video) img {width:100%;height:auto;object-fit:contain;}
+@media (max-width:760px) {
+  .project[data-project-id="what-if-we-kissed-at-the-intersection-of-art-technology"] .project-media {grid-template-columns:1fr;}
+}
+
+/* Close in on the final meme display, retaining its original file. */
+.project[data-project-id="what-if-we-kissed-at-the-intersection-of-art-technology"] .project-media > figure:last-child {overflow:hidden;}
+.project[data-project-id="what-if-we-kissed-at-the-intersection-of-art-technology"] .project-media > figure:last-child img {transform:translateX(4%) scale(1.95);transform-origin:46% 50%;}
+
+/* Restored website overview followed by three readable original poem examples. */
+.project[data-project-id="goodbye-unfollower"] .project-media { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:17.1px; align-items:start; }
+.project[data-project-id="goodbye-unfollower"] .project-media > .media-wide { grid-column:1/-1; }
+@media(max-width:760px) { .project[data-project-id="goodbye-unfollower"] .project-media { grid-template-columns:1fr; } }
+
+/* Keep the TNW masthead proportional on the Maily page. */
+[data-project-id="maily-app"] .press-wordmark[src$="official-thenextweb-com.svg"] { width: 85.5px; }
+
+/* Smaller featured Maily mastheads. */
+[data-project-id="maily-app"] .press-wordmark[src$="label-cnn.svg"] { width: 74.1px; }
+[data-project-id="maily-app"] .press-wordmark[src$="official-thenextweb-com.svg"] { width: 64.6px; }
+[data-project-id="maily-app"] .press-wordmark[src$="outlet-techland-time-com.svg"] { width: 58.9px; }
+
+/* Keep long publication names legible in VR Hug’s press column. */
+.project[data-project-id="vr-hug"] .press-wordmark-link { font-size: 15.2px; overflow-wrap: normal; word-break: normal; }
+
+/* Touch Interfaces: paired food clips, then full-width skin interaction. */
+.touch-material-videos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17.1px;
+  width: 100%;
+}
+.touch-material-videos > * { min-width: 0; }
+@media (max-width: 760px) {
+  .touch-material-videos { grid-template-columns: minmax(0, 1fr); }
+}
+
+.project-photo-title { margin: 7.6px 0 0; font-style: italic; line-height: 1.3; overflow-wrap: anywhere; }
+
+/* VR Hug publisher marks, sized to their visual weight. */
+.project[data-project-id="vr-hug"] .press-wordmark[alt="ArtsHebdoMédias"] { width:55.1px; }
+.project[data-project-id="vr-hug"] .press-wordmark[alt="The Bulletin"] { width:77.9px; }
+
+/* Devon keeps its alternating gallery at every desktop width. */
+.project[data-project-id="devon-ss17-presentation"] .project-media {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:17.1px;}
+.project[data-project-id="devon-ss17-presentation"] .project-media > .media-wide {grid-column:1/-1;}
+@media(max-width:760px){.project[data-project-id="devon-ss17-presentation"] .project-media {grid-template-columns:1fr;gap:12.825px;}}
+
+/* Nike: finished piece above a two-column making-of gallery. */
+.project[data-project-id="pc-liquid-cooled-nike-deluxe-og"] .project-media {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:17.1px;}
+.project[data-project-id="pc-liquid-cooled-nike-deluxe-og"] .project-media > .media-wide {grid-column:1/-1;}
+@media(max-width:760px){.project[data-project-id="pc-liquid-cooled-nike-deluxe-og"] .project-media {grid-template-columns:1fr;gap:12.825px;}}
+
+/* Per-photo editor widths override automatic project gallery arrangements. */
+.project[data-project-id] .project-media.manual-widths-gallery {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:17.1px;}
+.project .manual-widths-gallery > .media-wide,
+.project .manual-widths-gallery > .project-image-group,
+.project .manual-widths-gallery > .project-video,
+.project .manual-widths-gallery > .portrait-videos {grid-column:1/-1;}
+@media(max-width:760px){.project[data-project-id] .project-media.manual-widths-gallery {grid-template-columns:1fr;gap:12.825px;}}
+
+/* Match the Nike concept image to the adjacent square photograph. */
+.project[data-project-id="pc-liquid-cooled-nike-deluxe-og"] .project-media img[src="/assets/467a3447bdade034-1226.webp"] {aspect-ratio:1 / 1;height:auto;object-fit:cover;object-position:center;}
+
+.project[data-project-id="devon-ss17-presentation"] .project-media > .project-video {grid-column:1/-1;}
+
+
+/* A five-percent smaller base, with project copy adapting to the viewport. */
+:root {
+  --menu-font-size: clamp(19px, calc(15.2px + .52782vw), 24.7px);
+  --submenu-font-size: clamp(17.1px, calc(15.2px + .32984vw), 20.9px);
+  --project-copy-size: clamp(16.15px, calc(14.9px + .32vw), 19px);
+  --card-copy-size: clamp(16.15px, calc(15px + .35vw), 19.95px);
+}
+.project-description,
+.project-notes,
+.info-page,
+.project .project-positioned-text .project-title,
+.project .project-positioned-text .project-notes-heading,
+.project .project-positioned-text .project-notes,
+.project .project-positioned-text .notes-body,
+.project .press-coverage .press-feature-headline,
+.personal-press .press-coverage .press-feature-headline,
+.project-media-divider,
+.project-photo-title { font-size: var(--project-copy-size); }
+.project-card-title,
+.video-link { font-size: var(--card-copy-size); }
+.project-positioned-text .project-description p,
+.project-positioned-text .notes-body p { margin-bottom: .85em; }
+.project-positioned-text .project-description > :last-child,
+.project-positioned-text .notes-body > :last-child { margin-bottom: 0; }
+@media (min-width: 761px) {
+  .content { width: 95%; }
+}
+@media (max-width: 600px) {
+  .press-coverage .press-feature {
+    grid-template-columns: clamp(72px, 24vw, 106.4px) minmax(0, 1fr);
+    column-gap: 12px;
+  }
+}
+
+/* Keep navigation prominent while project copy and press marks get lighter. */
+:root {
+  --project-copy-size: clamp(15px, calc(12px + .55vw), 19px);
+}
+@media (max-width: 1100px) {
+  .press-coverage { --press-logo-scale: .96; }
+  .press-coverage .press-wordmark { zoom: var(--press-logo-scale); }
+}
+@media (max-width: 900px) {
+  .press-coverage { --press-logo-scale: .9; }
+}
+@media (max-width: 600px) {
+  .press-coverage {
+    --press-logo-scale: .82;
+    --press-row-height: 25px;
+    --press-row-gap: 11px;
+  }
+  .press-coverage .press-feature {
+    grid-template-columns: clamp(64px, 21vw, 88px) minmax(0, 1fr);
+    column-gap: 12px;
+  }
+  .project .drake-press .press-coverage-secondary {
+    width: min(100%, 190px);
+    column-gap: 18px;
+  }
+}
+
+/* Give smaller windows more usable width and quieter publication marks. */
+@media (min-width: 761px) {
+  main { padding-right: clamp(18px, 2vw, 32px); }
+  .content { width: 100%; }
+}
+@media (max-width: 1700px) {
+  .press-coverage { --press-logo-scale: .9; }
+  .press-coverage .press-wordmark { zoom: var(--press-logo-scale); }
+  .sidebar-heading .brand-circle { width: clamp(110px, calc(60px + 5vw), 145px); }
+}
+@media (max-width: 1280px) {
+  .press-coverage { --press-logo-scale: .84; }
+}
+@media (max-width: 900px) {
+  .press-coverage { --press-logo-scale: .8; }
+}
+@media (max-width: 760px) {
+  main { padding-left: 24px; padding-right: 24px; }
+  .content { width: 100%; max-width: 100%; margin-left: 0; margin-right: 0; }
+}
+@media (max-width: 600px) {
+  .press-coverage { --press-logo-scale: .76; }
+}
+
+/* Compact press lists when project columns stack into one reading column. */
+@media (max-width: 1280px) {
+  .press-coverage { --press-row-height: 24px; --press-row-gap: 8px; }
+  .press-coverage .press-featured-list { gap: var(--press-row-gap); }
+}
+@media (min-width: 761px) and (max-width: 1280px) {
+  .project .press-coverage .press-coverage-secondary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    width: min(100%, 520px);
+    max-width: 100%;
+    gap: 8px 18px;
+    align-items: center;
+  }
+}
+
+/* Twelve Punch a Monet outlets form two balanced rows in the stacked layout. */
+@media (min-width: 761px) and (max-width: 1280px) {
+  .project[data-project-id="punch-a-monet"] .press-coverage .press-coverage-secondary {
+    width: min(100%, 620px);
+  }
+}
+
+/* A lighter laptop scale, including 1728px-wide MacBook displays. */
+@media (min-width: 761px) and (max-width: 1800px) {
+  :root {
+    --menu-font-size: clamp(18px, calc(14px + .4vw), 22px);
+    --submenu-font-size: clamp(16.5px, calc(12px + .4vw), 18.5px);
+    --project-copy-size: clamp(15px, calc(10.8px + .495vw), 17.1px);
+    --card-copy-size: clamp(15px, calc(11px + .45vw), 18px);
+    --sidebar-width: 300px;
+    --content-left: 330px;
+  }
+  .sidebar { padding-left: 48px; padding-top: 48px; }
+  .sidebar-heading .brand-circle { width: clamp(105px, calc(65px + 4vw), 132px); }
+  main { padding-top: 48px; }
+  .content { width: 94%; }
+  .feed { width: 720px; }
+  .category-overview { width: 900px; }
+  .press-coverage { --press-logo-scale: .8; }
+  .press-coverage .press-wordmark { zoom: var(--press-logo-scale); }
+}
+@media (min-width: 761px) and (max-width: 1280px) {
+  .press-coverage { --press-logo-scale: .76; }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  .press-coverage { --press-logo-scale: .72; }
+}
+
+/* Match laptop previews, project copy, and section rhythm to the lighter scale. */
+@media (min-width: 761px) and (max-width: 1800px) {
+  :root {
+    --project-copy-size: clamp(14.5px, calc(10.2px + .45vw), 16px);
+    --card-copy-size: clamp(14.5px, calc(10.5px + .4vw), 16.5px);
+  }
+  .content { width: 90%; }
+  .category-overview { width: 810px; }
+  .feed { width: 660px; }
+}
+
+/* A short menu stays put; a tall menu travels only until its bottom is visible. */
+@media (min-width: 761px) {
+  body { display: flow-root; --page-top: 55.1px; }
+  .sidebar {
+    position: sticky;
+    float: left;
+    left: 0;
+    top: min(0px, calc(100vh - var(--navigation-height, 100vh)));
+    bottom: auto;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    padding-top: var(--page-top);
+  }
+  main { padding-top: calc(var(--page-top) + var(--content-top-offset, 0px)); }
+}
+@media (min-width: 761px) and (max-width: 1800px) {
+  body { --page-top: 48px; }
+}
+
+/* Match adjacent portrait heights using their native proportions. */
+.project[data-project-id] .project-media > .project-aligned-pair {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, var(--pair-first)) minmax(0, var(--pair-second));
+  gap: 17.1px;
+  align-items: start;
+}
+.project-aligned-pair > figure { min-width: 0; margin: 0; }
+@media (max-width: 760px) {
+  .project[data-project-id] .project-media > .project-aligned-pair {
+    grid-template-columns: 1fr;
+    gap: 12.825px;
+  }
+}
+
+/* Keep the face and pigeon together in the original vertical video still. */
+.project-card[href="#client-work/the-end-of-the-internet"] figure { background: #000; }
+.project-card[href="#client-work/the-end-of-the-internet"] .artwork { object-fit: cover; object-position: 50% 14%; }
+
+
+/* Match GOOD's compact block mark to the other Oil & Water publications. */
+.project[data-project-id="oil-water-do-not-mix"] .press-coverage .press-wordmark[alt="GOOD" i] {
+  width: 42px;
+  max-width: 42px;
+  max-height: 28px;
+}
+
+.project-card[href="#client-work/comic-sans-destroyer"] figure {background:#000;}
+.project-card[href="#client-work/comic-sans-destroyer"] .artwork {object-fit:contain;}
+.project[data-project-id="comic-sans-destroyer"] .project-video .video-poster-image {object-fit:cover;}
+
+/* Keep the hats, face and hula hoop visible in the RISE cover. */
+.project-card[href="#client-work/rise"] .artwork { object-fit: cover; object-position: 50% 40%; }
+
+/* One compact summary per award body and year. Full original credits remain accessible. */
+.compact-awards { display:grid; gap:5px; }
+.award-summary-row { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:10px; row-gap:1px; }
+.award-body-year { white-space:nowrap; }
+.award-results { display:inline-flex; flex-wrap:wrap; column-gap:10px; row-gap:1px; }
+.award-result { white-space:nowrap; }
+.award-medal { display:inline-block; font-size:.65em; vertical-align:.1em; margin-right:4px; color:#777; }
+.award-medal-grand-prix, .award-medal-winner, .award-medal-gold { color:#9b7817; }
+.award-medal-silver { color:#80868b; }
+.award-medal-bronze { color:#a66a42; }
+.award-details { margin-top:7px; font-size:.76em; }
+.award-details > summary { cursor:pointer; color:#555; width:fit-content; }
+.award-details > .notes-body { margin-top:10px; font-size:1em; }
+@media (max-width:760px) { .award-summary-row { column-gap:8px; } .award-results { column-gap:8px; } }
+
+/* Client covers use the chosen original photographs, filling their frames. */
+.project-card[href="#client-work/focus-gear"] .artwork {object-fit:cover;object-position:50% 50%;}
+.project-card[href="#client-work/the-backside-of-liberty-leading-the-people"] .artwork {object-fit:cover;object-position:50% 45%;}
+.project-card[href="#client-work/let-it-ring"] .artwork,
+.project-card[href="#client-work/car-dance-party"] .artwork {object-fit:cover;}
+.project[data-project-id="intel-finger-bootcamp"] .project-media .artwork,
+.project-card[href="#client-work/intel-finger-bootcamp"] .artwork {filter:none;box-shadow:none;}
+
+/* Talking Tree and RISE video cover feedback */
+.project[data-project-id="talking-tree"] .project-media img[src*="fddee86da97aead1"] { border: 1px solid #ccc; box-sizing: border-box; }
+.project[data-project-id="rise"] .video-poster-image { object-position: 50% 32%; }
+
+/* Personal biography restored from Cargo. */
+.personal-bio .bio-copy { width: 36vw; max-width: 100%; line-height: 1.45; }
+@media (max-width:760px) { .personal-bio .bio-copy { width:100%; } }
+.personal-bio .bio-copy p { margin: 0 0 1em; }
+.personal-bio .bio-copy p:last-child { margin-bottom: 0; }
+
+/* Personal press uses the same compact publication rows as project pages. */
+.personal-press .press-wordmark.press-white-original { filter: brightness(0); }
+.personal-press .press-feature { align-items: center; }
+.personal-press .press-wordmark { max-height: 36px; width: auto; max-width: min(var(--wordmark-width, 112px), 100%); }
+.personal-press .press-feature-copy { min-width: 0; }
+
+.personal-press .press-wordmark[src*="profile-massage"],
+.personal-press .press-wordmark[src*="profile-subbacultcha"],
+.personal-press .press-wordmark[src*="profile-creators"] { filter: grayscale(1); }
+
+@media (min-width: 1281px) {
+  .swapped-press-logos .press-coverage-secondary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(119.7px, 100%), 1fr)); grid-auto-rows: 41.8px; gap: 11.4px 20.9px; align-items: center; align-content: start; }
+}
+
+.project-press-with-awards .press-coverage .press-featured-list { margin-bottom: 20px; }
+@media (min-width: 1281px) {
+  .project-press-with-awards .press-coverage-secondary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(119.7px, 100%), 1fr)); gap: 11.4px 20.9px; align-items: center; }
+}
+
+@media (min-width: 761px) {
+  .project[data-project-id="iq-font"] .project-press-with-awards .press-coverage-secondary { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: min(100%, 640px); gap: 11.4px 16px; }
+}
+
+/* Sharp brand overlays and full-bleed photographic project thumbnails. */
+.project-card .memelordz-cover { position:relative; isolation:isolate; overflow:hidden; }
+.project-card .memelordz-cover .artwork { width:100%;height:100%;object-fit:cover; }
+.memelordz-cover-logo {position:absolute;left:8%;right:8%;bottom:6%;padding:.08em .12em .12em;background:#fff8e9eb;color:#800000;text-align:center;font:700 clamp(25px,3.8vw,54px)/1 Arial,Helvetica,sans-serif;letter-spacing:-.045em;box-shadow:0 3px 16px #0001;}
+.project-card[href="#website-apps/maily-app"] .artwork {object-fit:cover;object-position:50% 50%;}
+.commissioned-brand {font-weight:700;}
+.commissioned-title-rest {font-weight:400;}
+
+/* Center this project's editorial marks within their own logo column. */
+.project[data-project-id="devon-ss17-presentation"] .press-coverage .press-feature .press-wordmark-link {justify-self:center;align-self:center;align-items:center;justify-content:center;}
+.project[data-project-id="devon-ss17-presentation"] .press-wordmark[src$="devon-w-classic.svg"] {max-height:38px;width:auto;}
+
+/* Keep the original Memelordz photograph visible under the centered wordmark. */
+.memelordz-cover-logo {top:50%;bottom:auto;transform:translateY(-50%);background:transparent;box-shadow:none;padding:0;text-shadow:0 0 2px #fff9eb,0 1px 5px #fff9ebcc,0 0 12px #fff9eb80;}
+
+.project[data-project-id="devon-ss17-presentation"] .press-wordmark[src$="devon-w-classic.svg"] {width:34px;height:40px;max-height:40px;object-fit:contain;}
+
+/* Personal press: title, photograph and narrow description columns. */
+.personal-press > .press-links { padding-bottom:0; margin-bottom:0; }
+.personal-talks { margin-top:72px; padding-bottom:20px; font-size:var(--project-copy-size,19px); container-type:inline-size; }
+.press-heading,.talks-heading { font:inherit; text-decoration-line: underline; margin:0 0 50px; font-weight:400; }
+.talks-list { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--visible-section-gap,30px); }
+.talk-entry { display:flex; align-items:center; gap:clamp(18px,2cqw,28px); min-width:0; }
+.talk-lead { flex:0 1 auto; min-width:0; }
+.talk-event { font:400 clamp(28px,3.6cqw,40px)/1.06 "Times New Roman",Times,serif; letter-spacing:-.02em; margin:0; text-wrap:balance; }
+.talk-event a,.talk-event a:visited { color:inherit; text-decoration-line: none; }
+.talk-event a:hover,.talk-event a:focus-visible { text-decoration-line: underline; text-decoration-thickness: var(--underline-thickness); text-underline-offset: var(--underline-offset); }
+.talk-photo { flex:0 0 clamp(200px,22cqw,300px); width:clamp(200px,22cqw,300px); min-width:0; margin:0; }
+.talk-photo-frame { position:relative; aspect-ratio:16/9; overflow:hidden; }
+.talk-photo-link { display:block; width:100%; height:100%; }
+.talk-photo-frame img { width:100%; height:100%; object-fit:cover; display:block; }
+.talk-photo-frame--offf-wordmark { background:#19162b; }
+.talk-photo-frame--offf-wordmark img { position:absolute; width:140.333333%; max-width:none; height:auto; left:-20%; top:-37%; object-fit:initial; }
+.talk-photo figcaption { font-size:10px; line-height:1.2; margin-top:5px; }
+.talk-photo figcaption a { color:inherit; text-decoration-line: none; }
+.talk-photo figcaption a:hover { text-decoration-line: underline; }
+.talk-entry .talk-summary { margin:8px 0 0; line-height:1.35; }
+.talk-title { display:block; font-style:normal; }
+.talk-meta { display:block; white-space:nowrap; }
+.talk-entry .talk-description { flex:0 0 23ch; margin:0; max-width:23ch; font-style:italic; line-height:1.35; }
+@container (max-width:720px) {
+  .talk-entry { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:16px 22px; }
+  .talk-photo { width:100%; }
+  .talk-lead { grid-column:1/-1; }
+  .talk-event { font-size:32px; }
+  .talk-entry .talk-description { max-width:none; }
+}
+@container (max-width:480px) {
+  .talk-entry { grid-template-columns:minmax(0,1fr); gap:14px; }
+  .talk-lead { grid-column:auto; }
+  .talk-event { font-size:30px; }
+  .talk-photo { width:min(100%,320px); }
+  .talk-entry .talk-description { max-width:40ch; }
+}
+@media (max-width:600px) { .personal-talks { font-size:16px; } }
+
+/* Personal press follows each publication’s natural wordmark width. */
+.personal-press .press-feature { display:flex; align-items:center; gap:22px; }
+.personal-press .press-coverage .press-wordmark-link { flex:0 0 auto; width:auto; max-width:none; justify-content:flex-start; justify-self:start; }
+.personal-press .press-feature-copy { flex:0 1 auto; min-width:0; }
+
+/* Bio section labels follow the shared menu underline treatment. */
+.personal-bio .bio-copy .bio-section-heading {margin:1.75em 0 .65em; font:inherit; font-weight:400;}
+.personal-bio .bio-copy .bio-section-heading:first-child {margin-top:0;}
+
+/* Keep Comic Sans press rows even, including the text-only masthead. */
+.project[data-project-id="comic-sans-destroyer"] .press-feature { align-items:center; }
+.project[data-project-id="comic-sans-destroyer"] .press-feature .press-wordmark-link:not(:has(img)) { font:700 13px/1.2 Arial,sans-serif; white-space:nowrap; }
+@media (max-width:760px) {
+  .project[data-project-id="comic-sans-destroyer"] .press-feature .press-wordmark-link:not(:has(img)) { font-size:9.5px; }
+}
+/* Quarter the displayed Dazed mark on Netflix & Chill only. */
+.project[data-project-id="netflix-chill-airbnb-room"] .press-wordmark[alt="Dazed" i] { transform:scale(.5); transform-origin:left center; }
+
+/* Crop only the tweet screenshot's empty canvas, then solve its pair from the visible frame. */
+.project[data-project-id="super-important-tweet"] .sit-example img {
+  aspect-ratio:1396 / 788;
+  object-view-box:inset(13.812155% 1.79558% 13.627993% 1.79558%);
+  object-fit:fill;
+}
+.project[data-project-id="call-trump"] .call-trump-detail img { border:1px solid #ccc; box-sizing:border-box; }
+.personal-talks a:hover,.personal-talks a:focus-visible { color:var(--royal-blue)!important; }
+.personal-talks .talk-photo-link:hover img,.personal-talks .talk-photo-link:focus-visible img { outline:1px solid var(--royal-blue); outline-offset:-1px; }
+
+/* Cloudscape feed study only. Main local and public site remain untouched. */
+body.cloud-feed {background:transparent;isolation:isolate;}
+#cloudscape {position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:none;background:linear-gradient(#b8cce8,#e6edf7 63%,#fff);}
+body.cloud-feed #cloudscape {display:block;}
+body.cloud-feed .mobile-header {background:rgb(237 243 251 / 65%);backdrop-filter:blur(8px);}
+.cloud-trial-switch {position:fixed;left:15px;bottom:12px;z-index:30;background:#ffffffd9;padding:6px 9px;border:1px solid #ddd;font:12px/1.3 "Times New Roman",Times,serif;}
+.cloud-trial-switch a {color:var(--royal-blue);}
+
+/* Falling photographic planes in a camera-projected 3D space. */
+body.image-rain-active {overflow:hidden;}
+body.image-rain-active main {height:100dvh;min-height:0;padding-bottom:0;}
+.image-rain-stage {position:fixed;left:var(--content-left);right:0;top:0;bottom:0;perspective:1050px;perspective-origin:50% 42%;overflow:hidden;pointer-events:none;z-index:1;}
+.image-rain-space {position:absolute;inset:0;transform-style:preserve-3d;}
+.rain-card {position:absolute;left:50%;top:0;transform-style:preserve-3d;will-change:transform;}
+.rain-card-front,.rain-card-back {position:absolute;inset:0;backface-visibility:hidden;transform:translateZ(1px);background:#f9f8f6;box-shadow:0 0 0 1px #ffffff90;}
+.rain-card-front img {display:block;width:100%;height:100%;object-fit:contain;}
+.rain-card-back {transform:rotateY(180deg) translateZ(1px);background:linear-gradient(145deg,#fff,#e4e6e9);}
+.rain-card-edge {position:absolute;left:0;right:0;top:0;height:2px;background:#d6d9df;transform-origin:top;transform:rotateX(-90deg);}
+.rain-motion {position:fixed;right:22px;bottom:18px;z-index:30;background:#ffffffc9;border:1px solid #bbb;padding:6px 10px;font:14px "Times New Roman",Times,serif;color:#000;cursor:pointer;}
+.rain-motion:hover {color:var(--royal-blue);text-decoration:underline;text-underline-offset:var(--underline-offset);}
+body.cloud-feed .sidebar {z-index:10;}
+body.cloud-feed .sidebar-heading .brand-circle,
+body.cloud-feed .mobile-header .brand-mobile-inline {filter:drop-shadow(0 0 7px #fff) drop-shadow(0 2px 12px #fff);}
+body.cloud-feed #navigation :is(a,button):is(:hover,:focus-visible) {text-shadow:none!important;color:var(--royal-blue)!important;text-decoration:underline!important;text-decoration-thickness:var(--underline-thickness)!important;text-underline-offset:var(--underline-offset)!important;}
+@media(max-width:760px){.image-rain-stage{left:0;top:65px;perspective:800px;}.rain-motion{bottom:42px;right:12px;}.cloud-trial-switch{left:8px;right:8px;font-size:11px;bottom:8px;}}
+body.cloud-feed #navigation :is(a,button) {transition:none!important;}
+
+/* Thin solid photo panels: front, back and four real 3D edge planes. */
+.rain-card-front {transform:translateZ(3px);}
+.rain-card-back {transform:rotateY(180deg) translateZ(3px);}
+.rain-card-edge {position:absolute;background:#d1d5dc;backface-visibility:visible;}
+.rain-card-edge--top {left:0;right:0;top:0;bottom:auto;width:auto;height:6px;transform-origin:50% 0;transform:translateZ(3px) rotateX(-90deg);background:#f1f2f4;}
+.rain-card-edge--bottom {left:0;right:0;top:auto;bottom:0;width:auto;height:6px;transform-origin:50% 100%;transform:translateZ(3px) rotateX(90deg);background:#aeb5bf;}
+.rain-card-edge--left {left:0;right:auto;top:0;bottom:0;width:6px;height:auto;transform-origin:0 50%;transform:translateZ(3px) rotateY(90deg);background:#d2d7de;}
+.rain-card-edge--right {left:auto;right:0;top:0;bottom:0;width:6px;height:auto;transform-origin:100% 50%;transform:translateZ(3px) rotateY(-90deg);background:#bcc3cc;}
+
+/* One black menu shadow; a quieter, softer white halo for the logo. */
+body.cloud-feed #navigation :is(a,button) {text-shadow:2px 3px 12px rgb(0 0 0 / 40%),1px 2px 20px rgb(0 0 0 / 24%)!important;}
+body.cloud-feed #navigation :is(a,button):is(:hover,:focus-visible) {text-shadow:none!important;}
+body.cloud-feed .sidebar-heading .brand-circle,
+body.cloud-feed .mobile-header .brand-mobile-inline {filter:drop-shadow(0 0 12px rgb(255 255 255 / 55%)) drop-shadow(0 2px 22px rgb(255 255 255 / 30%));}
+
+/* Calmer rain: slimmer three-pixel photo boards. */
+.rain-card-front {transform:translateZ(1.5px);}
+.rain-card-back {transform:rotateY(180deg) translateZ(1.5px);}
+.rain-card-edge--top {height:3px;transform:translateZ(1.5px) rotateX(-90deg);}
+.rain-card-edge--bottom {height:3px;transform:translateZ(1.5px) rotateX(90deg);}
+.rain-card-edge--left {width:3px;transform:translateZ(1.5px) rotateY(90deg);}
+.rain-card-edge--right {width:3px;transform:translateZ(1.5px) rotateY(-90deg);}
+
+/* Let the image rain occupy the full viewport behind the navigation. */
+.image-rain-stage {left:0;right:0;}
+
+/* White menu halos preserve contrast over the full-page image rain. */
+body.cloud-feed #navigation :is(a,button) {text-shadow:0 0 3px #fff,0 0 7px rgb(255 255 255 / 95%),0 2px 13px rgb(255 255 255 / 85%)!important;}
+body.cloud-feed #navigation :is(a,button):is(:hover,:focus-visible) {text-shadow:0 0 3px #fff,0 0 7px rgb(255 255 255 / 95%),0 2px 13px rgb(255 255 255 / 85%)!important;}
+/* Weather app typography and compact controls. */
+.weather-modes {position:fixed;top:20px;right:24px;z-index:40;display:flex;align-items:baseline;gap:12px;font:18px "Times New Roman",Times,serif;text-shadow:0 0 4px #fff,0 0 10px #fff;}
+.weather-mode,.weather-panel button {padding:0;border:0;background:transparent;color:#000;font:inherit;cursor:pointer;}
+.weather-mode:hover,.weather-mode:focus-visible,.weather-mode[aria-pressed="true"],.weather-panel button:hover,.weather-panel button:focus-visible {color:var(--royal-blue);text-decoration:underline;text-decoration-thickness:var(--underline-thickness);text-underline-offset:var(--underline-offset);}
+.weather-panel {position:fixed;right:24px;bottom:22px;z-index:40;max-width:330px;font:18px/1.3 "Times New Roman",Times,serif;text-shadow:0 0 3px #fff,0 0 8px #fff,0 0 15px #fff;}
+.weather-location {font-size:21px;}
+.weather-current {display:flex;align-items:baseline;gap:14px;margin:2px 0 10px;}
+.weather-temperature {font-size:42px;line-height:1;}
+.weather-condition {font-style:italic;}
+.weather-day {display:grid;grid-template-columns:5.7em 5.2em minmax(0,1fr);gap:8px;line-height:1.4;font-size:15px;}
+.weather-actions {font-size:14px;margin-top:12px;}
+.weather-actions button {text-decoration:underline;text-underline-offset:var(--underline-offset);}
+.weather-note,.weather-status {font-size:12px;margin:5px 0;max-width:34ch;}
+.weather-note:empty,.weather-status:empty {display:none;}
+.weather-credit {font-size:11px;color:#444!important;}
+.weather-search {margin-top:8px;max-width:100%;}
+.weather-search input {width:calc(100% - 45px);max-width:240px;border:0;border-bottom:1px solid #000;background:#ffffffc9;font:16px "Times New Roman",Times,serif;padding:3px 4px;border-radius:0;}
+.weather-search>button {margin-left:7px;}
+.weather-results {display:grid;gap:5px;max-height:180px;overflow:auto;margin-top:8px;}
+.weather-results button {text-align:left;font-size:15px;background:#ffffffb8;}
+.weather-panel button:disabled {opacity:.5;cursor:wait;}
+.rain-motion {top:56px;bottom:auto;right:24px;}
+body.weather-only {overflow:hidden;}
+body.weather-only main {height:100dvh;min-height:0;padding:0;}
+@media(max-width:760px){
+ .weather-modes{top:80px;right:14px;font-size:15px;gap:10px;}
+ .rain-motion{top:110px;right:14px;bottom:auto;font-size:12px;}
+ .weather-panel{right:14px;bottom:45px;font-size:15px;max-width:min(310px,calc(100vw - 28px));}
+ .weather-location{font-size:18px;}.weather-temperature{font-size:34px;}.weather-current{margin-bottom:5px;}
+ .weather-day{font-size:13px;gap:6px;grid-template-columns:5em 4.7em minmax(0,1fr);}.weather-actions{margin-top:7px;font-size:13px;}
+ .weather-note,.weather-status{font-size:11px;}.weather-credit{font-size:10px;}
+}
+
+/* FEED is the unchanged scrolling portfolio; WEATHER is the raining scene. */
+body.weather-only main {padding:0;}
+.weather-panel {font-size:22px;max-width:370px;}
+.weather-location {font-size:26px;}
+.weather-local-time {font-size:20px;margin-top:3px;}
+.weather-temperature {font-size:52px;}
+.weather-actions {font-size:17px;margin-top:10px;}
+.weather-attribution {position:fixed;left:15px;bottom:48px;z-index:40;font:11px/1.3 "Times New Roman",Times,serif;text-shadow:0 0 5px #fff;}
+.weather-attribution summary {cursor:pointer;}
+.weather-attribution[open] {background:#fff;padding:6px;}
+.weather-attribution .weather-credit {display:block;margin-top:5px;}
+@media(max-width:760px){.weather-panel{font-size:18px;max-width:min(330px,calc(100vw - 28px));}.weather-location{font-size:22px;}.weather-local-time{font-size:18px;}.weather-temperature{font-size:43px;}.weather-actions{font-size:15px;}.weather-attribution{left:8px;bottom:42px;}}
+
+/* Clear rectangular mode buttons and one-line city / local time. */
+.weather-modes .weather-mode {border:1px solid #000;background:#fff;color:#000;padding:4px 10px;text-decoration:none!important;text-shadow:none!important;line-height:1.2;}
+.weather-modes .weather-mode:hover,.weather-modes .weather-mode:focus-visible {border-color:var(--royal-blue);color:var(--royal-blue);}
+.weather-modes .weather-mode[aria-pressed="true"],.weather-modes .weather-mode[aria-pressed="true"]:hover {background:var(--royal-blue);border-color:var(--royal-blue);color:#fff;}
+.weather-mode:focus-visible {outline:1px solid var(--royal-blue);outline-offset:3px;}
+.weather-location .weather-local-time {display:inline;font:inherit;margin:0;white-space:nowrap;}
+.rain-motion {top:63px;}
+@media(max-width:760px){.weather-modes .weather-mode{padding:4px 8px;}.rain-motion{top:120px;}}
+
+/* Compact Read Receipts sticker grid. */
+.project[data-project-id="giphy-read-receipts"] .project-media.manual-widths-gallery {width:100%;max-width:1100px;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:18px;}
+.project[data-project-id="giphy-read-receipts"] .project-media > figure {aspect-ratio:1;margin:0;}
+.project[data-project-id="giphy-read-receipts"] .project-media > figure img {width:100%;height:100%;object-fit:contain;}
+@media(min-width:1449px){.project[data-project-id="giphy-read-receipts"] .project-media.manual-widths-gallery {grid-template-columns:repeat(5,minmax(0,1fr));}}
+@media(max-width:760px){.project[data-project-id="giphy-read-receipts"] .project-media.manual-widths-gallery {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}}
+
+/* Illustrative conversations retain the actual animated sticker assets. */
+.project[data-project-id="giphy-read-receipts"] .giphy-message-examples {
+  grid-column:1 / -1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px; margin-bottom:calc(var(--visible-section-gap) - 18px); align-items:start;
+}
+.project[data-project-id="giphy-read-receipts"] .giphy-chat-example {margin:0;min-width:0;border:1px solid #dcdcdc;border-radius:12px;overflow:hidden;background:#fff;}
+.giphy-chat-app {font:16px/1.35 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#111;}
+.giphy-chat-toolbar {height:54px;display:grid;grid-template-columns:36px 1fr 36px;align-items:center;text-align:center;padding:0 12px;border-bottom:1px solid #dedede;background:#fafafa;}
+.giphy-chat-contact {font-weight:600;}
+.giphy-chat-back {color:#007aff;font-size:38px;line-height:1;text-align:left;}
+.giphy-chat-info {border:1.5px solid #007aff;color:#007aff;border-radius:50%;font:italic 600 15px/18px Georgia,serif;width:20px;height:20px;justify-self:end;}
+.giphy-chat-transcript {height:326px;box-sizing:border-box;padding:17px 14px;}
+.giphy-chat-time {font-size:11px;color:#8e8e93;text-align:center;margin:0 0 20px;}
+.giphy-chat-row {display:flex;margin-top:11px;}
+.giphy-chat-out {justify-content:flex-end;}
+.giphy-chat-attachment {position:relative;max-width:84%;}
+.giphy-chat-bubble {position:relative;margin:0;padding:8px 12px;border-radius:17px;background:#e5e5ea;}
+.giphy-chat-out .giphy-chat-bubble {color:#fff;background:#007aff;}
+.giphy-chat-bubble::before {content:"";position:absolute;bottom:0;left:-4px;width:10px;height:13px;border-radius:0 0 10px 0;background:#e5e5ea;}
+.giphy-chat-out .giphy-chat-bubble::before {left:auto;right:-4px;border-radius:0 0 0 10px;background:#007aff;}
+.giphy-chat-sticker {position:absolute;width:150px;height:150px;max-width:none;object-fit:contain;z-index:1;pointer-events:none;}
+.giphy-chat-seen .giphy-chat-sticker {right:-5px;top:-6px;transform:rotate(-8deg);}
+.giphy-chat-fomo .giphy-chat-sticker {right:-3px;top:-12px;transform:rotate(7deg);}
+.giphy-chat-rip .giphy-chat-sticker {left:36px;top:-10px;transform:rotate(-5deg);}
+.giphy-chat-screenshotted .giphy-chat-sticker {left:70px;top:-8px;width:140px;height:140px;transform:rotate(6deg);filter:contrast(1.15);mix-blend-mode:multiply;}
+.giphy-chat-pray .giphy-chat-sticker {right:-7px;top:-3px;width:140px;height:140px;transform:rotate(-6deg);filter:contrast(1.15);mix-blend-mode:multiply;}
+.giphy-chat-depressed .giphy-chat-sticker {right:-16px;top:-14px;width:140px;height:140px;transform:rotate(6deg);}
+.giphy-chat-composer {height:44px;border-top:1px solid #dedede;background:#fafafa;display:flex;align-items:center;gap:10px;padding:0 12px;color:#929297;}
+.giphy-chat-camera {position:relative;width:18px;height:13px;border-radius:3px;background:#929297;flex:none;}
+.giphy-chat-camera::before {content:"";position:absolute;width:7px;height:7px;box-sizing:border-box;left:5px;top:3px;border:1.5px solid #fafafa;border-radius:50%;}
+.giphy-chat-camera::after {content:"";position:absolute;width:8px;height:3px;top:-2px;left:5px;border-radius:2px 2px 0 0;background:#929297;}
+.giphy-chat-app-icon {font-size:24px;}
+.giphy-chat-input {font-size:14px;line-height:28px;border:1px solid #d3d3d6;border-radius:16px;padding:0 12px;flex:1;background:#fff;}
+.giphy-chat-caption {display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:10px 12px;font:11px/1.3 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#707075;border-top:1px solid #e8e8e8;}
+.giphy-chat-replay {border:0;background:none;color:#007aff;font:inherit;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:2px;}
+.giphy-chat-replay:hover,.giphy-chat-replay:focus-visible {color:var(--royal-blue);}
+@media (min-width:761px) and (max-width:1100px) {
+  .project[data-project-id="giphy-read-receipts"] .giphy-message-examples {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (max-width:760px) {
+  .project[data-project-id="giphy-read-receipts"] .giphy-message-examples {grid-template-columns:1fr;gap:18px;margin-bottom:calc(var(--visible-section-gap) - 14px);}
+  .giphy-chat-transcript {height:302px;}
+}
+
+/* A slim information strip replaces the floating weather widgets. */
+:root {--weather-dock-height:38px;}
+body {padding-bottom:var(--weather-dock-height);}
+.cloud-trial-switch {display:none!important;}
+.weather-dock {position:fixed;inset:auto 0 0;z-index:60;display:flex;align-items:center;gap:12px;height:var(--weather-dock-height);padding:3px 12px;border-top:1px solid #000;background:#fff;color:#000;font:14px/1.2 "Times New Roman",Times,serif;text-shadow:none;}
+.weather-dock .weather-modes {position:static;display:flex;align-items:center;gap:4px;flex:none;font:inherit;text-shadow:none;}
+.weather-dock .weather-mode {padding:3px 7px;line-height:1.1;}
+.weather-hd-badge {display:block;width:151px;height:auto;flex:none;filter:drop-shadow(.6px 1px .2px #0005);}
+.weather-ticker {display:block;flex:1;min-width:0;height:100%;overflow:hidden;position:relative;padding:0;border:0;background:transparent;text-align:left;color:#000;font:inherit;white-space:nowrap;cursor:pointer;}
+.weather-ticker-track {display:flex;align-items:center;width:max-content;height:100%;animation:weather-ticker-left var(--ticker-duration,24s) linear infinite;will-change:transform;}
+.weather-ticker-run,.weather-ticker-item {display:inline-flex;align-items:center;flex:none;white-space:nowrap;}
+.weather-ticker-item {gap:12px;padding-right:32px;}
+.weather-ticker :is(.weather-place-name,.weather-local-time,.weather-temperature,.weather-condition) {font:inherit;margin:0;line-height:inherit;}
+.weather-ticker .weather-condition {font-style:italic;}
+.weather-ticker-separator {color:#000;}
+.weather-ticker:hover .weather-ticker-track,.weather-ticker:focus-visible .weather-ticker-track,.weather-ticker.is-paused .weather-ticker-track {animation-play-state:paused;}
+.weather-ticker:focus-visible {outline:1px solid var(--royal-blue);outline-offset:-1px;}
+@keyframes weather-ticker-left {to {transform:translateX(calc(-1 * var(--ticker-distance,600px)));}}
+.weather-dock .weather-actions {display:flex;align-items:center;gap:12px;flex:none;margin:0;font:inherit;white-space:nowrap;}
+.weather-dock .weather-actions button {border:0;background:none;color:#000;font:inherit;padding:0;text-decoration:none;cursor:pointer;}
+.weather-dock .weather-actions button:is(:hover,:focus-visible) {color:var(--royal-blue);text-decoration:underline;}
+.weather-dock .weather-actions button:disabled {opacity:.5;cursor:wait;}
+.weather-dock .rain-motion {position:static;inset:auto;flex:none;width:18px;height:22px;padding:0;border:0;background:none;color:#000;font-size:0;line-height:1;}
+.weather-dock .rain-motion::before {content:"Ⅱ";font:15px/1 "Times New Roman",Times,serif;}
+.weather-dock .rain-motion[aria-pressed="true"]::before {content:"▶";font-size:11px;}
+.weather-dock .rain-motion:is(:hover,:focus-visible) {color:var(--royal-blue);}
+.weather-dock .weather-attribution {position:relative;inset:auto;flex:none;margin:0;padding:0;background:none;font:14px/1 "Times New Roman",Times,serif;text-shadow:none;}
+.weather-dock .weather-attribution summary {list-style:none;cursor:pointer;}
+.weather-dock .weather-attribution summary::-webkit-details-marker {display:none;}
+.weather-dock .weather-attribution[open] {background:none;padding:0;}
+.weather-dock .weather-attribution[open] .weather-credit {position:absolute;bottom:calc(100% + 15px);right:0;width:max-content;margin:0;padding:10px;border:1px solid #000;background:#fff;font-size:12px;}
+.weather-dock .weather-attribution summary:is(:hover,:focus-visible) {color:var(--royal-blue);}
+.weather-dock .weather-status {position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.weather-search-popup {position:absolute;right:12px;bottom:calc(100% + 8px);width:min(330px,calc(100vw - 24px));padding:20px 14px 14px;border:1px solid #000;background:#fff;box-shadow:2px 2px 0 #0002;}
+.weather-search-popup .weather-search {margin:0;}
+.weather-search-popup .weather-search input {width:calc(100% - 45px);max-width:none;}
+.weather-search-popup .weather-search button,.weather-search-close {border:0;background:none;font:inherit;cursor:pointer;}
+.weather-search-close {position:absolute;right:5px;top:3px;padding:0;font-size:18px;}
+.weather-search-popup .weather-note {font-size:12px;line-height:1.3;}
+.weather-search-popup .weather-results button {text-align:left;background:none;}
+@media (max-width:900px) {.weather-dock{gap:9px;}.weather-hd-badge{width:120px;}.weather-dock .weather-actions{gap:9px;}}
+@media (max-width:650px) {
+ :root{--weather-dock-height:34px;}
+ .weather-dock{gap:6px;padding:3px 6px;font-size:12px;}
+ .weather-hd-badge{display:none;}
+ .weather-dock .weather-mode{padding:3px 4px;}
+ .weather-dock .weather-actions{gap:9px;}
+ .weather-dock .rain-motion{width:16px;}
+ .weather-dock .weather-attribution{font-size:13px;}
+ .weather-ticker-item{gap:9px;padding-right:24px;}
+}
+@media (max-width:420px) {
+ .weather-dock{gap:4px;padding-inline:4px;font-size:11px;}
+ .weather-dock .weather-modes{gap:3px;}
+ .weather-dock .weather-mode{padding-inline:3px;}
+ .weather-dock .weather-actions{gap:7px;}
+ .weather-dock .rain-motion{width:14px;}
+ .weather-dock .weather-attribution{font-size:12px;}
+}
+@media (prefers-reduced-motion:reduce) {
+ .weather-ticker{overflow-x:auto;scrollbar-width:none;}
+ .weather-ticker::-webkit-scrollbar{display:none;}
+ .weather-ticker-track{animation:none;will-change:auto;}
+ .weather-ticker-run:nth-child(2){display:none;}
+}
+
+.weather-hd-inline{display:none;}
+@media(max-width:650px){.weather-hd-inline{display:block;width:120px;height:20px;flex:none;}}
+
+/* Matched controls and the gold badge as the final fixed item. */
+.weather-dock :is(.weather-mode,.weather-actions button) {border:1px solid #000;background:#fff;color:#000;font:inherit;line-height:1.1;padding:3px 7px;text-decoration:none!important;cursor:pointer;}
+.weather-dock :is(.weather-mode,.weather-actions button):is(:hover,:focus-visible) {color:var(--royal-blue);border-color:var(--royal-blue);}
+.weather-dock .weather-mode[aria-pressed="true"],.weather-dock .weather-mode[aria-pressed="true"]:hover {background:var(--royal-blue);border-color:var(--royal-blue);color:#fff;}
+.weather-dock .weather-actions {gap:4px;}
+.weather-dock .weather-place-name {font-weight:700;}
+.weather-dock .weather-hd-badge {display:block;width:151px;flex:none;margin:0;}
+.weather-dock :is(.rain-motion,.feed-scroll-control) {position:static;inset:auto;flex:none;width:18px;height:22px;padding:0;border:0;background:none;color:#000;font-size:0;line-height:1;}
+.weather-dock :is(.rain-motion,.feed-scroll-control)::before {content:"Ⅱ";font:15px/1 "Times New Roman",Times,serif;}
+.weather-dock :is(.rain-motion,.feed-scroll-control)[aria-pressed="true"]::before {content:"▶";font-size:11px;}
+.weather-dock :is(.rain-motion,.feed-scroll-control):is(:hover,:focus-visible) {color:var(--royal-blue);}
+.weather-search-popup :is(.weather-credit,.weather-facts-credit) {display:block;margin-top:8px;font-size:11px;}
+body.document-footer {padding-bottom:0;}
+body.document-footer main {min-height:calc(100dvh - var(--weather-dock-height));}
+.weather-dock.weather-dock-document {position:relative;inset:auto;width:100%;}
+@media(max-width:900px){.weather-dock .weather-hd-badge{width:120px;}}
+@media(max-width:650px){
+ .weather-dock :is(.weather-mode,.weather-actions button){padding-inline:4px;}
+ .weather-dock .weather-hd-badge{width:92px;}
+ .weather-dock :is(.rain-motion,.feed-scroll-control){width:16px;}
+}
+@media(max-width:420px){
+ .weather-dock :is(.weather-mode,.weather-actions button){padding-inline:3px;}
+ .weather-dock .weather-actions{gap:3px;}
+ .weather-dock .weather-hd-badge{width:72px;}
+ .weather-dock :is(.rain-motion,.feed-scroll-control){width:12px;}
+}
+@media(max-width:360px){
+ .weather-dock{font-size:10.5px;gap:3px;padding-inline:3px;}
+ .weather-dock :is(.weather-mode,.weather-actions button){padding-inline:2px;}
+}
+
+/* Shared button blue, country stock symbols and visitor counter. */
+.weather-dock .weather-place-name {color:var(--royal-blue);font-weight:700;}
+.weather-stock-fact {display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
+.weather-visitors {display:inline-flex;align-items:center;gap:5px;flex:none;font:12px/1 "Times New Roman",Times,serif;white-space:nowrap;}
+.weather-visitors-number {font:700 12px/1.1 "Courier New",monospace;letter-spacing:.5px;padding:2px 3px;border:1px solid #999;background:#f4f4f4;}
+.weather-dock :is(.rain-motion,.feed-scroll-control) {width:26px;height:24px;padding:2px 4px;border:1px solid #000;background:#fff;}
+.weather-dock :is(.rain-motion,.feed-scroll-control)[aria-pressed="true"] {background:var(--royal-blue);border-color:var(--royal-blue);color:#fff;}
+.weather-search-popup .weather-stock-credit {display:block;margin-top:8px;font-size:11px;}
+
+/* Phone composition: full circular logo, floating MENU, centred navigation. */
+@media(max-width:760px){
+ :root{--phone-logo-size:clamp(180px,46vw,230px);--weather-dock-height:58px;}
+ body .mobile-header{position:relative;display:block;height:calc(var(--phone-logo-size) + 60px);padding:24px 0 36px;background:transparent!important;backdrop-filter:none!important;pointer-events:none;z-index:20;}
+ body.weather-only .mobile-header{position:fixed;inset:0 0 auto;}
+ .mobile-header>a{display:block;width:var(--phone-logo-size);height:var(--phone-logo-size);margin:0 auto;pointer-events:auto;}
+ .mobile-header .brand-phone-circle{display:block;width:100%;height:auto;max-width:none;filter:drop-shadow(0 0 10px #ffffff90);}
+ #menu-toggle{position:fixed;top:20px;right:18px;padding:0;pointer-events:auto;font:22.1px/1.1 "Times New Roman",Times,serif;text-transform:uppercase;text-shadow:0 0 6px #fff,0 0 12px #fff;}
+ #menu-toggle:is(:hover,:focus-visible),#menu-close:is(:hover,:focus-visible){color:var(--royal-blue);text-decoration:underline;}
+ body.menu-open .mobile-header{visibility:hidden;}
+ body.menu-open .sidebar{z-index:50;padding:24px 20px 82px;background:#fff;overflow-y:auto;text-align:center;}
+ .sidebar .sidebar-heading{position:relative;display:flex;flex-direction:column;align-items:center;margin-bottom:38px;}
+ .sidebar-heading .name{display:block;max-width:none;width:154.56px;margin:0 auto;}
+ .sidebar-heading .name>.brand-circle{display:block;width:154.56px;height:auto;}
+ .sidebar-heading .brand-mobile-inline{display:none;}
+ #menu-close{position:fixed;right:18px;top:20px;padding:0;font:21px/1.1 "Times New Roman",Times,serif;text-transform:uppercase;}
+ #navigation{width:100%;max-width:560px;margin:0 auto;text-align:center;}
+ #navigation .category-toggle,#navigation .info-link{font-size:clamp(23.4px,5.94vw,28.8px);text-align:center;line-height:1.2;font-weight:400;}
+ #navigation .nav-group{margin-bottom:13px;}
+ #navigation .info-menu{margin-top:22px;}
+ #navigation .info-link{margin-inline:auto;}
+ #navigation .project-list{padding:9px 0 15px;margin-inline:auto;max-width:100%;}
+ #navigation .project-list a,#navigation .project-list li{font-size:clamp(21px,5.5vw,25px);text-align:center;line-height:1.25;}
+ #navigation .info-link,#navigation .menu-separator{margin-bottom:13px;}
+ .image-rain-stage{top:0;}
+ .weather-dock{display:grid;grid-template-columns:auto auto 1fr auto auto;grid-template-rows:20px 28px;gap:1px 6px;height:58px;padding:3px 6px;font-size:12px;}
+ .weather-dock .weather-ticker{grid-column:1/-1;grid-row:1;width:100%;}
+ .weather-dock .weather-modes{grid-column:1;grid-row:2;}
+ .weather-dock .weather-actions{grid-column:2;grid-row:2;gap:3px;}
+ .weather-dock .weather-visitors{grid-column:3;grid-row:2;justify-self:end;}
+ .weather-visitors-label{display:none;}
+ .weather-dock :is(.rain-motion,.feed-scroll-control){grid-column:4;grid-row:2;width:24px;height:24px;}
+ .weather-dock .weather-hd-badge{grid-column:5;grid-row:2;width:80px;justify-self:end;}
+ .weather-dock :is(.weather-mode,.weather-actions button){padding-inline:4px;}
+ .weather-visitors-number{font-size:11px;letter-spacing:0;padding:2px;}
+}
+@media(max-width:420px){
+ .weather-dock{font-size:11px;gap:1px 4px;padding-inline:4px;}
+ .weather-dock .weather-hd-badge{width:62px;}
+ .weather-dock :is(.weather-mode,.weather-actions button){padding-inline:3px;}
+ .weather-dock .weather-visitors-number{font-size:10px;}
+ .weather-dock :is(.rain-motion,.feed-scroll-control){width:22px;}
+}
+@media(max-width:360px){
+ .weather-dock{font-size:10px;gap:1px 3px;padding-inline:3px;}
+ .weather-dock :is(.weather-mode,.weather-actions button){padding-inline:2px;}
+ .weather-dock .weather-hd-badge{width:52px;}
+ .weather-dock .weather-visitors-number{font-size:9px;}
+ .weather-dock :is(.rain-motion,.feed-scroll-control){width:20px;}
+}
+
+
+/* Phone-only sunny landing and quiet cloud-backed navigation. */
+@media(max-width:760px){
+ :root{--weather-dock-height:0px;}
+ body{padding-bottom:0;}
+ body.weather-only .mobile-header{inset:0;height:100dvh;padding:0;}
+ body.weather-only .mobile-header>a{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);}
+ body.menu-open .sidebar{background:transparent!important;}
+ body.menu-open main{visibility:hidden;}
+ body.menu-open .image-rain-stage{display:none!important;}
+ .weather-dock,.weather-dock.weather-dock-document{display:contents!important;}
+ .weather-dock>:not(.weather-visitors):not(.weather-hd-badge){display:none!important;}
+ .weather-dock .weather-visitors{display:none!important;}
+ .weather-dock .weather-visitors-number{font-size:12px;padding:2px 3px;letter-spacing:.5px;}
+ .weather-dock .weather-hd-badge{position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:60;width:115px;height:auto;pointer-events:none;}
+}
+
+
+.category-mobile-heading{display:none;}
+@media(max-width:760px){
+ body.weather-only{--phone-logo-size:clamp(172.8px,44.16vw,220.8px);}
+ .category-mobile-heading{display:flex;align-items:baseline;gap:12px;margin:0 0 24px;}
+ .category-mobile-heading h1{margin:0;font:400 24px/1.2 "Times New Roman",Times,serif;text-transform:capitalize;}
+ .category-mobile-back{border:0;background:transparent;padding:0;font:28px/1 "Times New Roman",Times,serif;cursor:pointer;}
+ .category-mobile-back:is(:hover,:focus-visible){color:var(--royal-blue);text-decoration:underline;}
+ .weather-dock,.weather-dock.weather-dock-document{display:flex!important;position:relative;inset:auto;margin:0;width:100%;height:auto;min-height:0;justify-content:flex-end;padding:0 12px max(12px,env(safe-area-inset-bottom));border:0;background:transparent;}
+ .weather-dock>:not(.weather-hd-badge){display:none!important;}
+ .weather-dock .weather-hd-badge{position:static;width:115px;height:auto;}
+ body.weather-only .weather-dock{position:absolute;left:0;right:0;bottom:0;}
+}
+
+
+/* Compact phone category masthead. The title sits beside the smaller logo. */
+.mobile-category-title{display:none;}
+@media(max-width:760px){
+ body .mobile-header.has-category{display:flex;align-items:center;gap:16px;height:auto;padding:65px 24px 18px;}
+ .mobile-header.has-category>a{flex:0 0 88px;width:88px;height:88px;margin:0;}
+ .mobile-header.has-category .mobile-category-title{display:block;min-width:0;margin:0;font:400 24px/1.15 "Times New Roman",Times,serif;text-transform:capitalize;}
+ .category-mobile-heading{margin-bottom:32px;}
+ .category-mobile-back{font-size:18px;line-height:1.2;}
+ #navigation .project-list{display:none!important;}
+}
+
+
+/* Keep phone reading text comfortable alongside the compact category masthead. */
+@media(max-width:760px){
+ :root{font-size:16px;--project-copy-size:16px;--card-copy-size:16px;}
+ .press-preserved-links{font-size:14px;}
+ .press-coverage .press-feature-copy .press-preserved-links{display:flex;flex-wrap:wrap;white-space:normal;margin:6px 0 0;gap:5px;line-height:1.4;}
+}
+
+.weather-stock-up{color:#146b3a;}
+.weather-stock-down{color:#b22222;}
+.weather-stock-flat{color:#555;}
+
+@media(max-width:760px){
+ .mobile-header.has-category>a{display:none;}
+ body .mobile-header.has-category{padding-bottom:10px;}
+}
+
+
+/* Match mobile page controls on the same top line. */
+.mobile-project-back{display:none;}
+@media(max-width:760px){
+ body .mobile-header.has-category{padding-top:20px;padding-right:98px;padding-bottom:10px;align-items:flex-start;}
+ .mobile-header.has-category .mobile-category-title{font-size:22.1px;line-height:1.1;}
+ body .mobile-header.has-project{height:76px;padding:0;}
+ .mobile-header.has-project>a[aria-label="TOMGALLE.COM · Home"]{display:none;}
+ .mobile-header:is(.has-project,.has-info)>.mobile-project-back{display:block;position:fixed;left:24px;top:20px;width:auto;height:auto;margin:0;padding:0;pointer-events:auto;font:22.1px/1.1 "Times New Roman",Times,serif;text-shadow:0 0 6px #fff,0 0 12px #fff;}
+ .mobile-header:is(.has-project,.has-info)>.mobile-project-back:is(:hover,:focus-visible){color:var(--royal-blue);text-decoration:underline;}
+ .mobile-header.has-info{--phone-logo-size:154.56px;}
+}
+
+@media(max-width:760px){
+ .mobile-header.has-category .mobile-category-title{font-size:26px;}
+ .category-mobile-back{font-size:22px;}
+}
+
+
+/* A ten-percent larger desktop reading scale; photo geometry stays unchanged. */
+@media(min-width:761px){
+ :root{font-size:16.72px;--menu-font-size:calc(1.1 * clamp(19px,calc(15.2px + .52782vw),24.7px));--submenu-font-size:calc(1.1 * clamp(17.1px,calc(15.2px + .32984vw),20.9px));--project-copy-size:calc(1.1 * clamp(15px,calc(12px + .55vw),19px));--card-copy-size:calc(1.1 * clamp(16.15px,calc(15px + .35vw),19.95px));}
+ .sidebar-heading .brand-circle{width:calc(1.1 * clamp(121.6px,calc(95px + 3.75vw),157.7px));}
+ .press-preserved-links{font-size:12.54px;}
+ .weather-dock{font-size:15.4px;}
+ .weather-visitors,.weather-visitors-number{font-size:13.2px;}
+}
+@media(min-width:761px) and (max-width:1800px){
+ :root{--menu-font-size:calc(1.1 * clamp(18px,calc(14px + .4vw),22px));--submenu-font-size:calc(1.1 * clamp(16.5px,calc(12px + .4vw),18.5px));--project-copy-size:calc(1.1 * clamp(14.5px,calc(10.2px + .45vw),16px));--card-copy-size:calc(1.1 * clamp(14.5px,calc(10.5px + .4vw),16.5px));}
+ .sidebar-heading .brand-circle{width:calc(1.1 * clamp(105px,calc(65px + 4vw),132px));}
+}
+@media(max-width:760px){.weather-dock .weather-hd-badge{width:145.475px;}}
+
+
+/* Shadow-free navigation in both backgrounds and at every viewport size. */
+body #navigation :is(a,button),
+body #navigation :is(a,button):is(:hover,:focus-visible),
+body.cloud-feed #navigation :is(a,button),
+body.cloud-feed #navigation :is(a,button):is(:hover,:focus-visible),
+#menu-toggle,#menu-close,.mobile-header .mobile-project-back{ text-shadow:none!important; }
+body.cloud-feed .sidebar-heading .brand-circle,
+body.cloud-feed .mobile-header .brand-mobile-inline,
+.mobile-header .brand-phone-circle{ filter:none!important; }
+
+
+/* One shared interface blue for project links and all navigation feedback. */
+body #navigation .project-list a,
+body #navigation .project-list a:visited,
+body #navigation .project-list a[aria-current="page"],
+body.cloud-feed #navigation .project-list a{color:#000!important;}
+body #navigation .project-list a:is(:hover,:focus-visible),
+body.cloud-feed #navigation .project-list a:is(:hover,:focus-visible){color:#000!important;text-decoration-line:underline!important;text-decoration-thickness:var(--underline-thickness);text-underline-offset:var(--underline-offset);}
+@media(min-width:761px){#navigation .project-list{padding-top:.6em;}}
+
+
+/* Personal press reads as centred logo, quotation and source links on phones. */
+@media(max-width:760px){
+ .personal-press .press-coverage .press-featured-list{gap:36px;}
+ .personal-press .press-coverage .press-feature{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;}
+ .personal-press .press-coverage .press-wordmark-link{align-self:center;align-items:center;justify-content:center;max-width:100%;}
+ .personal-press .press-coverage .press-wordmark{zoom:1;}
+ .personal-press .press-coverage .press-feature-copy{width:100%;max-width:34ch;flex:0 1 auto;text-align:center;}
+ .personal-press .press-coverage .press-feature-copy .press-feature-headline{display:block;line-height:1.4;text-align:center;overflow-wrap:anywhere;}
+ .personal-press .press-coverage .press-feature-copy .press-preserved-links{justify-content:center;margin:8px 0 0;gap:6px;}
+}
+
+
+/* Layered important rules give every text link the same interaction despite older local overrides. */
+@layer link-interactions{
+ a[href]:is(:hover,:focus-visible),
+ a[href]:is(:hover,:focus-visible) .project-card-title,
+ #navigation .category-toggle:is(:hover,:focus-visible),
+ #menu-toggle:is(:hover,:focus-visible),
+ #menu-close:is(:hover,:focus-visible),
+ .category-mobile-back:is(:hover,:focus-visible){
+  color:var(--royal-blue)!important;
+  text-decoration-line:underline!important;
+  text-decoration-thickness:var(--underline-thickness)!important;
+  text-underline-offset:var(--underline-offset)!important;
+ }
+}
+
+
+/* A gently drifting, translucent cloud lies above photos and below desktop navigation. */
+.menu-cloud{position:fixed;z-index:5;pointer-events:none;display:none;}
+body.image-rain-active .menu-cloud{display:block;}
+.menu-cloud canvas{position:absolute;inset:0;width:100%;height:100%;will-change:opacity,transform;}
+.menu-cloud canvas:first-child{opacity:.9;animation:menu-cloud-breathe-a 14s ease-in-out -4s infinite alternate;}
+.menu-cloud canvas:last-child{opacity:.15;animation:menu-cloud-breathe-b 18s ease-in-out -9s infinite alternate;}
+@keyframes menu-cloud-breathe-a{
+ from{opacity:.82;transform:translate(-15px,9px) rotate(-1deg) scale(1.025,.98);}
+ 48%{opacity:.58;transform:translate(7px,-5px) rotate(.3deg) scale(.99,1.035);}
+ to{opacity:.38;transform:translate(25px,-13px) rotate(1.1deg) scale(1.05,1.015);}
+}
+@keyframes menu-cloud-breathe-b{
+ from{opacity:.23;transform:translate(19px,-9px) rotate(.8deg) scale(1.04,1.015);}
+ 55%{opacity:.52;transform:translate(-5px,6px) rotate(-.4deg) scale(1.015,.985);}
+ to{opacity:.70;transform:translate(-23px,15px) rotate(-1.2deg) scale(.985,1.045);}
+}
+@media(max-width:760px){.menu-cloud{display:none!important;}}
+@media(prefers-reduced-motion:reduce){.menu-cloud canvas{animation:none!important;will-change:auto;}}
+
+
+/* Smaller category previews with centred filenames beneath each image. */
+.category-overview .project-card{width:84.24%;justify-self:center;text-align:center;}
+.category-overview .project-card-title{text-align:center;}
+
+
+/* A modest laptop scale keeps footer text readable and leaves room for the ticker. */
+@media(min-width:761px){
+ :root{--weather-dock-height:clamp(34px,calc(26px + .8vw),38px);}
+ .weather-dock{font-size:clamp(14px,calc(11px + .3vw),15.4px);gap:clamp(7px,.75vw,12px);padding-inline:clamp(8px,.75vw,12px);}
+ .weather-dock .weather-hd-badge{width:clamp(116px,10.5vw,151px);}
+ .weather-dock .weather-visitors,.weather-dock .weather-visitors-number{font-size:clamp(12px,calc(9px + .3vw),13.2px);}
+ .weather-ticker-item{gap:clamp(8px,.75vw,12px);padding-right:clamp(22px,2vw,32px);}
+}
+@media(min-width:761px) and (max-width:1200px){
+ .weather-dock :is(.weather-mode,.weather-actions button){padding-inline:6px;}
+}
+
+/* A softly offset black shadow lifts the category file previews. */
+.category-overview .project-card :is(figure,.project-card-fallback){box-shadow:5px 6px 8.8px rgb(0 0 0 / 27%);}
+
+
+/* Selected navigation uses the same royal blue as hover feedback. */
+@layer link-interactions{
+ #navigation :is(a[aria-current="page"],.category-toggle[data-active="true"]){color:var(--royal-blue)!important;}
+}
+
+
+/* A little breathing room between file rows. */
+.category-overview .project-grid{row-gap:32px;}
+@media(max-width:760px){.category-overview .project-grid{row-gap:26px;}}
+
+/* Slightly larger filenames retain the current responsive type scale. */
+.category-overview .project-card-title{font-size:calc(var(--card-copy-size) * 1.01574);}
+
+
+/* File labels sit slightly farther beneath the previews. */
+.category-overview .project-card-title{margin-top:14px;}
+#navigation .project-list{display:none!important;}
+@media(min-width:1801px){
+ #navigation :is(.category-toggle,.info-link,.menu-separator){font-size:calc(var(--menu-font-size) * .95);}
+}
+
+
+/* Three files across when the content area has room. */
+@media(min-width:1100px){.category-overview .project-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+
+
+/* Tablet and desktop refinements leave the phone layout unchanged. */
+@media(min-width:761px){
+ #navigation :is(.category-toggle,.info-link,.menu-separator){font-size:calc(var(--menu-font-size) * .88);}
+ .category-overview .project-card{width:94.3488%;}
+}
+@media(min-width:1801px){
+ #navigation :is(.category-toggle,.info-link,.menu-separator){font-size:calc(var(--menu-font-size) * .836);}
+ .category-overview .project-card-title{font-size:calc(var(--card-copy-size) * .914166);}
+}
+
+
+/* Use the desktop canvas without a second percentage-based right margin. */
+@media(min-width:761px) and (max-width:1800px){
+ .content{width:100%;max-width:none;}
+ .category-overview{width:100%;max-width:982.3px;}
+}
+/* A narrower tablet rail leaves more room beside the category links. */
+@media(min-width:761px) and (max-width:1100px){
+ :root{--sidebar-width:208px;--content-left:232px;}
+ .sidebar{padding-left:24px;padding-right:10px;}
+ main{padding-right:24px;}
+}
+/* Quieter content typography on wide displays; navigation keeps its own scale. */
+@media(min-width:1801px){
+ :root{--project-copy-size:calc(.935 * clamp(15px,calc(12px + .55vw),19px));--card-copy-size:calc(.935 * clamp(16.15px,calc(15px + .35vw),19.95px));}
+}
+/* Every mobile project press row gets the same logo frame and quote starting point. */
+@media(max-width:760px){
+ .project .press-coverage:not(.project-awards-list) .press-feature{grid-template-columns:clamp(72px,22vw,96px) minmax(0,1fr);column-gap:14px;align-items:start;}
+ .project .press-coverage:not(.project-awards-list) .press-featured-list{gap:14px;}
+ .project .press-coverage:not(.project-awards-list) .press-feature .press-wordmark-link{display:flex;width:100%;min-width:0;height:22px;min-height:22px;padding:0;align-self:start;justify-self:stretch;align-items:center;justify-content:center;text-align:center;}
+ .project .press-coverage:not(.project-awards-list) .press-feature .press-wordmark{display:block;width:100%;height:22px;max-width:100%;max-height:22px;zoom:1;object-fit:contain;object-position:center;transform-origin:center;}
+ .project .press-coverage:not(.project-awards-list) .press-feature .press-wordmark-link:not(:has(img)){height:auto;font:700 12px/1.2 Arial,sans-serif;white-space:normal;overflow-wrap:anywhere;}
+ .project .press-coverage-secondary .press-wordmark-link{justify-content:center;align-items:center;}
+}
+
+
+/* The longer intersection title can use its full file-grid cell. */
+.category-overview .project-card[href="#website-apps/what-if-we-kissed-at-the-intersection-of-art-technology"] .project-card-title{width:105.989689%;margin-left:-2.9948445%;}
+.project-file-title-line{display:block;white-space:nowrap;}
+@media(max-width:760px){
+ .category-overview .project-card[href="#website-apps/what-if-we-kissed-at-the-intersection-of-art-technology"] .project-card-title{width:118.708452%;margin-left:-9.354226%;}
+ .project{--phone-press-logo-column:clamp(72px,22vw,96px);}
+ .project .press-coverage-secondary{display:grid!important;grid-template-columns:repeat(2,var(--phone-press-logo-column))!important;width:calc(var(--phone-press-logo-column)*2 + 14px)!important;max-width:100%;gap:14px;}
+ .project .press-coverage-secondary .press-logo-only{min-width:0;min-height:26px;}
+ .project .press-coverage-secondary .press-logo-only .press-wordmark-link{display:flex;width:100%;height:26px;min-height:26px;padding:0;align-items:center;justify-content:center;text-align:center;}
+ .project[data-project-id] .press-coverage-secondary .press-logo-only .press-wordmark{display:block;width:100%;height:22px;max-width:100%;max-height:22px;zoom:1;object-fit:contain;object-position:center;transform-origin:center;}
+}
+
+@media(max-width:760px){
+ .project .press-coverage-secondary .press-logo-only .press-wordmark-link:not(:has(img)){height:auto;font:700 12px/1.2 Arial,sans-serif;white-space:normal;overflow-wrap:anywhere;}
+}
+
+
+/* A three-percent lift to filenames from the laptop preset upwards. */
+@media(min-width:1280px) and (max-width:1800px){
+ .category-overview .project-card-title{font-size:calc(var(--card-copy-size) * 1.0462122);}
+}
+@media(min-width:1801px){
+ .category-overview .project-card-title{font-size:calc(var(--card-copy-size) * .94159098);}
+}
+
+
+/* Five-percent larger thumbnail images from the Wide preview preset upwards. */
+@media(min-width:1920px){
+ .category-overview .project-card{width:99.06624%;}
+ .category-overview .project-card[href="#website-apps/what-if-we-kissed-at-the-intersection-of-art-technology"] .project-card-title{width:100.942561%;margin-left:-.4712805%;}
+}
+
+
+/* Early-web file annotations: native Corp Gear spin plus a yellow pixel badge. */
+.project-title-tail{display:inline-block;white-space:nowrap;}
+.project-title-spin{display:inline-block;width:29px;height:29px;margin-left:4px;vertical-align:middle;line-height:0;}
+.project-title-spin img{display:block;width:100%;height:100%;object-fit:contain;}
+.project-viral-badge{display:inline-block;width:80px;height:25px;max-width:none;margin-left:5px;vertical-align:middle;object-fit:contain;}
+.category-overview .has-project-badges{width:105.989689%;margin-left:-2.9948445%;}
+@media(max-width:760px){.category-overview .has-project-badges{width:118.708452%;margin-left:-9.354226%;}}
+@media(min-width:1920px){.category-overview .has-project-badges{width:100.942561%;margin-left:-.4712805%;}}
+
+
+/* A three-percent reduction from tablet through Desktop; phone/Wide unchanged. */
+@media(min-width:761px) and (max-width:1919px){
+ .category-overview .project-card{width:91.518336%;}
+ .category-overview .has-project-badges,
+ .category-overview .project-card[href="#website-apps/what-if-we-kissed-at-the-intersection-of-art-technology"] .project-card-title{width:109.267720%;margin-left:-4.633860%;}
+}
+@media(min-width:761px) and (max-width:1279px){
+ .category-overview .project-card-title{font-size:calc(var(--card-copy-size) * .9852678);}
+}
+@media(min-width:1280px) and (max-width:1800px){
+ .category-overview .project-card-title{font-size:calc(var(--card-copy-size) * 1.014825834);}
+}
+@media(min-width:1801px) and (max-width:1919px){
+ .category-overview .project-card-title{font-size:calc(var(--card-copy-size) * .9133432506);}
+}
+
+
+/* Scale the existing talks composition uniformly. */
+.personal-talks{width:95%;zoom:.95;}
+/* Tablet press uses the same centered profile entries and aligned project marks as phone. */
+@media(min-width:761px) and (max-width:1100px){
+ .personal-press .press-coverage .press-featured-list{gap:36px;}
+ .personal-press .press-coverage .press-feature{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;}
+ .personal-press .press-coverage .press-wordmark-link{align-self:center;align-items:center;justify-content:center;max-width:100%;}
+ .personal-press .press-coverage .press-wordmark{zoom:1;}
+ .personal-press .press-coverage .press-feature-copy{width:100%;max-width:34ch;flex:0 1 auto;text-align:center;}
+ .personal-press .press-coverage .press-feature-copy .press-feature-headline{display:block;line-height:1.4;text-align:center;overflow-wrap:anywhere;}
+ .personal-press .press-coverage .press-feature-copy .press-preserved-links{display:flex;flex-wrap:wrap;justify-content:center;margin:8px 0 0;gap:6px;font-size:14px;}
+ .project{--phone-press-logo-column:96px;}
+ .project .press-coverage:not(.project-awards-list) .press-feature{grid-template-columns:96px minmax(0,1fr);column-gap:14px;align-items:start;}
+ .project .press-coverage:not(.project-awards-list) .press-featured-list{gap:14px;}
+ .project .press-coverage:not(.project-awards-list) .press-feature .press-wordmark-link{display:flex;width:100%;min-width:0;height:22px;min-height:22px;padding:0;align-self:start;justify-self:stretch;align-items:center;justify-content:center;text-align:center;}
+ .project .press-coverage:not(.project-awards-list) .press-feature .press-wordmark{display:block;width:100%;height:22px;max-width:100%;max-height:22px;zoom:1;object-fit:contain;object-position:center;transform-origin:center;}
+ .project .press-coverage:not(.project-awards-list) .press-feature .press-wordmark-link:not(:has(img)){height:auto;font:700 12px/1.2 Arial,sans-serif;white-space:normal;overflow-wrap:anywhere;}
+ .project .press-coverage .press-feature-copy .press-preserved-links{display:flex;flex-wrap:wrap;white-space:normal;margin:6px 0 0;gap:5px;font-size:14px;}
+ .project .press-coverage-secondary{display:grid!important;grid-template-columns:repeat(2,96px)!important;width:206px!important;max-width:100%;gap:14px;}
+ .project .press-coverage-secondary .press-logo-only{min-width:0;min-height:26px;}
+ .project .press-coverage-secondary .press-logo-only .press-wordmark-link{display:flex;width:100%;height:26px;min-height:26px;padding:0;align-items:center;justify-content:center;text-align:center;}
+ .project[data-project-id] .press-coverage-secondary .press-logo-only .press-wordmark{display:block;width:100%;height:22px;max-width:100%;max-height:22px;zoom:1;object-fit:contain;object-position:center;transform-origin:center;}
+ .project .press-coverage-secondary .press-logo-only .press-wordmark-link:not(:has(img)){height:auto;font:700 12px/1.2 Arial,sans-serif;white-space:normal;overflow-wrap:anywhere;}
+}
+
+
+/* Keep the filename itself centered; annotations float beside it. */
+.project-file-name{display:inline-block;position:relative;max-width:100%;vertical-align:baseline;}
+.project-file-annotations{position:absolute;left:100%;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;white-space:nowrap;text-decoration:none;}
+.project-viral-badge{width:76px;height:23.75px;}
+@media(max-width:1100px){
+ .has-project-badges .project-file-name{max-width:calc(100% - 126px);}
+}
+@layer link-interactions{
+ .project-card:is(:hover,:focus-visible) .project-file-name{color:var(--royal-blue)!important;text-decoration-line:underline!important;text-decoration-thickness:var(--underline-thickness)!important;text-underline-offset:var(--underline-offset)!important;}
+}
+/* Wider file gutters, plus another image-only enlargement on the Wide preset. */
+.category-overview .project-grid{column-gap:36px;}
+@media(min-width:1920px){
+ .category-overview{width:1032.7px;max-width:100%;}
+ .category-overview .project-grid{column-gap:48px;}
+ .category-overview .project-card :is(figure,.project-card-fallback){width:105%;margin-left:-2.5%;}
+}
+/* Preserve the two-line title with roomier gutters at the narrowest two-column size. */
+.category-overview .project-card[href="#website-apps/what-if-we-kissed-at-the-intersection-of-art-technology"] .project-card-title{width:calc(105.989689% + 14px);margin-left:calc(-2.9948445% - 7px);}
+@media(max-width:760px){
+ .category-overview .project-card[href="#website-apps/what-if-we-kissed-at-the-intersection-of-art-technology"] .project-card-title{width:calc(118.708452% + 14px);margin-left:calc(-9.354226% - 7px);}
+}
+@media(min-width:761px) and (max-width:1919px){
+ .category-overview .project-card[href="#website-apps/what-if-we-kissed-at-the-intersection-of-art-technology"] .project-card-title{width:calc(109.267720% + 14px);margin-left:calc(-4.633860% - 7px);}
+}
+@media(min-width:1920px){
+ .category-overview .project-card[href="#website-apps/what-if-we-kissed-at-the-intersection-of-art-technology"] .project-card-title{width:calc(100.942561% + 14px);margin-left:calc(-.4712805% - 7px);}
+}
+
+
+/* Keep commissioned brand styling while reserving room for the badge. */
+.has-commissioned-viral .project-file-name{max-width:calc(100% - 126px);}
+/* A quieter personal Press/Talks page on Laptop and Desktop presets. */
+@media(min-width:1280px) and (max-width:1919px){
+ .personal-press{width:90%;zoom:.9;}
+}
+/* Wide-preset menu text and its circular logo are four percent smaller. */
+@media(min-width:1920px){
+ #navigation :is(.category-toggle,.info-link,.menu-separator){font-size:calc(var(--menu-font-size) * .80256);}
+ .sidebar-heading .brand-circle{width:calc(1.056 * clamp(121.6px,calc(95px + 3.75vw),157.7px));}
+}
+
+
+/* Mobile motion remains controllable, including devices requesting reduced motion. */
+@media(max-width:760px){
+ body.weather-only .weather-dock{align-items:flex-end;}
+ body.weather-only .weather-dock .rain-motion:not([hidden]){display:inline-flex!important;align-items:center;justify-content:center;position:relative!important;min-width:64px;width:auto;height:44px;padding:8px 12px;margin-right:auto;border:1px solid currentColor;background:#fff;color:#000;font:16px/1 "Times New Roman",Times,serif;}
+ body.weather-only .weather-dock .rain-motion::before{display:none!important;}
+ body.weather-only .weather-dock .rain-motion[aria-pressed="true"]{background:var(--royal-blue);border-color:var(--royal-blue);color:#fff;}
+ .weather-dock .weather-hd-badge{width:146px;filter:none;transform:none;}
+}
+
+/* Safari can paint a nested 3D card's back over its photograph. These phone
+   panels always face the camera, so render one photo face and retain the edges. */
+@media(max-width:760px){
+ .rain-card-back{display:none;}
+ .rain-card-front{-webkit-backface-visibility:visible;backface-visibility:visible;}
+}
+
+/* Compact phone motion icon, with an invisible extended touch target. */
+@media(max-width:760px){
+ body.weather-only .weather-dock .rain-motion:not([hidden]){min-width:0;width:26px;height:24px;padding:2px 4px;background:transparent;color:#000;font-size:0;}
+ body.weather-only .weather-dock .rain-motion::before{display:block!important;}
+ body.weather-only .weather-dock .rain-motion[aria-pressed="true"]{background:transparent;border-color:var(--royal-blue);color:var(--royal-blue);}
+ body.weather-only .weather-dock .rain-motion::after{content:"";position:absolute;inset:-11px -10px;}
+}
+
+@media(max-width:760px){
+ body:not(.weather-only) .weather-dock .rain-motion,
+ body.weather-only.menu-open .weather-dock .rain-motion:not([hidden]){display:none!important;}
+}
+
+/* Anchor the landing composition to Safari's actual visible screen. */
+@media(max-width:760px){
+ body.weather-only .mobile-header{top:var(--phone-viewport-top,0px);bottom:auto;height:var(--phone-viewport-height,100dvh);}
+ body.weather-only #menu-toggle{top:calc(var(--phone-viewport-top,0px) + 20px);}
+ body.weather-only .image-rain-stage,body.weather-only #cloudscape{top:var(--phone-viewport-top,0px);bottom:auto;height:var(--phone-viewport-height,100dvh);}
+ body.weather-only .weather-dock{position:fixed;top:calc(var(--phone-viewport-top,0px) + var(--phone-viewport-height,100dvh));bottom:auto;transform:translateY(-100%);}
+ body.weather-only.image-rain-active{height:var(--phone-viewport-height,100dvh);min-height:0;overscroll-behavior:none;}
+ body.weather-only .weather-dock .rain-motion:not([hidden]){width:44px;height:24px;padding:2px 4px;font:12px/1 "Times New Roman",Times,serif;background:transparent;}
+ body.weather-only .weather-dock .rain-motion::before{display:none!important;}
+}
+
+/* Isolated square photograph demo. Original image files are untouched. */
+.rain-card-front img{object-fit:cover;object-position:center;aspect-ratio:1;}
+
+.rain-card-back{display:none;}
+.rain-card-front{-webkit-backface-visibility:visible;backface-visibility:visible;}
