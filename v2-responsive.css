@@ -237,3 +237,17 @@ body.v2-index .v2-picture-grid .v2-app-store-preview img{position:absolute!impor
 /* Trim the embedded black strip while retaining the square gallery canvas. */
 .project[data-project-id="zero-emission-memes-2025"] .project-media figure:has(img[src*="Cba3T52sciE.jpg"]){overflow:hidden;}
 .project[data-project-id="zero-emission-memes-2025"] .project-media img[src*="Cba3T52sciE.jpg"]{transform:scale(1.0143)!important;transform-origin:50% 0!important;}
+
+/* A fine edge for the active Work thumbnail, without shifting the grid. */
+body.v2-index.v2-home .v2-picture-grid .v2-board-picture.is-linked{outline:none!important;}
+body.v2-index.v2-home .v2-picture-grid .v2-board-picture.is-linked::after{content:"";position:absolute;inset:0;border:0;box-shadow:inset 0 0 0 1.5px #0000ff;box-sizing:border-box;z-index:10;pointer-events:none;}
+
+/* Preserve each complete meme while aligning both edges of every pair. */
+.project[data-project-id="zero-emission-memes-2025"] .project-media > .meme-aligned-row{display:grid;grid-column:1/-1;gap:17.1px;align-items:start;min-width:0;}
+.project[data-project-id="zero-emission-memes-2025"] .meme-aligned-row > figure{width:100%;min-width:0;margin:0;}
+.project[data-project-id="zero-emission-memes-2025"] .meme-aligned-row img{display:block;width:100%;height:auto;}
+@media(max-width:600px){.project[data-project-id="zero-emission-memes-2025"] .project-media > .meme-aligned-row{grid-template-columns:1fr!important;gap:12px;}}
+body.v2-index #content .project[data-project-id="zero-emission-memes-2025"] .project-media .meme-aligned-row > figure{grid-column:auto!important;}
+/* Black connections retain the original contrast. */
+body.v2-index .v2-hover-arrows path{stroke:#000!important;}
+body.v2-index .v2-hover-arrows text{fill:#000!important;}

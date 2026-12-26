@@ -959,8 +959,8 @@
     document.querySelector('.mobile-header>a[data-home-link]').setAttribute('aria-label', mobile.matches && ['weather','feed'].includes(route) ? 'Open menu' : 'TOMGALLE.COM · Home');
     document.querySelector('.mobile-header').classList.toggle('has-category', categoryPage);
     document.querySelector('.mobile-header').classList.toggle('has-project', !!project);
-    document.querySelector('.mobile-header').classList.toggle('has-info', route === 'bio' || route === 'press');
-    const infoPage = route === 'bio' || route === 'press';
+    document.querySelector('.mobile-header').classList.toggle('has-info', route === 'bio' || route === 'press' || route === 'drop-image');
+    const infoPage = route === 'bio' || route === 'press' || route === 'drop-image';
     mobileProjectBack.hidden = !project && !infoPage;
     mobileProjectBack.setAttribute('aria-label', infoPage ? 'Back to menu' : 'Back to category');
     if (project) mobileProjectBack.href = '#' + category.id;
@@ -972,7 +972,14 @@
     if (selected) selected.setAttribute('aria-current', 'page');
     const focusContent = content.contains(document.activeElement);
     content.replaceChildren();
-    if (route === 'bio' || route === 'press') {
+    if (route === 'drop-image') {
+      document.title = 'Drop me an image · TOMGALLE.COM';
+      selectGroup(null);
+      const page = element('section', 'info-page image-drop-page');
+      page.setAttribute('data-image-drop-mount', '');
+      content.append(page);
+      window.dispatchEvent(new CustomEvent('image-drop-render', {detail: {mount: page}}));
+    } else if (route === 'bio' || route === 'press') {
       const title = route === 'bio' ? 'Bio' : 'Press';
       document.title = `${title} — ${siteName}`;
       selectGroup(null);
@@ -1312,6 +1319,20 @@
       });
       if (project.id === 'giphy-read-receipts') {
         media.prepend(giphyMessageExamples([...media.querySelectorAll(':scope > figure')]));
+      }
+      // Each meme row shares top and bottom edges without cropping its text.
+      if (project.id === 'zero-emission-memes-2025') {
+        const figures = [...media.children].filter(node => node.tagName === 'FIGURE');
+        for (let i = 0; i < figures.length; i += 2) {
+          const row = element('div', 'meme-aligned-row');
+          const pair = figures.slice(i, i + 2);
+          row.style.gridTemplateColumns = pair.map(figure => {
+            const img = figure.querySelector('img');
+            return `minmax(0, ${img.width / img.height}fr)`;
+          }).join(' ');
+          media.insertBefore(row, pair[0]);
+          row.append(...pair);
+        }
       }
       // Adjacent half-width photographs share a height while retaining their full native canvas.
       const halfImages = project.id === 'giphy-read-receipts' ? [] : [...media.children].filter(figure => figure.tagName === 'FIGURE' &&
