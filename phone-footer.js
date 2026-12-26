@@ -1,16 +1,16 @@
 (() => {
  'use strict';
- const dock=document.querySelector('.weather-dock'),actions=document.querySelector('#portfolio-footer-actions');
- if(!dock||!actions)return;
- dock.setAttribute('aria-label','Stocks and website controls');
- const stock=document.createElement('a');stock.className='phone-stock';stock.id='phone-stock';stock.target='_blank';stock.rel='noopener noreferrer';stock.textContent='$CROX';stock.href='https://finance.yahoo.com/quote/CROX/';stock.setAttribute('aria-live','off');dock.prepend(stock);
+ const dock=document.querySelector('.weather-dock');
  const pause=document.querySelector('.rain-motion');
+ const badge=document.querySelector('.weather-hd-badge');
+ const link=document.querySelector('#image-drop-footer-link');
+ const navigation=document.querySelector('#navigation');
  if(pause){pause.classList.add('phone-pause');document.body.append(pause);}
- let entries=[],index=0;
- function paint(){
-  const entry=entries[index];if(!entry)return;
-  stock.textContent='$'+entry.symbol;stock.href='https://finance.yahoo.com/quote/'+encodeURIComponent(entry.symbol)+'/';stock.title=(entry.brand||entry.name||entry.symbol)+' · View stock quote';stock.setAttribute('aria-label','View '+entry.symbol+' stock quote');
+ if(badge){badge.classList.add('phone-hd');document.body.append(badge);}
+ if(link&&navigation){
+  const item=document.createElement('div');item.className='phone-image-drop-menu';item.append(link);navigation.append(item);
+  link.addEventListener('click',()=>document.querySelector('#menu-close')?.click());
  }
- fetch('media/v2-cultural-stocks.json').then(r=>{if(!r.ok)throw Error('Stocks unavailable');return r.json();}).then(data=>{entries=(data.entries||[]).filter(s=>['CROX','GME','RDDT','MNST','WEN','RBLX','NXH','BB','NOK','KOSS'].includes(s.symbol));paint();}).catch(()=>{});
- setInterval(()=>{if(document.hidden||!entries.length)return;index=(index+1)%entries.length;paint();},4000);
+ document.querySelector('#portfolio-visitor-counter')?.remove();
+ dock?.remove();
 })();

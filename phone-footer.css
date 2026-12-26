@@ -1,27 +1,12 @@
-/* A single phone footer row leaves room for the portfolio. */
-:root{--weather-dock-height:calc(44px + env(safe-area-inset-bottom,0px));}
-html body{padding-bottom:var(--weather-dock-height);}
-html body .weather-dock,html body .weather-dock.weather-dock-document,html body.weather-only .weather-dock{
- display:flex!important;position:fixed;left:0;right:0;top:auto;bottom:0;transform:none;width:100%;height:var(--weather-dock-height);box-sizing:border-box;min-height:44px;margin:0;padding:5px 8px calc(5px + env(safe-area-inset-bottom,0px));gap:8px;align-items:center;justify-content:space-between;border:0;border-top:1px solid #000;background:#fff;color:#000;font:italic 12px/1.2 "Times New Roman",Times,serif;z-index:110;
-}
-html body.weather-only .weather-dock{top:calc(var(--phone-viewport-top,0px) + var(--phone-viewport-height,100dvh));bottom:auto;transform:translateY(-100%);}
-html body .weather-dock > :not(.phone-stock):not(#portfolio-footer-actions){display:none!important;}
-html body .weather-dock > #phone-stock{display:inline-flex!important;align-items:center;align-self:stretch;min-width:0;flex:1 1 auto;white-space:nowrap;color:#000;text-decoration:none;}
-html body .weather-dock > #phone-stock:is(:hover,:focus-visible){color:#0000ff;text-decoration:underline;}
-html body .weather-dock #portfolio-footer-actions{display:flex!important;align-items:center;gap:8px;flex:0 0 auto;min-width:0;}
-html body .weather-dock .portfolio-footer-separator{display:none;}
-html body .weather-dock .portfolio-visitor-label{display:inline!important;}
-html body .weather-dock #portfolio-visitor-counter{gap:4px;font:inherit;white-space:nowrap;}
-html body .weather-dock .portfolio-visitor-number{font:inherit;font-variant-numeric:tabular-nums;padding:2px;letter-spacing:0;}
-html body .weather-dock a#image-drop-footer-link[href]{font-size:12px!important;padding:4px 5px!important;}
-html body .weather-dock #portfolio-footer-actions .weather-hd-badge{display:block;position:static;width:76px;max-width:none!important;height:auto;flex:none;}
-html body > .phone-pause{position:fixed!important;top:calc(var(--phone-viewport-top,0px) + max(12px,env(safe-area-inset-top,0px)));left:max(12px,env(safe-area-inset-left,0px));right:auto;bottom:auto;z-index:100;min-width:54px;min-height:44px;padding:8px;border:1px solid #000;background:#fff;color:#000;font:16px/1 "Times New Roman",Times,serif;cursor:pointer;}
+/* Phone controls float over the page without a footer bar. */
+:root{--weather-dock-height:0px;}
+html body{padding-bottom:0;}
+html body .weather-dock,html body #portfolio-footer-actions,html body #portfolio-visitor-counter{display:none!important;}
+html body > .phone-hd{display:block!important;position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));top:auto;left:auto;width:115px;max-width:none;height:auto;z-index:110;pointer-events:none;filter:none;transform:none;}
+html body > .phone-pause{position:fixed!important;top:auto;bottom:max(12px,env(safe-area-inset-bottom,0px));left:max(12px,env(safe-area-inset-left,0px));right:auto;z-index:110;min-width:54px;min-height:44px;padding:8px;border:1px solid #000;background:#fff;color:#000;font:16px/1 "Times New Roman",Times,serif;cursor:pointer;}
+html body.weather-only > :is(.phone-pause,.phone-hd){top:calc(var(--phone-viewport-top,0px) + var(--phone-viewport-height,100dvh) - max(12px,env(safe-area-inset-bottom,0px)));bottom:auto;transform:translateY(-100%);}
 html body > .phone-pause::before,html body > .phone-pause::after{display:none!important;}
 html body > .phone-pause[aria-pressed="true"]{color:#0000ff;border-color:#0000ff;}
 html body:not(.weather-only) > .phone-pause,html body.menu-open > .phone-pause{display:none!important;}
-@media(max-width:359px){
- html body .weather-dock{font-size:11px;padding-inline:6px;gap:5px;}
- html body .weather-dock #portfolio-footer-actions{gap:5px;}
- html body .weather-dock a#image-drop-footer-link[href]{font-size:11px!important;padding-inline:4px!important;}
- html body .weather-dock #portfolio-footer-actions .weather-hd-badge{width:60px;}
-}
+html body #navigation > .phone-image-drop-menu{margin-top:24px;padding-bottom:76px;}
+html body #navigation .phone-image-drop-menu a#image-drop-footer-link[href],html body #navigation .phone-image-drop-menu a#image-drop-footer-link[href]:is(:hover,:focus-visible,[aria-current="page"]){display:inline-flex!important;align-items:center;min-height:44px;box-sizing:border-box;padding:8px 12px!important;font:italic 20px/1.35 "Times New Roman",Times,serif!important;background:#000!important;color:#fff!important;border:1px solid #000!important;text-decoration:none!important;}
