@@ -224,9 +224,9 @@ body.v2-index .v2-picture-grid [data-square-preview="gift-a-stranger"] img{trans
 
 @media (min-width:1101px){body.v2-index .v2-top-hd{width:calc(var(--v2-badge-size) * 1.2)!important;}}
 
-/* The original App Store badge over the user's actual bill image, stretched square. */
-body.v2-index .v2-picture-grid .v2-app-store-preview{position:relative;container-type:inline-size;overflow:hidden;background-image:url('assets/6868105f8d94771c-941.webp')!important;background-position:center!important;background-size:100% 100%!important;}
-body.v2-index .v2-picture-grid .v2-app-store-preview img{position:absolute!important;left:3%!important;top:34.335%!important;width:94%!important;height:31.33%!important;max-width:none!important;object-fit:fill!important;border-radius:4.1cqw!important;transform:none!important;}
+/* The original App Store badge on a soft gradient with a raised shadow. */
+body.v2-index .v2-picture-grid .v2-app-store-preview{position:relative;container-type:inline-size;overflow:hidden;background-image:linear-gradient(140deg,#b8dafa 0%,#d1cef3 48%,#f3c6d9 100%)!important;background-position:center!important;background-size:100% 100%!important;}
+body.v2-index .v2-picture-grid .v2-app-store-preview img{position:absolute!important;left:3%!important;top:34.335%!important;width:94%!important;height:31.33%!important;max-width:none!important;object-fit:fill!important;border-radius:4.1cqw!important;transform:none!important;box-shadow:2px 6px 9px rgba(0,0,0,.36)!important;filter:none!important;}
 
 /* Meme examples stay side by side from tablet upwards. */
 @media (min-width:601px){
