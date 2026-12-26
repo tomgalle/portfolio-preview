@@ -36,19 +36,19 @@ html body .weather-dock > a.image-drop-footer-button[href]{display:inline-flex!i
 
 /* Keep the image submission action visible across all footer states. */
 html body a.image-drop-footer-button,
-html body a.image-drop-footer-button:is(:hover,:focus-visible,[aria-current="page"]){background:#0000ff!important;border-color:#0000ff!important;color:#fff!important;text-decoration:none!important;}
+html body a.image-drop-footer-button:is(:hover,:focus-visible,[aria-current="page"]){background:#000!important;border-color:#000!important;color:#fff!important;text-decoration:none!important;}
 
 /* Explicit footer styles win over the shared black/blue link states. */
 body.v2-index .v2-topbar a.image-drop-footer-button[href],
 body.v2-index .v2-topbar a.image-drop-footer-button[href]:is(:hover,:focus-visible,[aria-current="page"]),
 html body .weather-dock a.image-drop-footer-button[href],
-html body .weather-dock a.image-drop-footer-button[href]:is(:hover,:focus-visible,[aria-current="page"]){color:#fff!important;background:#0000ff!important;border-color:#0000ff!important;text-decoration:none!important;line-height:1.35!important;font-style:italic!important;padding:.18em .55em;position:relative;z-index:1;overflow:visible;}
+html body .weather-dock a.image-drop-footer-button[href]:is(:hover,:focus-visible,[aria-current="page"]){color:#fff!important;background:#000!important;border-color:#000!important;text-decoration:none!important;line-height:1.35!important;font-style:italic!important;padding:.18em .55em;position:relative;z-index:1;overflow:visible;}
 .portfolio-visitor-counter{display:inline-flex!important;align-items:center;gap:5px;flex:0 0 auto;white-space:nowrap;line-height:1.2;font-size:.85em;}
 .portfolio-visitor-number{display:inline-block;font-variant-numeric:tabular-nums;border:1px solid #999;padding:2px 3px;background:#f4f4f4;line-height:1;}
 html body .weather-dock > .portfolio-visitor-counter{display:inline-flex!important;margin-right:10px;font-size:11px;}
 @media(max-width:600px){.portfolio-visitor-label{display:none;}.portfolio-visitor-counter{margin-right:auto!important;}}
 
-html body a#image-drop-footer-link,html body a#image-drop-footer-link:is(:hover,:focus-visible,[aria-current="page"]){color:#fff!important;background:#0000ff!important;text-decoration:none!important;line-height:1.35!important;font-style:italic!important;}
+html body a#image-drop-footer-link,html body a#image-drop-footer-link:is(:hover,:focus-visible,[aria-current="page"]){color:#fff!important;background:#000!important;text-decoration:none!important;line-height:1.35!important;font-style:italic!important;}
 html body #portfolio-visitor-counter{display:inline-flex!important;}
 /* Match the shared interaction layer so hover keeps the label legible. */
 @layer link-interactions{
@@ -67,3 +67,6 @@ html body #portfolio-footer-actions > *{margin:0!important;}
 .image-drop-guides{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);pointer-events:none;}
 .image-drop-guides path{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1;stroke-dasharray:5 5;vector-effect:non-scaling-stroke;}
 .image-drop-zone > span{position:relative;z-index:1;background:#000;padding-inline:.35em;}
+
+/* Keep the image submission action black in every footer state. */
+html body .weather-dock a#image-drop-footer-link[href],html body .weather-dock a#image-drop-footer-link[href]:is(:hover,:focus-visible,[aria-current="page"]){background:#000!important;border-color:#000!important;color:#fff!important;text-decoration:none!important;font-style:italic!important;}

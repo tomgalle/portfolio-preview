@@ -2,7 +2,6 @@
  'use strict';
  const api=window.IMAGE_DROP_API_BASE||(['localhost','127.0.0.1'].includes(location.hostname)?`http://${location.hostname}:8782`:'');
  const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;};
- const shuffle=items=>{for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}return items;};
  const badge=document.querySelector('.v2-top-hd, .weather-hd-badge');
  if(badge){const link=make('a','image-drop-footer-button','Drop me an image');link.href='#drop-image';link.id='image-drop-footer-link';badge.before(link);const sync=()=>{if(location.hash==='#drop-image')link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');};window.addEventListener('hashchange',sync);sync();}
  const footer=document.querySelector('.v2-topbar, .weather-dock');
@@ -26,7 +25,7 @@
  let cleanup=()=>{};
  function render(mount){
   cleanup();if(!mount)return;
-  let busy=false,previewURL=null,timer=null,approved=[],galleryKey=null,disposed=false,queue=[],cursor=0,nextCursor=null,pageBusy=false,firstPageLoaded=false;
+  let busy=false,previewURL=null,timer=null,approved=[],galleryKey=null,disposed=false,queue=[],cursor=0,nextCursor=null,pageBusy=false,firstPageLoaded=false,galleryRevision=null;
   const heading=make('h1','','Drop me a random image.');
   const intro=make('p','image-drop-intro','Approved images will appear below.');
   const zone=make('label','image-drop-zone');zone.tabIndex=0;zone.setAttribute('role','button');zone.setAttribute('aria-label','Drop an image or choose a file');
@@ -43,30 +42,40 @@
   const gallery=make('div','image-drop-gallery');gallery.setAttribute('aria-label','Approved image gallery');
   const sentinel=make('p','image-drop-sentinel');sentinel.setAttribute('role','status');
   section.append(top,gallery,sentinel);mount.replaceChildren(heading,intro,zone,status,uploadPreview,section);
-  function appendBatch(){
+  function appendBatch(count=12){
    if(disposed)return;
    if(cursor>=queue.length&&nextCursor)loadNextPage();
-   const images=queue.slice(cursor,cursor+12);cursor+=images.length;
+   const images=queue.slice(cursor,cursor+count);cursor+=images.length;
    gallery.append(...images.map(asset=>{const figure=make('figure'),image=make('img');image.src=asset.url?api+asset.url:asset.src;image.alt=approved.length?'An image submitted and approved for this gallery':'An image from Tom Galle’s archive';image.loading='lazy';image.decoding='async';if(asset.width&&asset.height){image.width=asset.width;image.height=asset.height;}figure.append(image);return figure;}));
    sentinel.textContent=!approved.length?'':(cursor<queue.length||nextCursor)?'More images below…':'You’re all caught up. New images will appear here.';
    if(cursor<queue.length)requestAnimationFrame(()=>{const r=sentinel.getBoundingClientRect();if(r.top<innerHeight+500&&r.bottom>0)appendBatch();});
   }
   function paintGallery(){
-   const key=approved.length?approved.map(a=>a.id).sort().join(','):'demo';if(key===galleryKey)return;
-   const wasDemo=galleryKey==='demo';galleryKey=key;
-   const pool=approved;
-   if(wasDemo&&approved.length){queue=[];cursor=0;gallery.replaceChildren();}
-   const known=new Set(queue.map(a=>a.id||a.src));
-   queue.push(...shuffle(pool.filter(a=>!known.has(a.id||a.src))));
-   appendBatch();
+   const key=approved.map(a=>a.id).join(',');if(key===galleryKey)return;
+   galleryKey=key;const visible=Math.max(12,cursor);
+   queue=[...approved];cursor=0;gallery.replaceChildren();appendBatch(visible);
   }
+
   const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))appendBatch();},{rootMargin:'500px'});observer.observe(sentinel);
   async function loadNextPage(){
    if(pageBusy||!nextCursor||disposed)return;pageBusy=true;
-   try{const response=await fetch(api+'/api/approved?cursor='+encodeURIComponent(nextCursor),{cache:'no-store'});if(!response.ok)return;const data=await response.json();if(disposed)return;const known=new Set(approved.map(a=>a.id));approved.push(...(data.images||[]).filter(a=>!known.has(a.id)));nextCursor=data.nextCursor||null;paintGallery();}
+   try{const response=await fetch(api+'/api/approved?cursor='+encodeURIComponent(nextCursor),{cache:'no-store'});if(!response.ok)return;const data=await response.json();if(disposed)return;if(data.revision!==galleryRevision){loadApproved();return;}const known=new Set(approved.map(a=>a.id));approved.push(...(data.images||[]).filter(a=>!known.has(a.id)));nextCursor=data.nextCursor||null;paintGallery();}
    catch{/* Keep the images already loaded. */}finally{pageBusy=false;}
   }
-  async function loadApproved(){if(!api||disposed||document.hidden)return;try{const response=await fetch(api+'/api/approved',{cache:'no-store'});if(!response.ok)return;const data=await response.json();if(disposed)return;const fresh=data.images||[],freshIds=new Set(fresh.map(a=>a.id));if(!data.nextCursor&&fresh.length<24){const removed=approved.some(a=>!freshIds.has(a.id));approved=fresh;if(removed){queue=[];cursor=0;gallery.replaceChildren();galleryKey=null;nextCursor=null;}}else approved=[...fresh,...approved.filter(a=>!freshIds.has(a.id))];if(!firstPageLoaded){nextCursor=data.nextCursor||null;firstPageLoaded=true;}paintGallery();}catch{/* The labelled archive examples remain visible while the service is offline. */}}
+  async function loadApproved(){
+   if(!api||disposed||document.hidden)return;
+   try{
+    const response=await fetch(api+'/api/approved',{cache:'no-store'});if(!response.ok)return;
+    const data=await response.json();if(disposed)return;
+    const fresh=data.images||[],freshIds=new Set(fresh.map(a=>a.id));
+    const changed=galleryRevision!==null&&data.revision!==galleryRevision;
+    if(changed||!data.nextCursor){approved=fresh;nextCursor=data.nextCursor||null;}
+    else approved=[...fresh,...approved.filter(a=>!freshIds.has(a.id))];
+    if(!firstPageLoaded){nextCursor=data.nextCursor||null;firstPageLoaded=true;}
+    galleryRevision=data.revision;paintGallery();
+   }catch{/* Keep the images already loaded while the service is offline. */}
+  }
+
   async function uploadFile(file){
    const bitmap=await createImageBitmap(file,{imageOrientation:'from-image'});
    try{const factor=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*factor));canvas.height=Math.max(1,Math.round(bitmap.height*factor));const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);let blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',.88));if(blob?.size>2*1024*1024)blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',.72));if(!blob||blob.size>2*1024*1024)throw Error('Please choose a smaller image.');return new File([blob],file.name.replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'});}
