@@ -2294,3 +2294,7 @@ body.menu-open #cloudscape,body.document-footer #cloudscape{display:none!importa
 
 /* Center the Egg Man subject in the mobile category preview. */
 .project-card[href="#client-work/the-end-of-the-internet"] .artwork{object-position:50% 66%!important;}
+
+/* Trim the embedded black strip while retaining the square gallery canvas. */
+.project[data-project-id="zero-emission-memes-2025"] .project-media figure:has(img[src*="Cba3T52sciE.jpg"]){overflow:hidden;}
+.project[data-project-id="zero-emission-memes-2025"] .project-media img[src*="Cba3T52sciE.jpg"]{transform:scale(1.0143)!important;transform-origin:50% 0!important;}
