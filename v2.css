@@ -1,0 +1,574 @@
+/* V2: a permanent, grouped project index and a separate reading pane. */
+html { background:#fff!important; }
+body.v2-index { --index-width:30%; background:#fff!important; color:#000; font-family:'Times New Roman',Times,serif!important; font-size:18px!important; overflow:hidden!important; height:100dvh!important; min-height:0!important; }
+body.v2-index .mobile-header, body.v2-index .feed-tools, body.v2-index #menu-close, body.v2-index .brand-mobile-inline, body.v2-index .project-menu-icon { display:none!important; }
+body.v2-index #sidebar { display:block!important; position:fixed!important; inset:0 auto 0 0!important; width:var(--index-width)!important; height:100dvh!important; padding:24px 28px 50px!important; overflow-y:auto!important; transform:none!important; background:#fff!important; border-right:1px solid #ddd; z-index:5!important; box-sizing:border-box; }
+body.v2-index #sidebar .sidebar-heading { margin:0 0 28px!important; padding:0!important; height:auto!important; text-align:left!important; }
+body.v2-index #sidebar .name { display:block!important; margin:0!important; padding:0!important; width:130px!important; height:130px!important; transform:none!important; filter:none!important; }
+body.v2-index #sidebar .brand-circle { display:block!important; width:130px!important; height:130px!important; margin:0!important; filter:none!important; transform:none!important; }
+body.v2-index #navigation { display:block!important; margin:0!important; padding:0!important; }
+body.v2-index #navigation .nav-group { display:block!important; margin:0 0 42px!important; padding:0!important; }
+body.v2-index #navigation .category-toggle { display:block!important; font:18px 'Times New Roman',Times,serif!important; text-transform:none!important; text-align:left!important; color:#000!important; margin:0 0 20px!important; padding:0!important; border:0!important; background:none!important; text-shadow:none!important; filter:none!important; text-decoration:underline!important; text-underline-offset:5px!important; text-decoration-thickness:1px!important; }
+body.v2-index #navigation .project-list { display:block!important; padding:0!important; margin:0!important; list-style:none!important; }
+body.v2-index #navigation .project-list li { display:block!important; margin:0 0 23px!important; padding:0!important; }
+body.v2-index #navigation .project-list a { display:block!important; width:fit-content!important; max-width:100%!important; margin:0!important; padding:0!important; font:18px/1.2 'Times New Roman',Times,serif!important; color:#000; text-shadow:none!important; filter:none!important; white-space:normal!important; }
+body.v2-index #navigation .index-thumbnail { display:block!important; width:125px!important; height:84px!important; object-fit:cover!important; margin:7px 0 0!important; box-shadow:none!important; }
+body.v2-index #navigation .info-menu { margin:12px 0 0!important; display:flex!important; flex-direction:column; gap:9px!important; }
+body.v2-index #navigation .menu-separator { display:none!important; }
+body.v2-index #navigation .info-link { font:18px 'Times New Roman',Times,serif!important; color:#000; padding:0!important; margin:0!important; text-shadow:none!important; }
+body.v2-index a:hover, body.v2-index a[aria-current='page'], body.v2-index button:hover { color:var(--royal-blue)!important; text-decoration:underline!important; text-underline-offset:5px!important; text-decoration-thickness:1px!important; text-shadow:none!important; filter:none!important; }
+body.v2-index #main { position:fixed!important; inset:0 0 0 var(--index-width)!important; width:auto!important; height:100dvh!important; overflow:auto!important; min-height:0!important; margin:0!important; padding:30px 30px 60px!important; box-sizing:border-box!important; background:#fff!important; }
+body.v2-index #content { width:100%!important; max-width:none!important; margin:0!important; padding:0!important; }
+body.v2-index .project, body.v2-index .info-page { width:100%!important; max-width:none!important; margin:0!important; }
+
+
+body.v2-index .project-gallery { width:100%!important; max-width:none!important; }
+body.v2-index .personal-bio { max-width:680px!important; }
+body.v2-index .category-mobile-heading { display:none!important; }
+@media (max-width:1050px) {
+ body.v2-index { --index-width:28%; }
+ body.v2-index #sidebar { padding:20px!important; }
+ body.v2-index #main { padding:24px 20px 50px!important; }
+ body.v2-index .project-text-columns { display:block!important; }
+}
+@media (max-width:600px) {
+ body.v2-index { --index-width:36%; }
+ body.v2-index #sidebar { padding:14px 10px 35px!important; }
+ body.v2-index #sidebar .name, body.v2-index #sidebar .brand-circle { width:95px!important; height:95px!important; }
+ body.v2-index #navigation .project-list a, body.v2-index #navigation .category-toggle, body.v2-index #navigation .info-link { font-size:16px!important; }
+ body.v2-index #navigation .index-thumbnail { width:94px!important; height:65px!important; max-width:100%!important; }
+ body.v2-index #main { padding:18px 12px 40px!important; }
+
+}
+body.v2-index #navigation .project-list a { text-align:left!important; }
+
+/* Plain type study. Responsive size applies to the index and reading pane. */
+body.v2-index { --v2-type:clamp(20px, 1.65vw, 30px); }
+body.v2-index, body.v2-index *, body.v2-index *::before, body.v2-index *::after { scrollbar-width:none!important; }
+body.v2-index ::-webkit-scrollbar, html::-webkit-scrollbar { display:none!important; width:0!important; height:0!important; }
+body.v2-index #sidebar, body.v2-index #main { -ms-overflow-style:none; }
+body.v2-index #navigation * { font-family:'Times New Roman',Times,serif!important; font-size:var(--v2-type)!important; font-weight:400!important; font-style:normal!important; text-transform:none!important; letter-spacing:normal!important; text-shadow:none!important; text-decoration:none!important; -webkit-text-stroke:0!important; }
+body.v2-index #navigation * { line-height:1.2!important; }
+body.v2-index #navigation a, body.v2-index #navigation button { color:#000!important; border-bottom:0!important; background-image:none!important; }
+body.v2-index #navigation a:hover, body.v2-index #navigation button:hover, body.v2-index #content a:hover, body.v2-index #navigation a[aria-current='page'] { color:var(--royal-blue)!important; text-decoration:none!important; }
+body.v2-index #navigation .category-toggle { border:0!important; text-decoration:none!important; }
+body.v2-index #navigation .project-list a, body.v2-index #navigation .category-toggle, body.v2-index #navigation .info-link { font-size:var(--v2-type)!important; }
+
+@media (max-width:760px) {
+ body.v2-index { --v2-type:clamp(18px, 2.8vw, 22px); }
+}
+
+/* Larger project pictures, with an open boundary between the panes. */
+body.v2-index #sidebar { border-right:0!important; }
+body.v2-index #navigation .index-thumbnail { width:clamp(170px, 16vw, 260px)!important; height:auto!important; aspect-ratio:3 / 2!important; max-width:100%!important; object-fit:cover!important; }
+@media (max-width:600px) {
+ body.v2-index #navigation .index-thumbnail { width:100%!important; height:auto!important; aspect-ratio:3 / 2!important; }
+}
+
+/* Logo, information links, then the grouped project index. */
+body.v2-index #sidebar .sidebar-heading { margin-top:18px!important; margin-bottom:30px!important; }
+body.v2-index #navigation .info-menu { margin:0 0 42px!important; gap:5px!important; }
+body.v2-index #navigation .category-toggle { margin-bottom:25px!important; }
+body.v2-index #navigation .index-thumbnail { box-shadow:2px 3px 6px rgba(0,0,0,.19)!important; }
+@media (max-width:600px) {
+ body.v2-index #sidebar .sidebar-heading { margin-top:12px!important; margin-bottom:25px!important; }
+ body.v2-index #navigation .info-menu { margin-bottom:34px!important; }
+}
+/* A more generous left inset, scaled down for narrow screens. */
+body.v2-index #sidebar { padding-left:clamp(32px, 3.5vw, 68px)!important; }
+@media (max-width:600px) {
+ body.v2-index #sidebar { padding-left:16px!important; }
+}
+
+/* Give each title-and-picture entry a clear separation. */
+body.v2-index #navigation .project-list li { margin-bottom:42px!important; }
+@media (max-width:600px) {
+ body.v2-index #navigation .project-list li { margin-bottom:32px!important; }
+}
+
+/* Airier project index with slightly quieter menu type. */
+body.v2-index #navigation { --v2-type:clamp(18px, 1.485vw, 27px); }
+body.v2-index #navigation .project-list li { margin-bottom:60px!important; }
+@media (max-width:760px) {
+ body.v2-index #navigation { --v2-type:clamp(16.2px, 2.52vw, 19.8px); }
+}
+@media (max-width:600px) {
+ body.v2-index #navigation .project-list li { margin-bottom:46px!important; }
+}
+body.v2-index #sidebar .name, body.v2-index #sidebar .brand-circle { width:149.5px!important; height:149.5px!important; }
+@media (max-width:600px) {
+ body.v2-index #sidebar .name, body.v2-index #sidebar .brand-circle { width:109.25px!important; height:109.25px!important; }
+}
+
+/* Categories read as stable section headings, without link hover styling. */
+body.v2-index #navigation .category-toggle,
+body.v2-index #navigation .category-toggle:hover,
+body.v2-index #navigation .category-toggle:focus,
+body.v2-index #navigation .category-toggle:active {
+ color:#000!important;
+ text-decoration:underline!important;
+ text-decoration-thickness:1px!important;
+ text-underline-offset:5px!important;
+ cursor:default!important;
+ background:none!important;
+ filter:none!important;
+ text-shadow:none!important;
+}
+body.v2-index #sidebar #navigation button.category-toggle,
+body.v2-index #sidebar #navigation button.category-toggle:is(:hover,:focus-visible,:focus,:active) {
+ color:#000!important; -webkit-text-fill-color:#000!important;
+ text-decoration:underline!important; text-underline-offset:5px!important;
+ text-decoration-thickness:1px!important; transition:none!important; animation:none!important;
+}
+
+/* Plain, non-interactive category headings with generous section breaks. */
+body.v2-index #sidebar #navigation .category-toggle,
+body.v2-index #sidebar #navigation .category-toggle:is(:hover,:focus,:active) {
+ color:#000!important; -webkit-text-fill-color:#000!important;
+ text-decoration:none!important; border:0!important; cursor:default!important;
+ margin:32px 0 42px!important; padding:0!important;
+ transition:none!important; animation:none!important;
+}
+body.v2-index #navigation .nav-group + .nav-group { padding-top:20px!important; }
+@media (max-width:600px) {
+ body.v2-index #sidebar #navigation .category-toggle { margin-top:26px!important; margin-bottom:34px!important; }
+ body.v2-index #navigation .nav-group + .nav-group { padding-top:12px!important; }
+}
+
+/* Consistent category titles, separated clearly from the project entries. */
+body.v2-index #sidebar #navigation h2.category-toggle,
+body.v2-index #sidebar #navigation h2.category-toggle:is(:hover,:focus,:active) {
+ font-weight:700!important;
+ text-decoration:underline!important;
+ text-decoration-thickness:1px!important;
+ text-underline-offset:5px!important;
+ margin:52px 0 58px!important;
+ color:#000!important;
+ -webkit-text-fill-color:#000!important;
+}
+body.v2-index #navigation .nav-group + .nav-group { padding-top:38px!important; }
+@media (max-width:600px) {
+ body.v2-index #sidebar #navigation h2.category-toggle { margin-top:40px!important; margin-bottom:46px!important; }
+ body.v2-index #navigation .nav-group + .nav-group { padding-top:28px!important; }
+}
+
+/* Regular-weight category titles, with more room before the first project. */
+body.v2-index #sidebar #navigation h2.category-toggle,
+body.v2-index #sidebar #navigation h2.category-toggle:is(:hover,:focus,:active) {
+ font-weight:400!important;
+ margin-bottom:78px!important;
+}
+@media (max-width:600px) {
+ body.v2-index #sidebar #navigation h2.category-toggle { margin-bottom:62px!important; }
+}
+
+/* A title-to-picture index, spanning the screen on the opening page. */
+body.v2-index #navigation .index-project-copy { display:block; }
+body.v2-index #navigation .index-project-title { display:block; }
+body.v2-index #sidebar #navigation .index-project-description {
+ display:block!important; font-size:.75em!important; font-style:italic!important;
+ line-height:1.25!important; margin-top:7px;
+}
+body.v2-index #navigation .index-project-arrow { display:none; }
+body.v2-index.v2-home #sidebar { width:100%!important; padding-right:clamp(32px,3.5vw,68px)!important; }
+body.v2-index.v2-home #main { display:none!important; }
+body.v2-index.v2-home #navigation .project-list a {
+ display:grid!important; grid-template-columns:minmax(200px, 30%) minmax(50px, 1fr) clamp(170px,20vw,310px);
+ align-items:center!important; gap:35px; width:100%!important; max-width:none!important;
+}
+body.v2-index.v2-home #navigation .index-thumbnail { width:100%!important; max-width:100%!important; margin:0!important; }
+body.v2-index.v2-home #navigation .index-project-arrow {
+ display:block!important; position:relative; height:0; border-top:1px solid #000;
+ margin:0 10px 0 0;
+}
+body.v2-index.v2-home #navigation .index-project-arrow::after {
+ content:''; position:absolute; width:8px; height:8px; right:0; top:-5px;
+ border-top:1px solid #000; border-right:1px solid #000; transform:rotate(45deg);
+}
+body.v2-index.v2-home #navigation .project-list li { margin-bottom:60px!important; }
+@media (max-width:760px) {
+ body.v2-index.v2-home #navigation .project-list a {
+ grid-template-columns:minmax(110px, 36%) minmax(20px,1fr) clamp(100px,25vw,180px); gap:16px;
+ }
+ body.v2-index.v2-home #sidebar { padding-right:20px!important; }
+}
+@media (max-width:450px) {
+ body.v2-index.v2-home #navigation .project-list a { grid-template-columns:minmax(100px, 44%) minmax(12px,1fr) 100px; gap:12px; }
+}
+
+/* Connect directly from each text block; smaller pictures tighten the rhythm. */
+body.v2-index.v2-home #navigation .project-list a {
+ grid-template-columns:max-content minmax(24px,1fr) clamp(145px,16vw,248px)!important;
+ gap:16px!important;
+}
+body.v2-index.v2-home #navigation .index-project-copy { max-width:min(38vw,460px); }
+body.v2-index.v2-home #navigation .project-list li { margin-bottom:46px!important; }
+@media (max-width:760px) {
+ body.v2-index.v2-home #navigation .project-list a {
+ grid-template-columns:minmax(110px,44%) minmax(12px,1fr) clamp(85px,21vw,145px)!important;
+ gap:10px!important;
+ }
+ body.v2-index.v2-home #navigation .index-project-copy { max-width:100%; }
+ body.v2-index.v2-home #navigation .project-list li { margin-bottom:38px!important; }
+}
+body.v2-index.v2-home #navigation .project-list a { position:relative; }
+body.v2-index.v2-home #navigation .index-project-title { width:fit-content; max-width:100%; }
+body.v2-index.v2-home #navigation .index-project-copy { grid-column:1; }
+body.v2-index.v2-home #navigation .index-thumbnail { grid-column:3; }
+body.v2-index.v2-home #navigation .index-project-arrow {
+ position:absolute!important; left:var(--arrow-start,35%); right:var(--arrow-end,25%);
+ top:var(--arrow-top,50%); margin:0!important;
+}
+
+/* Scattered picture board with a compact title index. */
+body.v2-index #sidebar #navigation h2.category-toggle,
+body.v2-index #sidebar #navigation h2.category-toggle:is(:hover,:focus,:active) {
+ text-decoration:none!important; font-weight:400!important;
+ -webkit-text-stroke:.35px #000!important;
+ margin:40px 0 24px!important;
+}
+body.v2-index #navigation .index-project-description,
+body.v2-index #navigation .index-thumbnail,
+body.v2-index #navigation .index-project-arrow { display:none!important; }
+body.v2-index #navigation .project-list li,
+body.v2-index.v2-home #navigation .project-list li { margin-bottom:12px!important; }
+body.v2-index #navigation .nav-group + .nav-group { padding-top:0!important; }
+body.v2-index.v2-home #sidebar { width:35%!important; padding-right:20px!important; }
+body.v2-index.v2-home #navigation .project-list a { display:block!important; width:fit-content!important; }
+body.v2-index.v2-home #navigation .index-project-copy { max-width:100%; }
+.v2-picture-board { display:none; }
+.v2-home .v2-picture-board { display:block;position:fixed;left:38%;right:3.5%;top:26px;bottom:26px;overflow:auto;scrollbar-width:none; }
+.v2-picture-grid { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 12px;padding:20px 14px 40px;align-items:center; }
+.v2-board-picture { display:block;position:relative;transform:translateY(var(--nudge)) rotate(var(--tilt));transition:filter .15s,transform .15s; }
+.v2-board-picture img { width:100%;height:auto;aspect-ratio:1.16;object-fit:cover;display:block;box-shadow:2px 3px 6px #0002; }
+.v2-board-picture:nth-child(5n) img { aspect-ratio:.86; }
+.v2-board-picture:nth-child(7n) img { aspect-ratio:1.45; }
+.v2-board-picture.is-linked { z-index:2;filter:drop-shadow(0 0 2px var(--royal-blue)); }
+body.v2-index #navigation a.is-linked .index-project-title { color:var(--royal-blue)!important; }
+.v2-hover-arrows { position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99;display:none;overflow:visible; }
+.v2-hover-arrows path { fill:none;stroke:#000;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round; }
+@media (max-width:1000px){.v2-picture-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}}
+@media (max-width:600px){
+ body.v2-index.v2-home #sidebar{width:43%!important;padding-right:10px!important;}
+ .v2-home .v2-picture-board{left:46%;right:12px;top:20px;bottom:20px;}
+ .v2-picture-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 8px;padding:12px 6px 30px;}
+ body.v2-index #sidebar #navigation h2.category-toggle {margin:32px 0 22px!important;}
+}
+body.v2-index #sidebar #navigation .index-project-description,
+body.v2-index.v2-home #sidebar #navigation .index-thumbnail,
+body.v2-index.v2-home #sidebar #navigation .index-project-arrow { display:none!important; }
+/* Keep the shuffled picture grid upright and aligned. */
+.v2-board-picture { transform:none!important; }
+
+/* A seamless wall of equal square previews. */
+.v2-picture-grid { gap:0!important; padding:0!important; align-items:stretch!important; }
+.v2-board-picture { margin:0!important; padding:0!important; }
+.v2-board-picture img,
+.v2-board-picture:nth-child(5n) img,
+.v2-board-picture:nth-child(7n) img {
+ width:100%!important; height:auto!important; aspect-ratio:1 / 1!important;
+ object-fit:cover!important; display:block!important;
+ box-shadow:none!important; border:0!important;
+}
+
+/* Edge-to-edge picture wall and a clearer index hierarchy. */
+.v2-home .v2-picture-board { left:35%!important; right:0!important; top:0!important; bottom:0!important; }
+body.v2-index #navigation .project-list a,
+body.v2-index #navigation .project-list a *,
+body.v2-index #navigation .info-link { font-size:calc(var(--v2-type) * .96)!important; }
+body.v2-index #sidebar #navigation h2.category-toggle,
+body.v2-index #sidebar #navigation h2.category-toggle:is(:hover,:focus,:active) {
+ font-size:calc(var(--v2-type) * 1.10)!important;
+ margin-top:60px!important;
+ margin-bottom:38px!important;
+}
+@media (max-width:600px) {
+ .v2-home .v2-picture-board { left:43%!important; }
+ body.v2-index #sidebar #navigation h2.category-toggle { margin-top:48px!important; margin-bottom:32px!important; }
+}
+
+/* More breathing room above each category, with a slightly heavier outline. */
+body.v2-index #sidebar #navigation h2.category-toggle,
+body.v2-index #sidebar #navigation h2.category-toggle:is(:hover,:focus,:active) {
+ margin-top:82px!important;
+ -webkit-text-stroke:.5px #000!important;
+}
+@media (max-width:600px) {
+ body.v2-index #sidebar #navigation h2.category-toggle { margin-top:64px!important; }
+}
+body.v2-index #sidebar #navigation h2.category-toggle,
+body.v2-index #sidebar #navigation h2.category-toggle:is(:hover,:focus,:focus-visible,:active) {
+ text-decoration:none!important;
+ border-bottom:0!important;
+ background-image:none!important;
+}
+.v2-hover-arrows text { font-family:'Times New Roman',Times,serif; font-size:26px; font-weight:400; fill:#000; stroke:none; }
+body.v2-index #sidebar #navigation h2.category-toggle,
+body.v2-index #sidebar #navigation h2.category-toggle:hover { text-decoration:none!important; }
+
+/* The original ticker idea, simplified and moved to the top. */
+body.v2-index { --v2-bar-height:42px; }
+.v2-topbar { position:fixed;inset:0 0 auto;height:var(--v2-bar-height);z-index:150;display:flex;align-items:center;gap:14px;padding:0 12px;box-sizing:border-box;background:#fff;border-bottom:1px solid #bbb;font:18px 'Times New Roman',Times,serif; }
+.v2-top-ticker { flex:1;min-width:0;overflow:hidden;white-space:nowrap; }
+.v2-top-track { display:flex;width:max-content;animation:v2-top-scroll 48s linear infinite; }
+.v2-top-run { display:flex;align-items:center;gap:28px;padding-right:28px;flex-shrink:0; }
+.v2-top-run>span,.v2-top-stock { white-space:nowrap;color:#000;text-decoration:none; }
+.v2-top-place { color:var(--royal-blue)!important;font-weight:700; }
+.v2-stock-up { color:#128229; }.v2-stock-down { color:#bf2020; }
+.v2-archive-toggle { background:transparent;border:1px solid #000;padding:3px 12px;font:18px 'Times New Roman',Times,serif;cursor:pointer; }
+.v2-top-hd { display:block;width:150px;height:auto;flex-shrink:0; }
+body.v2-index #sidebar { top:var(--v2-bar-height)!important; height:calc(100dvh - var(--v2-bar-height))!important; }
+body.v2-index #main { top:var(--v2-bar-height)!important; height:calc(100dvh - var(--v2-bar-height))!important; }
+body.v2-index.v2-home .v2-picture-board { top:var(--v2-bar-height)!important; }
+@keyframes v2-top-scroll { to{transform:translateX(-50%);} }
+@media (max-width:600px){.v2-topbar{gap:8px;padding:0 8px;font-size:15px}.v2-top-hd{width:105px}.v2-archive-toggle{font-size:15px;padding:3px 8px}}
+@media (prefers-reduced-motion:reduce){.v2-top-track{animation:none}.v2-top-ticker{overflow:auto}}
+/* Keep the grid switch in easy reach at the bottom of the picture wall. */
+.v2-archive-toggle { position:fixed;right:20px;bottom:20px;z-index:160;background:#fff;box-shadow:0 2px 6px #0002;min-width:88px;padding:7px 16px; }
+.v2-archive-toggle[aria-pressed='true'] { background:var(--royal-blue)!important;color:#fff!important;border-color:var(--royal-blue)!important; }
+.v2-top-place { color:var(--royal-blue)!important;-webkit-text-fill-color:var(--royal-blue)!important; }
+@media (max-width:600px){.v2-archive-toggle{right:12px;bottom:12px;padding:7px 12px;min-width:75px}}
+
+/* The entire ticker bar belongs at the bottom, including the grid switch. */
+.v2-topbar { top:auto!important;bottom:0!important;border-top:1px solid #bbb;border-bottom:0!important; }
+.v2-archive-toggle { position:static!important;box-shadow:none!important;min-width:88px;padding:3px 12px;flex-shrink:0; }
+body.v2-index #sidebar, body.v2-index #main { top:0!important;bottom:var(--v2-bar-height)!important; }
+body.v2-index.v2-home .v2-picture-board { top:0!important;bottom:var(--v2-bar-height)!important; }
+.v2-hover-arrows .v2-arrowhead { fill:none;stroke:#000;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round; }
+.v2-topbar { border-top:0!important; }
+
+/* A more compact footer, with the dividing line restored. */
+body.v2-index { --v2-bar-height:37.8px; }
+.v2-topbar { border-top:1px solid #bbb!important;font-size:16.2px;gap:12.6px;padding:0 10.8px; }
+.v2-top-run { gap:25.2px;padding-right:25.2px; }
+.v2-archive-toggle { font-size:16.2px;padding:2.7px 10.8px;min-width:79.2px; }
+.v2-top-hd { width:135px; }
+@media (max-width:600px) {
+ .v2-topbar { font-size:13.5px;gap:7.2px;padding:0 7.2px; }
+ .v2-archive-toggle { font-size:13.5px;padding:2.7px 7.2px;min-width:67.5px; }
+ .v2-top-hd { width:94.5px; }
+}
+
+/* Footer type follows the supplied italic serif reference. */
+.v2-topbar,
+.v2-topbar * {
+ font-family:'Times New Roman',Times,serif!important;
+ font-style:italic!important;
+ font-weight:400!important;
+}
+.v2-topbar .v2-top-place {
+ color:var(--royal-blue)!important;
+ -webkit-text-fill-color:var(--royal-blue)!important;
+ font-weight:700!important;
+ -webkit-text-stroke:.2px var(--royal-blue);
+}
+
+/* Display selection lives alongside Info and Press. */
+body.v2-index #navigation .v2-show-controls { display:block;margin-top:12px;white-space:nowrap; }
+body.v2-index #navigation .v2-show-controls,
+body.v2-index #navigation .v2-show-controls * { font-size:calc(var(--v2-type) * .96)!important; }
+body.v2-index #navigation .v2-show-button { background:transparent!important;border:0!important;padding:0!important;margin:0!important;cursor:pointer; }
+body.v2-index #sidebar #navigation .v2-show-button[aria-pressed='true'] { color:var(--royal-blue)!important;text-decoration:underline!important;text-underline-offset:4px!important; }
+body.v2-index #navigation .v2-archive-refresh { border:0!important;background:transparent!important;padding:0 2px!important;margin-left:9px!important;cursor:pointer;line-height:1!important; }
+body.v2-index #navigation .v2-archive-refresh:hover { color:var(--royal-blue)!important;text-decoration:none!important; }
+
+/* Lift the hovered or linked tile above the seamless picture wall. */
+.v2-board-picture:hover,
+.v2-board-picture:focus-visible,
+.v2-board-picture.is-linked {
+ z-index:4;
+ filter:drop-shadow(0 7px 10px rgba(0,0,0,.65))!important;
+}
+body.v2-index.v2-home .v2-board-picture:hover,
+body.v2-index.v2-home .v2-board-picture:focus-visible,
+body.v2-index.v2-home .v2-board-picture.is-linked {
+ filter:drop-shadow(0 7px 10px rgba(0,0,0,.65))!important;
+}
+body.v2-index.v2-home .v2-board-picture:hover,
+body.v2-index.v2-home .v2-board-picture:focus-visible,
+body.v2-index.v2-home .v2-board-picture.is-linked {
+ filter:drop-shadow(0 7px 10px rgba(255,255,255,.9))!important;
+}
+body.v2-index.v2-home .v2-board-picture:hover,
+body.v2-index.v2-home .v2-board-picture:focus-visible,
+body.v2-index.v2-home .v2-board-picture.is-linked {
+ filter:drop-shadow(0 7px 10px rgba(0,0,255,.9))!important;
+}
+
+body.v2-index { --royal-blue:#0000ff; }
+
+/* Black picture shadows; a slightly larger logo. */
+body.v2-index.v2-home .v2-board-picture:hover,
+body.v2-index.v2-home .v2-board-picture:focus-visible,
+body.v2-index.v2-home .v2-board-picture.is-linked {
+ filter:drop-shadow(0 7px 10px rgba(0,0,0,.65))!important;
+}
+body.v2-index #sidebar .name,
+body.v2-index #sidebar .brand-circle { width:156.975px!important;height:156.975px!important; }
+@media (max-width:600px) {
+ body.v2-index #sidebar .name,
+ body.v2-index #sidebar .brand-circle { width:114.7125px!important;height:114.7125px!important; }
+}
+body.v2-index #sidebar .name,
+body.v2-index #sidebar .brand-circle { width:164.82375px!important;height:164.82375px!important; }
+@media (max-width:600px) {
+ body.v2-index #sidebar .name,
+ body.v2-index #sidebar .brand-circle { width:120.448125px!important;height:120.448125px!important; }
+}
+body.v2-index.v2-home .v2-board-picture:hover,
+body.v2-index.v2-home .v2-board-picture:focus-visible,
+body.v2-index.v2-home .v2-board-picture.is-linked {
+ filter:drop-shadow(0 6px 9px rgba(0,0,0,.5))!important;
+}
+
+/* Shared link behaviour, across the menu and content pages. */
+body.v2-index #sidebar #navigation a[href],
+body.v2-index #content a[href],
+body.v2-index .v2-topbar a[href] {
+ color:#000!important; text-decoration:none!important;
+ text-decoration-thickness:1px!important; text-underline-offset:5px!important;
+}
+body.v2-index #sidebar #navigation a[href]:is(:hover,:focus-visible,[aria-current="page"],.is-linked),
+body.v2-index #content a[href]:is(:hover,:focus-visible,[aria-current="page"]),
+body.v2-index .v2-topbar a[href]:is(:hover,:focus-visible,[aria-current="page"]) {
+ color:var(--royal-blue)!important; text-decoration:underline!important;
+ text-decoration-thickness:1px!important; text-underline-offset:5px!important;
+}
+body.v2-index #sidebar #navigation a[href] .index-project-title { color:inherit!important;text-decoration:inherit!important; }
+body.v2-index #content a[href] span { color:inherit!important; }
+body.v2-index #sidebar #navigation .v2-show-button:is(:hover,:focus-visible,[aria-pressed="true"]),
+body.v2-index #sidebar #navigation .v2-archive-refresh:is(:hover,:focus-visible) {
+ color:var(--royal-blue)!important;text-decoration:underline!important;
+ text-decoration-thickness:1px!important;text-underline-offset:5px!important;
+}
+body.v2-index #sidebar #navigation .index-viral-badge {
+ display:inline-block!important;width:64px!important;height:20px!important;
+ max-width:none!important;margin:0 0 0 6px!important;vertical-align:middle!important;
+ object-fit:contain;box-shadow:none!important;filter:none!important;
+}
+@media (max-width:600px){body.v2-index #sidebar #navigation .index-viral-badge{width:54px!important;height:16.875px!important;margin-left:4px!important;}}
+
+/* The saved falling-image scene is the third display choice. */
+body.v2-index.v2-home.v2-weather .v2-picture-board { display:none!important; }
+body.v2-index #cloudscape,body.v2-index .image-rain-stage { display:none!important; }
+body.v2-index.v2-home.v2-weather #cloudscape,
+body.v2-index.v2-home.v2-weather .image-rain-stage {
+ display:block!important;position:fixed!important;left:35%!important;right:0!important;top:0!important;
+ bottom:var(--v2-bar-height)!important;width:65%!important;height:calc(100dvh - var(--v2-bar-height))!important;
+}
+body.v2-index #cloudscape { z-index:0!important; }
+body.v2-index .image-rain-stage { z-index:1!important; }
+body.v2-index .image-rain-stage[hidden] { display:none!important; }
+body.v2-index .rain-motion { display:none!important; }
+body.v2-index.v2-home.v2-weather .rain-motion:not([hidden]) {
+ display:block!important;position:fixed;left:calc(35% + 15px);right:auto;bottom:calc(var(--v2-bar-height) + 15px);
+ z-index:4;font:14px 'Times New Roman',Times,serif;background:transparent;border:1px solid #000;padding:3px 8px;
+}
+body.v2-index #navigation .v2-show-controls { white-space:normal!important; }
+@media (max-width:600px){
+ body.v2-index.v2-home.v2-weather #cloudscape,body.v2-index.v2-home.v2-weather .image-rain-stage {left:43%!important;width:57%!important;}
+ body.v2-index.v2-home.v2-weather .rain-motion:not([hidden]){left:calc(43% + 10px);}
+}
+/* The same stronger underline for hover and selected links. */
+body.v2-index #sidebar #navigation a[href]:is(:hover,:focus-visible,[aria-current="page"],.is-linked),
+body.v2-index #content a[href]:is(:hover,:focus-visible,[aria-current="page"]),
+body.v2-index .v2-topbar a[href]:is(:hover,:focus-visible,[aria-current="page"]),
+body.v2-index #sidebar #navigation .v2-show-button:is(:hover,:focus-visible,[aria-pressed="true"]),
+body.v2-index #sidebar #navigation .v2-archive-refresh:is(:hover,:focus-visible) {
+ text-decoration-thickness:2px!important;
+}
+
+/* Larger responsive content copy, preserving its original emphasis and hierarchy. */
+body.v2-index #content { --project-copy-size:clamp(20px,calc(17px + .35vw),24px); }
+@media (max-width:760px){body.v2-index #content{--project-copy-size:19px;}}
+body.v2-index.v2-home.v2-weather .rain-motion:not([hidden]) {
+ top:auto!important;height:auto!important;width:auto!important;min-height:0!important;
+ max-height:32px!important;line-height:1.2!important;
+}
+body.v2-index #content .press-feature-copy { min-width:0; }
+body.v2-index #content .press-feature-headline { max-width:100%;overflow-wrap:anywhere!important;white-space:normal!important; }
+
+/* Modes affect only the home picture area; Info uses the reading pane width. */
+body.v2-index #content .personal-bio {max-width:none!important;}
+body.v2-index #content .personal-bio .bio-copy {width:100%!important;max-width:none!important;}
+body.v2-index.v2-archive .v2-picture-board .v2-board-picture,
+body.v2-index.v2-archive .v2-picture-board .v2-board-picture:hover {filter:none!important;box-shadow:none!important;pointer-events:none;}
+body.v2-index.v2-weather .v2-hover-arrows {display:none!important;}
+
+/* Press coverage has its own smaller reading size on every page. */
+body.v2-index #content .project-press,
+body.v2-index #content .press-coverage,
+body.v2-index #content .personal-press .press-links {
+ --project-copy-size:clamp(16px,calc(14px + .28vw),19px);
+}
+body.v2-index #content .project-press .notes-body,
+body.v2-index #content .press-coverage .press-feature-headline {
+ font-size:clamp(16px,calc(14px + .28vw),19px)!important;
+}
+@media (max-width:760px){
+ body.v2-index #content .project-press,
+ body.v2-index #content .press-coverage,
+ body.v2-index #content .personal-press .press-links {--project-copy-size:16px;}
+ body.v2-index #content .project-press .notes-body,
+ body.v2-index #content .press-coverage .press-feature-headline {font-size:16px!important;}
+}
+/* Weather playback control sits at the top-right of the scene. */
+body.v2-index.v2-home.v2-weather .rain-motion:not([hidden]) {
+ top:16px!important;right:16px!important;bottom:auto!important;left:auto!important;
+}
+@media (max-width:600px){
+ body.v2-index.v2-home.v2-weather .rain-motion:not([hidden]) {top:12px!important;right:12px!important;}
+}
+
+/* Info and the main Press page use a consistent reading size for links. */
+body.v2-index #content .personal-press .press-links,
+body.v2-index #content .personal-press .press-coverage {
+ --project-copy-size:clamp(20px,calc(17px + .35vw),24px);
+}
+body.v2-index #content .personal-press .press-feature-copy,
+body.v2-index #content .personal-press .press-feature-headline,
+body.v2-index #content .personal-press .press-preserved-links {
+ font-size:var(--project-copy-size)!important;
+}
+body.v2-index #content .personal-press .press-preserved-links > *,
+body.v2-index #content .personal-bio a { font-size:inherit!important; }
+@media (max-width:760px){
+ body.v2-index #content .personal-press .press-links,
+ body.v2-index #content .personal-press .press-coverage {--project-copy-size:19px;}
+}
+
+/* Exhibition names are italic, while their venue and dates stay regular. */
+body.v2-index #content .project-shows .show-title {font-style:italic;}
+body.v2-index #content {--v2-section-title-size:clamp(20px,calc(17px + .35vw),24px);}
+body.v2-index #content .project-press > .project-notes-heading {font-size:var(--v2-section-title-size)!important;}
+@media (max-width:760px){body.v2-index #content{--v2-section-title-size:19px;}}
+
+/* A narrower homepage index and resilient display controls. */
+body.v2-index.v2-home #sidebar {width:33.25%!important;}
+body.v2-index.v2-home .v2-picture-board {left:33.25%!important;}
+body.v2-index.v2-home.v2-weather #cloudscape,
+body.v2-index.v2-home.v2-weather .image-rain-stage {left:33.25%!important;width:66.75%!important;}
+body.v2-index #sidebar .name,
+body.v2-index #sidebar .brand-circle {width:clamp(112px,calc(46px + 8.25vw),164.82375px)!important;height:auto!important;aspect-ratio:1;}
+body.v2-index #navigation .v2-show-controls {display:flex!important;align-items:baseline;flex-wrap:wrap;justify-content:flex-start!important;gap:4px 6px;text-align:left!important;}
+body.v2-index #navigation .v2-show-options {display:inline-flex!important;align-items:baseline;flex-wrap:wrap;justify-content:flex-start;gap:5px 6px;min-width:0;}
+body.v2-index #navigation .v2-show-option {display:inline-flex!important;align-items:baseline;white-space:nowrap;gap:5px;}
+body.v2-index #navigation .v2-show-divider {display:inline!important;}
+body.v2-index #navigation .v2-archive-refresh {margin-left:1px!important;}
+@media (max-width:1100px){body.v2-index #navigation .v2-show-label{flex-basis:100%;}}
+
+/* Scale the ticker and badge gently from narrow tablets to full desktop. */
+body.v2-index {--v2-bar-height:clamp(30px,calc(24px + .96vw),37.8px);}
+.v2-topbar {
+ font-size:clamp(13.5px,calc(10px + .431vw),16.2px);
+ gap:clamp(7.2px,.875vw,12.6px);
+ padding-inline:clamp(7.2px,.75vw,10.8px);
+}
+.v2-top-run {gap:clamp(15px,1.75vw,25.2px);padding-right:clamp(15px,1.75vw,25.2px);}
+.v2-top-hd {width:clamp(94.5px,calc(60px + 5.21vw),135px);}
+
+/* Tablet navigation keeps one width across the index and content pages. */
+@media (min-width:601px) and (max-width:1100px) {
+ body.v2-index {--index-width:33.25%;}
+ body.v2-index.v2-home #sidebar {width:var(--index-width)!important;}
+}

@@ -1,0 +1,229 @@
+/* One size system for the V2 interface. The classic phone layout is separate. */
+body.v2-index {
+ --v2-menu-size:16px; --v2-copy-size:15px; --v2-press-size:14px;
+ --v2-logo-size:96px; --v2-footer-size:13px; --v2-bar-height:28px; --v2-badge-size:88px;
+ --v2-inset:24px; --v2-type:var(--v2-menu-size); --index-width:33.25%;
+ font-size:var(--v2-copy-size)!important;
+}
+@media (min-width:768px){body.v2-index{
+ --v2-menu-size:clamp(16px,calc(13px + .390625vw),18px);
+ --v2-copy-size:clamp(15px,calc(12px + .390625vw),17px);
+ --v2-press-size:clamp(14px,calc(12.5px + .1953125vw),15px);
+ --v2-logo-size:clamp(100px,calc(70px + 3.90625vw),120px);
+ --v2-inset:clamp(26px,calc(14px + 1.5625vw),34px);
+}}
+@media (min-width:1280px){body.v2-index{
+ --v2-menu-size:clamp(18px,calc(10px + .625vw),19px);
+ --v2-copy-size:clamp(17px,calc(9px + .625vw),18px);
+ --v2-press-size:clamp(15px,calc(7px + .625vw),16px);
+ --v2-logo-size:clamp(120px,calc(40px + 6.25vw),130px);
+ --v2-footer-size:14px;--v2-bar-height:30px;--v2-badge-size:104px;--v2-inset:34px;
+}}
+@media (min-width:1440px){body.v2-index{
+ --v2-menu-size:clamp(19px,calc(16px + .208333vw),20px);
+ --v2-copy-size:clamp(18px,calc(15px + .208333vw),19px);
+ --v2-press-size:clamp(16px,calc(13px + .208333vw),17px);
+ --v2-logo-size:clamp(130px,calc(85px + 3.125vw),145px);
+ --v2-footer-size:14.5px;--v2-bar-height:32px;--v2-badge-size:112px;--v2-inset:38px;
+}}
+@media (min-width:1920px){body.v2-index{
+ --v2-menu-size:clamp(20px,calc(-4px + 1.25vw),24px);
+ --v2-copy-size:clamp(19px,calc(1px + .9375vw),22px);
+ --v2-press-size:clamp(17px,calc(5px + .625vw),19px);
+ --v2-logo-size:clamp(145px,calc(-5px + 7.8125vw),170px);
+ --v2-footer-size:15px;--v2-bar-height:34px;--v2-badge-size:122px;--v2-inset:46px;
+}}
+@media (min-width:2240px){body.v2-index{
+ --v2-menu-size:clamp(24px,calc(10px + .625vw),26px);
+ --v2-copy-size:clamp(22px,calc(8px + .625vw),24px);
+ --v2-press-size:clamp(19px,calc(12px + .3125vw),20px);
+ --v2-logo-size:clamp(170px,calc(65px + 4.6875vw),185px);
+ --v2-footer-size:16.2px;--v2-bar-height:38px;--v2-badge-size:135px;--v2-inset:56px;
+}}
+/* Navigation occupies the same width on the homepage and all content views. */
+body.v2-index #sidebar,body.v2-index.v2-home #sidebar {width:var(--index-width)!important;padding:var(--v2-inset) 18px 40px var(--v2-inset)!important;}
+body.v2-index.v2-home .v2-picture-board {left:var(--index-width)!important;}
+body.v2-index.v2-home.v2-weather #cloudscape,body.v2-index.v2-home.v2-weather .image-rain-stage {left:var(--index-width)!important;width:calc(100% - var(--index-width))!important;}
+body.v2-index #main {padding:var(--v2-inset)!important;}
+body.v2-index #sidebar .name,body.v2-index #sidebar .brand-circle {width:var(--v2-logo-size)!important;height:auto!important;}
+body.v2-index #sidebar .sidebar-heading {margin-top:calc(var(--v2-menu-size) * .75)!important;margin-bottom:calc(var(--v2-menu-size) * 1.4)!important;}
+body.v2-index #navigation {--v2-type:var(--v2-menu-size);}
+body.v2-index #navigation .project-list a,body.v2-index #navigation .project-list a *,body.v2-index #navigation .info-link,
+body.v2-index #navigation .v2-show-controls,body.v2-index #navigation .v2-show-controls * {font-size:var(--v2-menu-size)!important;}
+body.v2-index #sidebar #navigation h2.category-toggle,
+body.v2-index #sidebar #navigation h2.category-toggle:is(:hover,:focus,:active) {font-size:calc(var(--v2-menu-size) * 1.06)!important;margin-top:calc(var(--v2-menu-size) * 3.2)!important;margin-bottom:calc(var(--v2-menu-size) * 1.65)!important;}
+body.v2-index #navigation .project-list li,body.v2-index.v2-home #navigation .project-list li {margin-bottom:calc(var(--v2-menu-size) * .55)!important;}
+body.v2-index #navigation .info-menu {margin-bottom:calc(var(--v2-menu-size) * 1.4)!important;}
+/* Preserve formatting while keeping content at or below menu text size. */
+body.v2-index #content {font-size:var(--v2-copy-size)!important;--project-copy-size:var(--v2-copy-size);--v2-section-title-size:var(--v2-copy-size);}
+body.v2-index #content .project-description,body.v2-index #content .project-notes,body.v2-index #content .notes-body,
+body.v2-index #content .info-page,body.v2-index #content .project-title,body.v2-index #content .project-notes-heading,
+body.v2-index #content .press-heading,body.v2-index #content .talks-heading {font-size:var(--v2-copy-size)!important;}
+body.v2-index #content .project-press,body.v2-index #content .press-coverage {--project-copy-size:var(--v2-press-size);}
+body.v2-index #content .project-press .notes-body,body.v2-index #content .project .press-feature-headline {font-size:var(--v2-press-size)!important;}
+body.v2-index #content .project-press>.project-notes-heading {font-size:var(--v2-copy-size)!important;}
+body.v2-index #content .personal-press .press-links,body.v2-index #content .personal-press .press-coverage {--project-copy-size:var(--v2-copy-size);}
+body.v2-index #content .personal-press .press-feature-copy,body.v2-index #content .personal-press .press-feature-headline,
+body.v2-index #content .personal-press .press-preserved-links {font-size:var(--v2-copy-size)!important;}
+body.v2-index #content .talk-event {font-size:var(--v2-menu-size)!important;}
+body.v2-index #content .talk-summary,body.v2-index #content .talk-description {font-size:var(--v2-copy-size)!important;}
+body.v2-index #content .talk-photo {flex-basis:clamp(130px,15vw,260px);width:clamp(130px,15vw,260px);}
+/* The footer shares the same scale. */
+body.v2-index .v2-topbar {font-size:var(--v2-footer-size)!important;padding-inline:calc(var(--v2-footer-size) * .65);gap:calc(var(--v2-footer-size) * .75);}
+body.v2-index .v2-top-hd {width:var(--v2-badge-size)!important;}
+body.v2-index .v2-top-run {gap:calc(var(--v2-footer-size) * 1.5);padding-right:calc(var(--v2-footer-size) * 1.5);}
+body.v2-index .v2-picture-grid {grid-template-columns:repeat(3,minmax(0,1fr));}
+@media(min-width:1001px){body.v2-index .v2-picture-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
+@media(min-width:1800px){body.v2-index .v2-picture-grid{grid-template-columns:repeat(5,minmax(0,1fr));}}
+@media(min-width:2240px){body.v2-index .v2-picture-grid{grid-template-columns:repeat(6,minmax(0,1fr));}}
+
+/* Calibrated to the approved 2453 CSS-pixel Chrome view on the 5K display. */
+@media (min-width:2240px){body.v2-index{
+ --v2-menu-size:clamp(24px,calc(2.967px + .938967vw),26px);
+ --v2-copy-size:clamp(22px,calc(.967px + .938967vw),24px);
+ --v2-logo-size:clamp(155px,calc(49.835px + 4.694835vw),165px);
+ --v2-inset:clamp(56px,calc(-70.197px + 5.6338vw),68px);
+}}
+body.v2-index #sidebar #navigation h2.category-toggle,
+body.v2-index #sidebar #navigation h2.category-toggle:is(:hover,:focus,:active){font-size:calc(var(--v2-menu-size) * 1.1)!important;}
+
+/* Larger previews and index details only on wide and ultra-wide screens. */
+@media (min-width:1800px){body.v2-index .v2-picture-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
+@media (min-width:1920px){body.v2-index{
+ --v2-menu-size:calc(1.05 * clamp(20px,calc(-4px + 1.25vw),24px));
+ --v2-logo-size:calc(1.07 * clamp(145px,calc(85px + 3.125vw),155px));
+}}
+@media (min-width:2240px){
+ body.v2-index{--v2-menu-size:calc(1.05 * clamp(24px,calc(2.967px + .938967vw),26px));--v2-logo-size:calc(1.07 * clamp(155px,calc(49.835px + 4.694835vw),165px));}
+ body.v2-index .v2-picture-grid{grid-template-columns:repeat(5,minmax(0,1fr));}
+}
+
+/* Tablet reading sizes and deliberate touch targets. */
+@media (min-width:601px) and (max-width:1100px){
+ body.v2-index{--v2-menu-size:clamp(17px,calc(15.5px + .1953125vw),18px);--v2-copy-size:clamp(16px,calc(14.5px + .1953125vw),17px);}
+ body.v2-index #sidebar #navigation .project-list a,
+ body.v2-index #sidebar #navigation .info-link {display:flex!important;align-items:center;min-height:44px!important;width:100%!important;box-sizing:border-box;}
+ body.v2-index #sidebar #navigation .project-list li {margin-bottom:2px!important;}
+ body.v2-index #sidebar #navigation .v2-show-button,
+ body.v2-index #sidebar #navigation .v2-archive-refresh {min-height:44px!important;min-width:44px!important;display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box;}
+ body.v2-index #sidebar #navigation .v2-show-option{align-items:center;}
+ body.v2-index #content .press-preserved-links a {display:inline-flex;align-items:center;min-height:44px;}
+}
+/* More room for the reading pane on ultra-wide screens. */
+@media (min-width:2240px){body.v2-index:not(.v2-home){--index-width:29%;}}
+@media (min-width:1101px) and (max-width:1279px){body.v2-index{--v2-menu-size:clamp(17px,calc(15.5px + .1953125vw),18px);--v2-copy-size:clamp(16px,calc(14.5px + .1953125vw),17px);}}
+
+/* Square-preview trial. Native images remain intact in their project galleries. */
+body.v2-index .v2-picture-grid .v2-grid-filler,
+body.v2-index .v2-picture-grid .v2-grid-filler:is(:hover,:focus,.is-linked){pointer-events:none!important;filter:none!important;box-shadow:none!important;transform:none!important;}
+body.v2-index .v2-picture-grid [data-square-preview] img{width:100%;height:100%;}
+/* Tablet spacing follows the compact desktop rhythm, with accessible touch areas. */
+@media (min-width:601px) and (max-width:1100px){
+ body.v2-index #navigation .info-menu{gap:0!important;margin-bottom:12px!important;}
+ body.v2-index #navigation .v2-show-controls{gap:0 4px!important;margin-top:0!important;}
+ body.v2-index #navigation .v2-show-options{flex-wrap:nowrap!important;gap:4px!important;}
+ body.v2-index #navigation .v2-show-option{gap:4px!important;}
+ body.v2-index #sidebar #navigation .v2-show-button,
+ body.v2-index #sidebar #navigation .v2-archive-refresh{min-width:0!important;min-height:44px!important;}
+ body.v2-index #sidebar #navigation .v2-show-options *{font-size:clamp(13px,1.9vw,17px)!important;}
+ body.v2-index #sidebar #navigation h2.category-toggle,
+ body.v2-index #sidebar #navigation h2.category-toggle:is(:hover,:focus,:active){margin-top:calc(var(--v2-menu-size)*2.3)!important;margin-bottom:calc(var(--v2-menu-size)*1.15)!important;}
+ body.v2-index #sidebar #navigation .project-list a{min-height:38px!important;}
+ body.v2-index #sidebar #navigation .project-list li{margin-bottom:0!important;}
+}
+
+@media (min-width:601px) and (max-width:1100px){
+ body.v2-index{--v2-menu-size:clamp(18px,calc(16px + .26vw),19px);}
+ body.v2-index #sidebar #navigation .v2-show-options *{font-size:clamp(13px,1.9vw,17px)!important;}
+}
+
+/* Carry the Monoupload colour field through the square, keep its complete logo. */
+body.v2-index .v2-picture-grid [data-square-preview="monoupload"]{background:linear-gradient(135deg,#fff9e9,#ffe0a2 53%,#ffad18)!important;}
+
+/* Subject-first framing, using the previous native pictures. */
+body.v2-index .v2-picture-grid [data-square-preview="maily-app"]{overflow:hidden;background:#eaf6fa!important;}
+body.v2-index .v2-picture-grid [data-square-preview="maily-app"] img{transform:scale(2.05)!important;transform-origin:50% 50%;}
+body.v2-index .v2-picture-grid [data-square-preview="touch-interfaces"] img{object-position:50% 40%!important;}
+body.v2-index .v2-picture-grid [data-square-preview="drake-weather"]{overflow:hidden;}
+body.v2-index .v2-picture-grid [data-square-preview="drake-weather"] img{transform:scale(1.12)!important;}
+
+body.v2-index .v2-picture-grid [data-square-preview="gift-a-stranger"]{overflow:hidden;}
+body.v2-index .v2-picture-grid [data-square-preview="gift-a-stranger"] img{transform:scale(1.15)!important;}
+
+/* Seen's full square casts the hover shadow, not its transparent artwork. */
+body.v2-index .v2-picture-grid [data-project-id="seen"]{background:#fff;}
+body.v2-index .v2-picture-grid [data-project-id="seen"] img{filter:none!important;box-shadow:none!important;}
+
+body.v2-index #content .info-page.v2-bio-page{width:80%!important;max-width:80%!important;}
+
+/* Keep the original graffiti photograph; title is sharp native page typography. */
+body.v2-index .v2-picture-grid [data-square-preview="bieber-art-map"]{position:relative;container-type:inline-size;}
+body.v2-index .v2-picture-grid [data-square-preview="bieber-art-map"] img{filter:grayscale(1)!important;}
+body.v2-index .v2-picture-grid .v2-bieber-title{position:absolute;inset:34% 5% auto;pointer-events:none;color:#ffff00!important;font:400 20cqw/.94 'Times New Roman',Times,serif!important;text-align:center;text-shadow:2px 3px 4px #000b;text-decoration:none!important;}
+/* The portrait meets the bottom edge; sky fills the remaining square above it. */
+body.v2-index .v2-picture-grid [data-square-preview="drake-weather"]{background-image:url('assets/e13a50e51cce24fb-1448.webp')!important;background-size:400% auto!important;background-position:0 0!important;}
+body.v2-index .v2-picture-grid [data-square-preview="drake-weather"] img{object-position:50% 100%!important;transform-origin:50% 100%!important;}
+/* Blend only the added sky, above the portrait, so there is no horizontal join. */
+body.v2-index .v2-picture-grid [data-square-preview="drake-weather"] img{-webkit-mask-image:linear-gradient(to bottom,transparent 0%,transparent 24%,#000 30%,#000 100%);mask-image:linear-gradient(to bottom,transparent 0%,transparent 24%,#000 30%,#000 100%);}
+
+/* Center the tablet itself, while the extended arms continue beyond the bottom. */
+body.v2-index .v2-picture-grid [data-square-preview="maily-app"]{background:#e8f7fd!important;}
+body.v2-index .v2-picture-grid [data-square-preview="maily-app"] img{transform:translateY(8.3%)!important;transform-origin:50% 50%;}
+
+/* Tablet uses the same navigation typography as the rest of V2. */
+@media (min-width:601px) and (max-width:1100px){
+ body.v2-index #sidebar #navigation .v2-show-controls,
+ body.v2-index #sidebar #navigation .v2-show-controls *{font-size:var(--v2-menu-size)!important;}
+ body.v2-index #sidebar #navigation .v2-show-options{flex-wrap:wrap!important;gap:0 6px!important;}
+ body.v2-index #sidebar #navigation .v2-show-option{gap:4px!important;}
+}
+/* Reduce the complete space above the navigation logo by one fifth. */
+body.v2-index #sidebar,body.v2-index.v2-home #sidebar{padding-top:calc(var(--v2-inset) * .578)!important;}
+body.v2-index #sidebar .sidebar-heading{margin-top:calc(var(--v2-menu-size) * .4335)!important;}
+/* Tablet follows the same compact link rhythm as the larger V2 layouts. */
+@media (min-width:601px) and (max-width:1100px){
+ body.v2-index #sidebar #navigation .info-link{display:block!important;min-height:0!important;line-height:1.2!important;width:fit-content!important;}
+ body.v2-index #navigation .info-menu{gap:5px!important;margin-bottom:calc(var(--v2-menu-size) * 1.4)!important;}
+ body.v2-index #sidebar #navigation .project-list a{display:block!important;min-height:0!important;line-height:1.2!important;width:fit-content!important;}
+ body.v2-index #sidebar #navigation .project-list li{margin-bottom:calc(var(--v2-menu-size) * .55)!important;}
+ body.v2-index #sidebar #navigation .v2-show-button,
+ body.v2-index #sidebar #navigation .v2-archive-refresh{min-height:0!important;line-height:1.2!important;}
+}
+/* GIPHY's square tile casts the shadow, not the transparent sticker silhouette. */
+body.v2-index .v2-picture-grid [data-project-id="giphy-read-receipts"]{background:#fff;}
+body.v2-index .v2-picture-grid [data-project-id="giphy-read-receipts"] img{filter:none!important;box-shadow:none!important;}
+
+/* Smaller Gift a Stranger artwork within the full blue square. */
+body.v2-index .v2-picture-grid [data-square-preview="gift-a-stranger"] img{transform:scale(.8)!important;}
+/* Compact tablet press sources follow the quote on the same text line. */
+@media (min-width:601px) and (max-width:1100px){
+ body.v2-index #content :is(.project,.personal-press) .press-coverage .press-feature-copy{display:block!important;}
+ body.v2-index #content :is(.project,.personal-press) .press-coverage .press-feature-copy .press-feature-headline{display:inline!important;}
+ body.v2-index #content :is(.project,.personal-press) .press-coverage .press-feature-copy .press-preserved-links{display:inline-flex!important;align-items:baseline!important;flex-wrap:nowrap!important;white-space:nowrap!important;margin:0 0 0 6px!important;gap:4px!important;vertical-align:baseline;font-size:11px!important;line-height:1.2!important;}
+ body.v2-index #content :is(.project,.personal-press) .press-coverage .press-preserved-links > *{font-size:11px!important;line-height:1.2!important;}
+ body.v2-index #content :is(.project,.personal-press) .press-coverage .press-preserved-links a{display:inline!important;min-height:0!important;min-width:0!important;padding:0!important;}
+ body.v2-index #content .project .press-coverage-secondary{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%!important;max-width:400px!important;gap:10px 12px!important;}
+ body.v2-index #content .project .press-coverage-secondary .press-logo-only{min-width:0!important;}
+ body.v2-index #content .project .press-coverage-secondary .press-wordmark-link{width:100%!important;min-width:0!important;}
+ body.v2-index #content .project .press-coverage-secondary .press-wordmark{max-width:100%!important;object-fit:contain;}
+ /* Gallery gutters remain separate from the 30px content-section spacing. */
+ body.v2-index #content .project{--gallery-gap:12px;}
+ body.v2-index #content .project :is(.project-media,.project-image-group,.project-image-column){gap:12px!important;}
+}
+/* Tablet galleries read as one full-width image at a time, except the iPhone price study. */
+@media (min-width:601px) and (max-width:1100px){
+ body.v2-index #content .project:not([data-project-id="1000000-for-iphone"]) .project-media{grid-template-columns:minmax(0,1fr)!important;}
+ body.v2-index #content .project:not([data-project-id="1000000-for-iphone"]) :is(.project-image-group,.project-aligned-pair){display:flex!important;flex-direction:column!important;gap:12px!important;}
+ body.v2-index #content .project:not([data-project-id="1000000-for-iphone"]) .project-image-column{display:contents!important;}
+ body.v2-index #content .project:not([data-project-id="1000000-for-iphone"]) .project-media figure{width:100%!important;max-width:100%!important;min-width:0!important;grid-column:1 / -1!important;}
+}
+
+/* Four picture-wall columns through ultrawide; five only on larger canvases. */
+@media (min-width:2240px){body.v2-index .v2-picture-grid{grid-template-columns:repeat(5,minmax(0,1fr));}}
+@media (min-width:3200px){body.v2-index .v2-picture-grid{grid-template-columns:repeat(5,minmax(0,1fr));}}
+
+@media (min-width:1101px){body.v2-index .v2-top-hd{width:calc(var(--v2-badge-size) * 1.2)!important;}}
+
+/* The original App Store badge over the user's actual bill image, stretched square. */
+body.v2-index .v2-picture-grid .v2-app-store-preview{position:relative;container-type:inline-size;overflow:hidden;background-image:url('assets/6868105f8d94771c-941.webp')!important;background-position:center!important;background-size:100% 100%!important;}
+body.v2-index .v2-picture-grid .v2-app-store-preview img{position:absolute!important;left:3%!important;top:34.335%!important;width:94%!important;height:31.33%!important;max-width:none!important;object-fit:fill!important;border-radius:4.1cqw!important;transform:none!important;}

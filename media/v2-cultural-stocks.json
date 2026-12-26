@@ -1,0 +1,132 @@
+{
+  "retrievedAt": "2026-12-26T17:01:23.218588+00:00",
+  "entries": [
+    {
+      "symbol": "CROX",
+      "price": 142.12,
+      "currency": "USD",
+      "changePercent": 0.17974835230676334,
+      "quoteTime": 1798135201,
+      "name": "Crocs, Inc.",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/CROX?range=1d&interval=1d"
+    },
+    {
+      "symbol": "GME",
+      "price": 22.22,
+      "currency": "USD",
+      "changePercent": 3.831775700934581,
+      "quoteTime": 1798135202,
+      "name": "GameStop Corp.",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/GME?range=1d&interval=1d"
+    },
+    {
+      "symbol": "RDDT",
+      "price": 115.27,
+      "currency": "USD",
+      "changePercent": -0.16455915468560622,
+      "quoteTime": 1798135257,
+      "name": "Reddit, Inc.",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/RDDT?range=1d&interval=1d"
+    },
+    {
+      "symbol": "WOOF",
+      "price": 1.37,
+      "currency": "USD",
+      "changePercent": 2.621722846441954,
+      "quoteTime": 1798135200,
+      "name": "Petco Health and Wellness Company, Inc.",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/WOOF?range=1d&interval=1d"
+    },
+    {
+      "symbol": "YUM",
+      "price": 167.88,
+      "currency": "USD",
+      "changePercent": 1.2972907741507278,
+      "quoteTime": 1798135202,
+      "name": "Yum! Brands, Inc.",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/YUM?range=1d&interval=1d"
+    },
+    {
+      "symbol": "RBLX",
+      "price": 77.61,
+      "currency": "USD",
+      "changePercent": 1.1205211726384334,
+      "quoteTime": 1798135215,
+      "name": "Roblox Corporation",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/RBLX?range=1d&interval=1d"
+    },
+    {
+      "symbol": "DRI",
+      "price": 244.86,
+      "currency": "USD",
+      "changePercent": 0.6246404208103851,
+      "quoteTime": 1798135202,
+      "name": "Darden Restaurants, Inc.",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/DRI?range=1d&interval=1d"
+    },
+    {
+      "symbol": "FIZZ",
+      "price": 34.32,
+      "currency": "USD",
+      "changePercent": 0.8818342151675429,
+      "quoteTime": 1798135201,
+      "name": "National Beverage Corp.",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/FIZZ?range=1d&interval=1d"
+    },
+    {
+      "symbol": "MNST",
+      "price": 44.52,
+      "currency": "USD",
+      "changePercent": 0.2702702702702897,
+      "quoteTime": 1798135201,
+      "name": "Monster Beverage Corporation",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/MNST?range=1d&interval=1d"
+    },
+    {
+      "symbol": "WEN",
+      "price": 9.71,
+      "currency": "USD",
+      "changePercent": 0.10309278350517648,
+      "quoteTime": 1798135200,
+      "name": "The Wendy's Company",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/WEN?range=1d&interval=1d"
+    },
+    {
+      "symbol": "NXH",
+      "price": 1.1,
+      "currency": "USD",
+      "changePercent": -0.9009009009009016,
+      "quoteTime": 1798135200,
+      "name": "Neighborhood Intelligence, Inc.",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/NXH?range=1d&interval=1d",
+      "brand": "Bed Bath & Beyond"
+    },
+    {
+      "symbol": "BB",
+      "price": 13.06,
+      "currency": "USD",
+      "changePercent": -0.6844106463878316,
+      "quoteTime": 1798135202,
+      "name": "BlackBerry Limited",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/BB?range=1d&interval=1d"
+    },
+    {
+      "symbol": "NOK",
+      "price": 8.28,
+      "currency": "USD",
+      "changePercent": -0.12062726176115546,
+      "quoteTime": 1798135202,
+      "name": "Nokia Oyj",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/NOK?range=1d&interval=1d"
+    },
+    {
+      "symbol": "KOSS",
+      "price": 3.15,
+      "currency": "USD",
+      "changePercent": -0.9433962264151021,
+      "quoteTime": 1798135201,
+      "name": "Koss Corporation",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/KOSS?range=1d&interval=1d"
+    }
+  ]
+}

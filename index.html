@@ -18,22 +18,42 @@
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(() => {
+ const phone = matchMedia('(max-width: 600px), (pointer: coarse) and (max-width: 950px) and (max-height: 500px)');
+ const phonePage = location.pathname.endsWith('/phone.html');
+ function syncLayout() {
+  if (phone.matches === phonePage) return;
+  const url = new URL(phone.matches ? 'phone.html' : './', location.href);
+  url.search = location.search;
+  url.hash = phone.matches ? (['','#index'].includes(location.hash) ? '#weather' : location.hash) : (['','#weather','#feed'].includes(location.hash) ? '#index' : location.hash);
+  location.replace(url.href);
+ }
+ phone.addEventListener('change', syncLayout);
+ syncLayout();
+})();
+</script>
   <meta name="description" content="Selected projects, visual work, websites, objects, performances and collaborations by Tom Galle.">
   <meta name="theme-color" content="#ffffff">
   <title>TOMGALLE.COM</title>
   <link id="site-favicon" rel="icon" type="image/png" sizes="32x32" href="assets/icons/yin-yang-favicon.png">
-  <link rel="stylesheet" href="styles.css?v=viewport-93">
-  <script src="content.js?v=caption-73" defer></script>
+  <link rel="stylesheet" href="v2-base.css?v=squares-94">
+  <script src="v2-content.js?publication-90" defer></script>
   <script src="press-logos.js"></script>
-  <script src="app.js?v=lettering-92" defer></script>
+  <script src="v2-summaries.js" defer></script>
+  <script src="v2-app.js?v=v2-index-89" defer></script>
   <script src="favicon.js" defer></script>
-<script src="cloudscape.js?v=mobile-light-90" defer></script>
-<script src="rain.js?v=viewport-93" defer></script>
-<script src="menu-cloud.js?v=63" defer></script>
-<script src="weather.js?v=outline-90" defer></script>
-<script src="analytics.js?v=43" defer></script>
+<script src="v2-feed.js?v=90" defer></script>
+<script src="v2-board.js?v=89" defer></script>
+<script src="v2-topbar.js?v=89" defer></script>
+<script src="v2-cloudscape.js?v=45" defer></script>
+<script src="v2-rain.js?v=58" defer></script>
+  <link rel="stylesheet" href="v2.css?v=56">
+<link rel="stylesheet" href="v2-responsive.css?v=89">
+<link rel="stylesheet" href="giphy-thumbnail.css?v=87">
+<script src="v2-analytics.js?v=publication-86" defer></script>
 </head>
-<body>
+<body class="v2-index">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="mobile-header">
     <a href="#weather" data-home-link aria-label="TOMGALLE.COM · Home"><svg class="brand-circle brand-phone-circle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="250" height="250" role="img" aria-label="TOMGALLE.COM">
