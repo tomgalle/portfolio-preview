@@ -1139,7 +1139,7 @@
 
         if (key === 'links') {
           const isDrake = ['drake-weather', 'sad-tweets', 'mood-chat', 'punch-a-monet', 'super-important-tweet', 'call-trump', 'bieber-art-map'].includes(project.id);
-          staticPressCoverage(notes, {featuredCount: project.id === 'netflix-chill-airbnb-room' ? 6 : ['iq-font', 'gift-a-stranger'].includes(project.id) ? 5 : ['comic-sans-destroyer', 'body-tech', 'macbook-selfie-stick'].includes(project.id) ? 4 : project.id === 'maily-app' ? 6 : isDrake ? (['sad-tweets', 'punch-a-monet'].includes(project.id) ? 4 : ['mood-chat', 'super-important-tweet', 'call-trump', 'bieber-art-map'].includes(project.id) ? 3 : 6) : 3});
+          staticPressCoverage(notes, {featuredCount: project.id === 'netflix-chill-airbnb-room' ? 6 : ['iq-font', 'gift-a-stranger'].includes(project.id) ? 5 : ['comic-sans-destroyer', 'body-tech', 'macbook-selfie-stick', 'devon-ss17-presentation'].includes(project.id) ? 4 : project.id === 'maily-app' ? 6 : isDrake ? (['sad-tweets', 'punch-a-monet'].includes(project.id) ? 4 : ['mood-chat', 'super-important-tweet', 'call-trump', 'bieber-art-map'].includes(project.id) ? 3 : 6) : 3});
           if (isDrake) notes.classList.add('drake-press');
         }
         if (key === 'awards') { compactAwards(notes, project.id !== 'push-for-ultrabook'); notes.querySelector('details')?.addEventListener('toggle', () => requestAnimationFrame(equalizeProjectSectionSpacing)); }
