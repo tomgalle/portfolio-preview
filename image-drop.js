@@ -4,6 +4,14 @@
  const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;};
  const badge=document.querySelector('.v2-top-hd, .weather-hd-badge');
  if(badge){const link=make('a','image-drop-footer-button','Drop me an image');link.href='#drop-image';link.id='image-drop-footer-link';badge.before(link);const sync=()=>{if(location.hash==='#drop-image')link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');};window.addEventListener('hashchange',sync);sync();}
+ if(document.body.classList.contains('v2-index')){
+  const controls=document.querySelector('#navigation .v2-show-controls');
+  if(controls){
+   const link=make('a','info-link image-drop-menu-link','Drop me an image');link.href='#drop-image';controls.after(link);
+   const sync=()=>{if(location.hash==='#drop-image')link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');};
+   window.addEventListener('hashchange',sync);sync();
+  }
+ }
  const footer=document.querySelector('.v2-topbar, .weather-dock');
  const counter=make('span','portfolio-visitor-counter');counter.id='portfolio-visitor-counter';
  counter.append(make('span','portfolio-visitor-label','Visitors'),make('span','portfolio-visitor-number','…'));
@@ -27,7 +35,6 @@
   cleanup();if(!mount)return;
   let busy=false,previewURL=null,timer=null,approved=[],galleryKey=null,disposed=false,queue=[],cursor=0,nextCursor=null,pageBusy=false,firstPageLoaded=false,galleryRevision=null;
   const heading=make('h1','','Drop me a random image.');
-  const intro=make('p','image-drop-intro','Approved images will appear below.');
   const zone=make('label','image-drop-zone');zone.tabIndex=0;zone.setAttribute('role','button');zone.setAttribute('aria-label','Drop an image or choose a file');
   const input=make('input');input.type='file';input.accept='image/jpeg,image/png,image/webp';input.tabIndex=-1;input.setAttribute('aria-label','Choose an image');
   const title=make('span','','Drag an image here');const choose=make('span','image-drop-choose','or choose a file');
@@ -41,7 +48,7 @@
   const top=make('div','image-drop-gallery-top');top.append(make('h2','','Some random images people have uploaded:'));
   const gallery=make('div','image-drop-gallery');gallery.setAttribute('aria-label','Approved image gallery');
   const sentinel=make('p','image-drop-sentinel');sentinel.setAttribute('role','status');
-  section.append(top,gallery,sentinel);mount.replaceChildren(heading,intro,zone,status,uploadPreview,section);
+  section.append(top,gallery,sentinel);mount.replaceChildren(heading,zone,status,uploadPreview,section);
   function appendBatch(count=12){
    if(disposed)return;
    if(cursor>=queue.length&&nextCursor)loadNextPage();
