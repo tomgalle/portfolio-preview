@@ -8,5 +8,4 @@ html body.weather-only > :is(.phone-pause,.phone-hd){top:calc(var(--phone-viewpo
 html body > .phone-pause::before,html body > .phone-pause::after{display:none!important;}
 html body > .phone-pause[aria-pressed="true"]{color:#0000ff;border-color:#0000ff;}
 html body:not(.weather-only) > .phone-pause,html body.menu-open > .phone-pause{display:none!important;}
-html body #navigation > .phone-image-drop-menu{margin-top:24px;padding-bottom:76px;}
-html body #navigation .phone-image-drop-menu a#image-drop-footer-link[href],html body #navigation .phone-image-drop-menu a#image-drop-footer-link[href]:is(:hover,:focus-visible,[aria-current="page"]){display:inline-flex!important;align-items:center;min-height:44px;box-sizing:border-box;padding:8px 12px!important;font:italic 20px/1.35 "Times New Roman",Times,serif!important;background:#000!important;color:#fff!important;border:1px solid #000!important;text-decoration:none!important;}
+html body #navigation > .phone-image-drop-menu{margin-top:0;padding-bottom:76px;}

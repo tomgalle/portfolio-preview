@@ -8,6 +8,7 @@
  if(pause){pause.classList.add('phone-pause');document.body.append(pause);}
  if(badge){badge.classList.add('phone-hd');document.body.append(badge);}
  if(link&&navigation){
+  link.id='image-drop-phone-link';link.className='info-link';
   const item=document.createElement('div');item.className='phone-image-drop-menu';item.append(link);navigation.append(item);
   link.addEventListener('click',()=>document.querySelector('#menu-close')?.click());
  }
