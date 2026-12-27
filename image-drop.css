@@ -70,3 +70,6 @@ html body #portfolio-footer-actions > *{margin:0!important;}
 
 /* Keep the image submission action black in every footer state. */
 html body .weather-dock a#image-drop-footer-link[href],html body .weather-dock a#image-drop-footer-link[href]:is(:hover,:focus-visible,[aria-current="page"]){background:#000!important;border-color:#000!important;color:#fff!important;text-decoration:none!important;font-style:italic!important;}
+
+.image-drop-manage{font-size:.8em;white-space:nowrap;color:#000;text-decoration:none;}
+.image-drop-manage:is(:hover,:focus-visible){color:#0000ff;text-decoration:underline;}

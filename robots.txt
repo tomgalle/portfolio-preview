@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /archive/V1/
 Disallow: /image-review.html
+Disallow: /image-admin.html

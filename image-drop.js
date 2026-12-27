@@ -44,7 +44,7 @@
   const status=make('p','image-drop-status');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
   const uploadPreview=make('img','image-drop-preview');uploadPreview.hidden=true;uploadPreview.alt='Your image, waiting for review';
   const section=make('section','image-drop-gallery-section');
-  const top=make('div','image-drop-gallery-top');top.append(make('h2','','Some random images people have uploaded:'));
+  const top=make('div','image-drop-gallery-top');top.append(make('h2','','Some random images people have uploaded:'));const manage=make('a','image-drop-manage','Manage images');manage.href='image-admin.html';top.append(manage);
   const gallery=make('div','image-drop-gallery');gallery.setAttribute('aria-label','Approved image gallery');
   const sentinel=make('p','image-drop-sentinel');sentinel.setAttribute('role','status');
   section.append(top,gallery,sentinel);mount.replaceChildren(heading,zone,status,uploadPreview,section);
