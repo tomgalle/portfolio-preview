@@ -3,7 +3,6 @@
  const api=window.IMAGE_DROP_API_BASE||(['localhost','127.0.0.1'].includes(location.hostname)?`http://${location.hostname}:8782`:'');
  const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;};
  const badge=document.querySelector('.v2-top-hd, .weather-hd-badge');
- if(badge){const link=make('a','image-drop-footer-button','Drop me an image');link.href='#drop-image';link.id='image-drop-footer-link';badge.before(link);const sync=()=>{if(location.hash==='#drop-image')link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');};window.addEventListener('hashchange',sync);sync();}
  if(document.body.classList.contains('v2-index')){
   const controls=document.querySelector('#navigation .v2-show-controls');
   if(controls){
@@ -16,7 +15,7 @@
  const counter=make('span','portfolio-visitor-counter');counter.id='portfolio-visitor-counter';
  counter.append(make('span','portfolio-visitor-label','Visitors'),make('span','portfolio-visitor-number','…'));
  counter.setAttribute('aria-label','Visitor count loading');
- if(footer){footer.querySelector('.weather-visitors')?.remove();const action=footer.querySelector('.image-drop-footer-button');const actions=make('div','portfolio-footer-actions');actions.id='portfolio-footer-actions';footer.insertBefore(actions,action||badge);const separator=make('span','portfolio-footer-separator','·');separator.setAttribute('aria-hidden','true');actions.append(separator,counter);if(action)actions.append(action);if(badge)actions.append(badge);}
+ if(footer){footer.querySelector('.weather-visitors')?.remove();const actions=make('div','portfolio-footer-actions');actions.id='portfolio-footer-actions';footer.insertBefore(actions,badge);const separator=make('span','portfolio-footer-separator','·');separator.setAttribute('aria-hidden','true');actions.append(separator,counter);if(badge)actions.append(badge);}
  async function loadCounter(){
   const base=(window.PORTFOLIO_API_BASE||api||'').replace(/\/$/,'');
   if(!base){counter.querySelector('.portfolio-visitor-number').textContent='…';counter.title='Visitor counter awaiting connection';return;}
